@@ -47,6 +47,32 @@ function parsePromptAndOptions(value){
  // Restore original source order for A-L; normalize IDs but preserve the source label.
  return {questionText:stem.join('\n').replace(/\s*Select one(?: or more)?\s*:?\s*$/i,'').trim()||text.trim(),options:options.map(o=>({...o,sourceLabel:o.id}))};
 }
+function parseMatching(value,answer){
+ const items=[];
+ for(const line of str(value).split(/\r?\n/)){
+  const m=line.trim().match(/^(.+?)\s+Chọn\s*(?:\.\.\.|…|\.{1,3})\s*$/i);
+  if(m&&m[1].trim()&&!items.includes(m[1].trim()))items.push(m[1].trim());
+ }
+ const map={},parts=str(answer).split(/,\s*(?=[^,]{1,120}\s*(?:→|->|=>))/);
+ for(const part of parts){const m=part.match(/^\s*(.+?)\s*(?:→|->|=>)\s*(.+?)\s*$/);if(m)map[m[1].trim()]=m[2].trim();}
+ return {items,choices:[...new Set(Object.values(map))],map,mapped:items.length>0&&items.every(x=>Boolean(map[x]))};
+}
+function inferQuestionChapter(candidates,topics,text){
+ const t=String(text||''),rules=[
+  ['ch7',/(security|secure|encrypt|decrypt|cryptograph|firewall|malware|virus|authentication|authorization|cia triad|confidentiality|integrity|availability|dos|ddos|attack|vulnerability|password|an ninh|mã hóa|mật khẩu)/i],
+  ['ch6',/(active director|domain controller|workgroup|windows server|ntfs|user profile|group policy|linux|file server|print server|administrator|remote desktop|shared folder|ipconfig|ip configuration)/i],
+  ['ch5',/(dns|dhcp|ftp|tftp|http|https|smtp|pop3|imap|telnet|ssh|snmp|network service|port\s*\d|web server|email server|mail server|name resolution|dịch vụ mạng)/i],
+  ['ch4',/(routing|router|rip|ospf|eigrp|bgp|dijkstra|next hop|route add|routing table|static route|dynamic route|traceroute|tracert|định tuyến|bảng định tuyến)/i],
+  ['ch3',/(ipv4|ipv6|ip address|subnet|subnet mask|cidr|vlsm|broadcast address|network address|host address|arp|icmp|mac address|private address|địa chỉ ip|địa chỉ mạng|subnetting|rarp)/i],
+  ['ch2',/(ethernet|wlan|wi.?fi|wireless|vlan|trunk|stp|vtp|switch|hub|bridge|repeater|collision domain|broadcast domain|cable|twisted pair|coaxial|fiber optic|topology|cáp|môi trường truyền dẫn|rj.?45|modem)/i],
+  ['ch1',/(osi|tcp\/ip|network layer|transport layer|data link layer|physical layer|application layer|session layer|presentation layer|encapsulation|packet|segment|frame|udp header|tcp header|tcp flag|three-way handshake|bit rate|bandwidth|throughput|latency|delay|multiplex|transmission|propagation|queuing|protocol stack|tốc độ truyền|độ trễ|đóng gói dữ liệu|client.?server|peer.?to.?peer)/i]
+ ];
+ for(const [ch,re] of rules)if(re.test(t))return ch;
+ const tm={'osi/tcp-ip':'ch1','network fundamentals':'ch1','transmission/delay/multiplexing':'ch1','lan/ethernet':'ch2','wlan/wi-fi':'ch2','cabling/physical media':'ch2','mac addressing':'ch3','ipv4 addressing':'ch3','ipv6':'ch3','arp/icmp':'ch3','subnetting/cidr/vlsm':'ch3','routing':'ch4','vlan/stp':'ch2','switching':'ch2','network services/ports':'ch5','windows/system administration':'ch6','security/monitoring':'ch7','cryptography':'ch7'};
+ const inferred=[...new Set((topics||[]).map(x=>tm[String(x).toLowerCase()]).filter(Boolean))];
+ if(inferred.length===1)return inferred[0];
+ return candidates?.length===1?'ch'+candidates[0]:'';
+}
 function normalizeText(value){
  return str(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
