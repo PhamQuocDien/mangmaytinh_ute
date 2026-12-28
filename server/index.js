@@ -38,7 +38,7 @@ function parsePromptAndOptions(value){
    let n=1;while(i+n<labels.length&&labels[i+n]===String.fromCharCode(65+n))n++;
    if(n>=4){ix=i;len=n;break;}
   }
-  if(ix>=0){
+  if(ix>=0&&(options.length<2||len>options.length)){
    const h=hits.slice(ix,ix+len);options.length=0;
    for(let i=0;i<h.length;i++){const from=h[i].index+h[i][0].length,to=i+1<h.length?h[i+1].index:text.length;options.push({id:h[i][1].toUpperCase(),text:text.slice(from,to).replace(/\s+/g,' ').trim()});}
    return {questionText:text.slice(0,h[0].index).replace(/\s*Select one(?: or more)?\s*:?\s*$/i,'').trim(),options};
@@ -141,7 +141,7 @@ async function migrateQuestionBankNormalization(){
  console.log('Question bank normalization v2:',docs.length,'records; mapped answers:',mapped,'unmapped/manual review:',unmapped);
 }
 async function migrateQuestionBankAutoReviewV3(){
- const migrationId='question-bank-auto-review-v3';
+ const migrationId='question-bank-auto-review-v4';
  if(await SystemConfig.findById(migrationId))return;
  const p=path.join(root,'data','auto-review-v3.json.gz.b64');
  if(!fs.existsSync(p)){console.warn('Auto-review V3 bundle missing; migration skipped.');return;}
@@ -167,7 +167,7 @@ async function migrateQuestionBankAutoReviewV3(){
  }
  for(let i=0;i<ops.length;i+=100)await Question.bulkWrite(ops.slice(i,i+100),{ordered:false});
  await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
- console.log('Auto-review V3:',ops.length,'source questions; mapped:',mapped,'needs review:',needsReview);
+ console.log('Auto-review V4:',ops.length,'source questions; mapped:',mapped,'needs review:',needsReview);
 }
 async function ensureAdmin(){const email=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase(),password=String(process.env.ADMIN_PASSWORD||'');if(!email||!password){console.warn('Admin bootstrap skipped: ADMIN_EMAIL and ADMIN_PASSWORD are not configured.');return;}const existing=await User.findOne({email});if(!existing){await User.create({name:'Quản trị hệ thống',email,passwordHash:await bcrypt.hash(password,12),role:'admin'});return;}if(existing.role!=='admin'){existing.role='admin';await existing.save();}}
 async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';let config=await SystemConfig.findById(id);if(config?.value){SECRET=config.value;return;}const generated=crypto.randomBytes(64).toString('base64url');try{config=await SystemConfig.create({_id:id,value:generated});SECRET=config.value;}catch(error){config=await SystemConfig.findById(id);if(!config?.value)throw error;SECRET=config.value;}}
