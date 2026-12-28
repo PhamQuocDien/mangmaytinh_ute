@@ -76,7 +76,7 @@ app.put('/api/admin/questions/:id/review',auth,isAdmin,async(req,res)=>{const q=
 app.put('/api/admin/questions/:id',auth,isAdmin,async(req,res)=>{const allowed=['chapterId','topicId','subTopicId','questionType','questionText','correctAnswer','acceptedAnswers','explanation','solutionSteps','questionLevel'];const u={};for(const k of allowed)if(req.body[k]!==undefined)u[k]=req.body[k];const q=await Question.findOneAndUpdate({questionId:req.params.id},{$set:u},{new:true});if(!q)return res.status(404).json({error:'Không tìm thấy câu hỏi.'});res.json({question:safe(q,true)});});
 app.use('/sources',express.static(path.join(root,'assets','sources'),{maxAge:'1d'}));
 app.use(express.static(path.join(root,'dist')));
-app.get('*',(req,res)=>res.sendFile(path.join(root,'dist','index.html')));
+app.get(/.*/,(req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 app.use((err,req,res,next)=>{console.error('Request failed:',err.message);res.status(500).json({error:'Đã xảy ra lỗi hệ thống.'});});
 async function start(){if(!SECRET)throw new Error('JWT_SECRET is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await seedBank();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}
 start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
