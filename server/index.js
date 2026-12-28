@@ -29,29 +29,23 @@ const first=(o,keys,d='')=>{for(const k of keys)if(o?.[k]!==undefined&&o[k]!==nu
 const str=v=>typeof v==='string'?v:v==null?'':Array.isArray(v)?v.map(str).join('\n'):JSON.stringify(v);
 function parsePromptAndOptions(value){
  const text=str(value).replace(/\r/g,''),lines=text.split(/\r?\n/),options=[],stem=[];
- const marker=/^\s*([A-Fa-f])[.)、:-]\s*(.*?)\s*$/;let started=false;
+ const marker=/^\s*([A-La-l])[.)、:-]\s*(.*?)\s*$/;let started=false;
  for(const line of lines){const m=line.match(marker);if(m){started=true;options.push({id:m[1].toUpperCase(),text:m[2].trim()});}else if(started&&options.length&&line.trim()&&!/^(select one|select one or more|choose all that apply)\s*:?\s*$/i.test(line.trim()))options[options.length-1].text=(options[options.length-1].text+' '+line.trim()).trim();else if(!started&&!/^\s*(?:Select one(?: or more)?|Choose all that apply)\s*:?\s*$/i.test(line.trim()))stem.push(line);}
- if(options.length<2){const re=/(?<![A-Za-z0-9])([A-F])[.)、:-]\s*/g,hits=[...text.matchAll(re)],labels=hits.map(m=>m[1].toUpperCase()),ix=labels.findIndex((x,i)=>x==='A'&&labels.slice(i,i+4).join('')==='ABCD');if(ix>=0){const h=hits.slice(ix,ix+4);options.length=0;for(let i=0;i<h.length;i++){const from=h[i].index+h[i][0].length,to=i+1<h.length?h[i+1].index:text.length;options.push({id:h[i][1].toUpperCase(),text:text.slice(from,to).replace(/\s+/g,' ').trim()});}return {questionText:text.slice(0,h[0].index).replace(/\s*Select one(?: or more)?\s*:?\s*$/i,'').trim(),options};}}
- return {questionText:stem.join('\n').replace(/\s*Select one(?: or more)?\s*:?\s*$/i,'').trim()||text.trim(),options};
-}
-function parseMatching(value,answer){
- const items=[];for(const line of str(value).split(/\r?\n/)){const m=line.trim().match(/^(.+?)\s+Chọn\s*(?:\.\.\.|…|\.{1,3})\s*$/i);if(m&&m[1].trim()&&!items.includes(m[1].trim()))items.push(m[1].trim());}
- const map={},parts=str(answer).split(/,\s*(?=[^,]{1,120}\s*(?:→|->|=>))/);for(const part of parts){const m=part.match(/^\s*(.+?)\s*(?:→|->|=>)\s*(.+?)\s*$/);if(m)map[m[1].trim()]=m[2].trim();}
- return {items,choices:Object.values(map),map,mapped:items.length>0&&items.every(x=>Boolean(map[x]))};
-}
-function inferQuestionChapter(candidates,topics,text){
- const t=String(text||''),rules=[
- ['ch7',/(security|secure|encrypt|decrypt|cryptograph|firewall|malware|virus|authentication|authorization|cia triad|confidentiality|integrity|availability|dos|ddos|attack|vulnerability|password|an ninh|mã hóa|mật khẩu)/i],
- ['ch6',/(active director|domain controller|workgroup|windows server|ntfs|user profile|group policy|linux|file server|print server|administrator|remote desktop|shared folder|ipconfig|ip configuration)/i],
- ['ch5',/(dns|dhcp|ftp|tftp|http|https|smtp|pop3|imap|telnet|ssh|snmp|network service|port\s*\d|web server|email server|mail server|name resolution|dịch vụ mạng)/i],
- ['ch4',/(routing|router|rip|ospf|eigrp|bgp|dijkstra|next hop|route add|routing table|static route|dynamic route|traceroute|tracert|định tuyến|bảng định tuyến)/i],
- ['ch3',/(ipv4|ipv6|ip address|subnet|subnet mask|cidr|vlsm|broadcast address|network address|host address|arp|icmp|mac address|private address|địa chỉ ip|địa chỉ mạng|subnetting|rarp)/i],
- ['ch2',/(ethernet|wlan|wi.?fi|wireless|vlan|trunk|stp|vtp|switch|hub|bridge|repeater|collision domain|broadcast domain|cable|twisted pair|coaxial|fiber optic|topology|cáp|môi trường truyền dẫn|rj.?45|modem)/i],
- ['ch1',/(osi|tcp\/ip|network layer|transport layer|data link layer|physical layer|application layer|session layer|presentation layer|encapsulation|packet|segment|frame|udp header|tcp header|tcp flag|three-way handshake|bit rate|bandwidth|throughput|latency|delay|multiplex|transmission|propagation|queuing|protocol stack|tốc độ truyền|độ trễ|đóng gói dữ liệu|client.?server|peer.?to.?peer)/i]
- ];
- for(const [ch,re] of rules)if(re.test(t))return ch;
- const tm={'osi/tcp-ip':'ch1','network fundamentals':'ch1','transmission/delay/multiplexing':'ch1','lan/ethernet':'ch2','wlan/wi-fi':'ch2','cabling/physical media':'ch2','mac addressing':'ch3','ipv4 addressing':'ch3','ipv6':'ch3','arp/icmp':'ch3','subnetting/cidr/vlsm':'ch3','routing':'ch4','vlan/stp':'ch2','switching':'ch2','network services/ports':'ch5','windows/system administration':'ch6','security/monitoring':'ch7','cryptography':'ch7'};
- const inferred=[...new Set((topics||[]).map(x=>tm[String(x).toLowerCase()]).filter(Boolean))];if(inferred.length===1)return inferred[0];return candidates?.length===1?'ch'+candidates[0]:'';
+ if(options.length<2){
+  const re=/(?<![A-Za-z0-9])([A-La-l])[.)、:-]\s*/g,hits=[...text.matchAll(re)],labels=hits.map(m=>m[1].toUpperCase());
+  let ix=-1,len=0;
+  for(let i=0;i<labels.length;i++)if(labels[i]==='A'){
+   let n=1;while(i+n<labels.length&&labels[i+n]===String.fromCharCode(65+n))n++;
+   if(n>=4){ix=i;len=n;break;}
+  }
+  if(ix>=0){
+   const h=hits.slice(ix,ix+len);options.length=0;
+   for(let i=0;i<h.length;i++){const from=h[i].index+h[i][0].length,to=i+1<h.length?h[i+1].index:text.length;options.push({id:h[i][1].toUpperCase(),text:text.slice(from,to).replace(/\s+/g,' ').trim()});}
+   return {questionText:text.slice(0,h[0].index).replace(/\s*Select one(?: or more)?\s*:?\s*$/i,'').trim(),options};
+  }
+ }
+ // Restore original source order for A-L; normalize IDs but preserve the source label.
+ return {questionText:stem.join('\n').replace(/\s*Select one(?: or more)?\s*:?\s*$/i,'').trim()||text.trim(),options:options.map(o=>({...o,sourceLabel:o.id}))};
 }
 function normalizeText(value){
  return str(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
@@ -59,31 +53,28 @@ function normalizeText(value){
 function mapAnswerToOptions(answer,options,questionType){
  const key=Array.isArray(answer)?answer.map(str).join(','):str(answer).trim();
  if(!key)return {value:null,mapped:false};
- if(!options.length)return {value:key,mapped:['matching','short_answer','fill_blank'].includes(questionType)};
+ if(!options.length)return {value:key,mapped:['matching','drag_drop','short_answer','fill_blank'].includes(questionType)};
  const byId=id=>options.find(o=>String(o.id??o.key??'').toUpperCase()===String(id).toUpperCase());
  const findId=part=>{
-  const n=normalizeText(part);
-  const found=options.find(o=>normalizeText(o.text??o.label??o.value??'')===n||normalizeText(o.id??o.key??'')===n);
+  const n=normalizeText(part);if(!n)return null;
+  const found=options.find(o=>normalizeText(o.text??o.label??o.value??'')===n||normalizeText(o.id??o.key??'')===n||normalizeText(o.sourceLabel??'')===n);
   return found?String(found.id??found.key):null;
  };
- const clean=key.match(/^([A-F])\s*[.)、:-]\s*(.*)$/i);
- if(clean&&clean[2]){
-  const opt=byId(clean[1]);
-  if(opt&&normalizeText(opt.text??opt.label??'')===normalizeText(clean[2]))return {value:String(opt.id??opt.key),mapped:true};
- }
- if(/^[A-F]$/i.test(key)&&byId(key))return {value:String(byId(key).id??byId(key).key),mapped:true};
- const direct=findId(key);
- if(direct)return {value:questionType==='multiple_select'?[direct]:direct,mapped:true};
+ const clean=key.match(/^([A-L])\s*[.)、:-]\s*(.*)$/i);
+ if(clean&&clean[2]){const opt=byId(clean[1]);if(opt&&normalizeText(opt.text??opt.label??'')===normalizeText(clean[2]))return {value:String(opt.id??opt.key),mapped:true};}
+ if(/^[A-L]$/i.test(key)&&byId(key))return {value:String(byId(key).id??byId(key).key),mapped:true};
  if(questionType==='multiple_select'){
   let parts=Array.isArray(answer)?answer.map(str):key.split(/\s*(?:,|;|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
-  if(parts.length===1&&/^[A-F]{2,}$/i.test(parts[0]))parts=parts[0].split('');
-  const ids=parts.map(part=>{
-   const letter=String(part).match(/^([A-F])$/i);
-   if(letter&&byId(letter[1]))return String(byId(letter[1]).id??byId(letter[1]).key);
-   return findId(part);
-  });
+  if(parts.length===1&&/^[A-L]{2,}$/i.test(parts[0]))parts=parts[0].split('');
+  const ids=parts.map(part=>{if(/^[A-L]$/i.test(part)&&byId(part))return String(byId(part).id??byId(part).key);return findId(part);});
   if(parts.length&&ids.every(Boolean))return {value:[...new Set(ids)],mapped:true};
  }
+ const whole=normalizeText(key);
+ const contained=options.filter(o=>{const t=normalizeText(o.text??o.label??'');return t.length>=5&&whole.includes(t);});
+ if(contained.length>1)return {value:contained.map(o=>String(o.id??o.key)),mapped:true,multiple:true};
+ if(contained.length===1)return {value:String(contained[0].id??contained[0].key),mapped:true};
+ const direct=findId(key);
+ if(direct)return {value:questionType==='multiple_select'?[direct]:direct,mapped:true};
  return {value:null,mapped:false};
 }
 function normalize(raw,i){
@@ -97,11 +88,17 @@ function normalize(raw,i){
  const options=Array.isArray(explicit)?explicit.map((x,j)=>typeof x==='string'?{id:String.fromCharCode(65+j),text:x}:x):parsed.options;
  const rawType=String(first(raw,['questionType','question_type','type','kind'],'single_choice')).toLowerCase();
  const isFill=/(?:_{3,}|\[\s*blank\s*\]|fill in the blank|điền vào chỗ trống)/i.test(sourceText);
- const isMulti=/(?:select one or more|choose all that apply|choose two|choose three|choose four|select all|chọn tất cả|chọn nhiều)/i.test(sourceText);
- const questionType=isFill?'fill_blank':(/match|drag|ghép/.test(rawType)?'drag_drop':(/multiple|multi|nhiều/.test(rawType)||isMulti?'multiple_select':/fill|blank|điền/.test(rawType)?'fill_blank':/short|numeric/.test(rawType)?(options.length?'single_choice':'short_answer'):/calculation|diagram/.test(rawType)?(options.length?'single_choice':'short_answer'):(options.length?'single_choice':'short_answer')));
+ const isMulti=/(?:select one or more|choose all that apply|choose (?:two|three|four|five|six|seven|eight|\d+)|which (?:two|three|four|five|six|seven|eight)|select (?:two|three|four|five|six|seven|eight)|chọn tất cả|chọn nhiều)/i.test(sourceText);
+ let questionType=isFill?'fill_blank':(/match|drag|ghép/.test(rawType)?'drag_drop':(/multiple|multi|nhiều/.test(rawType)||isMulti?'multiple_select':/fill|blank|điền/.test(rawType)?'fill_blank':/short|numeric/.test(rawType)?(options.length?'single_choice':'short_answer'):/calculation|diagram/.test(rawType)?(options.length?'single_choice':'short_answer'):(options.length?'single_choice':'short_answer')));
  const answer=first(raw,['correctAnswer','correct_answer','answerKey','answer_key','source_answer_key','sourceAnswerKey','answer','correct','key'],null),status=str(first(raw,['answer_key_status','answerKeyStatus'],''));
  const unsafe=/manual_validation|likely_error|needs_correction|needs_review/i.test(status),matching=questionType==='drag_drop'?parseMatching(sourceText,answer):{items:[],choices:[],map:{},mapped:false};
- const mapped=unsafe?{value:null,mapped:false}:questionType==='drag_drop'?{value:matching.map,mapped:matching.mapped}:mapAnswerToOptions(answer,options,questionType);
+ let mapped=unsafe?{value:null,mapped:false}:questionType==='drag_drop'?{value:matching.map,mapped:matching.mapped}:mapAnswerToOptions(answer,options,questionType);
+ if(!unsafe&&questionType==='single_choice'&&mapped.multiple){questionType='multiple_select';}
+ if(!unsafe&&questionType==='single_choice'&&answer!==null){
+  const whole=normalizeText(answer);
+  const hits=options.filter(o=>{const label=normalizeText(o.text??'');return label.length>=5&&whole.includes(label);});
+  if(hits.length>1){questionType='multiple_select';mapped={value:hits.map(o=>String(o.id??o.key)),mapped:true};}
+ }
  const page=Number(first(raw,['sourcePage','source_page','page','pageNumber','pdfPage'],NaN)),qn=Number(first(raw,['source_question_number','sourceQuestionNumber'],NaN));
  const imageIds=Array.isArray(raw.imageIds)?raw.imageIds:[],needsImageReview=(rawType.includes('diagram')||/(xem hình|hình vẽ|sơ đồ|figure|diagram|as shown|graphic below)/i.test(sourceText))&&!imageIds.length;
  const rawLevel=Number(first(raw,['questionLevel','question_level','level'],0)),level=rawLevel>=1&&rawLevel<=20?rawLevel:Math.max(1,Math.min(20,questionType==='short_answer'?8:questionType==='fill_blank'?6:questionType==='drag_drop'?9:questionType==='multiple_select'?7:3));
