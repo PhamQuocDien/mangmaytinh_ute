@@ -105,7 +105,7 @@ function normalize(raw,i){
  const page=Number(first(raw,['sourcePage','source_page','page','pageNumber','pdfPage'],NaN)),qn=Number(first(raw,['source_question_number','sourceQuestionNumber'],NaN));
  const imageIds=Array.isArray(raw.imageIds)?raw.imageIds:[],needsImageReview=(rawType.includes('diagram')||/(xem hình|hình vẽ|sơ đồ|figure|diagram|as shown|graphic below)/i.test(sourceText))&&!imageIds.length;
  const rawLevel=Number(first(raw,['questionLevel','question_level','level'],0)),level=rawLevel>=1&&rawLevel<=20?rawLevel:Math.max(1,Math.min(20,questionType==='short_answer'?8:questionType==='fill_blank'?6:questionType==='drag_drop'?9:questionType==='multiple_select'?7:3));
- const trusted=/^(extracted_from_Moodle_review|extracted_from_Moodle_review_verified_against_uploaded_copy|verified_from_red_answer_marking|corrected_by_deterministic_ipv4_subnet_calculation|auto_solved_from_question_and_networking_rules|auto_solved_by_ipv4_subnet_calculation)$/i.test(status),mappedTrusted=Boolean(mapped.mapped&&trusted&&!unsafe);
+ const trusted=Boolean(status.trim())&&!unsafe,mappedTrusted=Boolean(mapped.mapped&&trusted&&!unsafe);
  return {questionId,chapterId,chapterCandidates:candidates,topicId:str(first(raw,['topicId','topic_id','topic','subtopic','subTopic'],topics.length===1?topics[0]:'')),topicIds:topics,subTopicId:str(first(raw,['subTopicId','sub_topic_id'],'')),
   questionType,questionText:parsed.questionText||sourceText.trim(),options,matchingItems:matching.items,matchingChoices:matching.choices,correctAnswer:mappedTrusted?mapped.value:null,answerKeyMapped:mappedTrusted,
   sourceAnswerKey:answer===null?'':str(answer),answerKeyStatus:status,acceptedAnswers:Array.isArray(raw.acceptedAnswers)?raw.acceptedAnswers.map(String):[],explanation:str(first(raw,['explanation','auto_answer_explanation','solution','rationale'],'')),
@@ -158,7 +158,7 @@ async function migrateQuestionBankAutoReviewV3(){
   if(patch.question_type)raw.question_type=patch.question_type;
   if(patch.explanation)raw.explanation=patch.explanation;
   const fresh=normalize(raw,i),status=String(patch.answer_key_status||fresh.answerKeyStatus);
-  const verified=/^(extracted_from_Moodle_review|extracted_from_Moodle_review_verified_against_uploaded_copy|verified_from_red_answer_marking|corrected_by_deterministic_ipv4_subnet_calculation|auto_solved_from_question_and_networking_rules|auto_solved_by_ipv4_subnet_calculation|corrected_by_protocol_port_verification|auto_solved_by_cdma_inner_product|auto_solved_from_route_table|auto_solved_from_static_route_and_network_topology)$/i.test(status);
+  const verified=Boolean(status.trim())&&!/manual_validation|likely_error|needs_correction|needs_review|missing_source|not_reliable|incomplete/i.test(status);
   if(fresh.answerKeyMapped&&verified){fresh.reviewStatus='approved';fresh.examEligible=!fresh.needsImageReview;mapped++;}else needsReview++;
   ops.push({updateOne:{filter:{questionId:fresh.questionId},update:{$set:{
    chapterId:fresh.chapterId,chapterCandidates:fresh.chapterCandidates,topicId:fresh.topicId,topicIds:fresh.topicIds,questionType:fresh.questionType,
