@@ -18,7 +18,7 @@ app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'},contentSecurit
 app.use(express.json({limit:'5mb'}));app.use(cookieParser());
 app.use('/api',rateLimit({windowMs:60000,limit:240,standardHeaders:true,legacyHeaders:false}));
 const userSchema=new mongoose.Schema({name:String,email:{type:String,unique:true,lowercase:true,trim:true},passwordHash:String,role:{type:String,enum:['student','admin'],default:'student'}},{versionKey:false});
-const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
+const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
 const progressSchema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,index:true},questionId:{type:String,index:true},firstAttemptAt:Date,lastAttemptAt:Date,attemptCount:{type:Number,default:0},firstResult:Boolean,latestResult:Boolean,isPracticed:{type:Boolean,default:false},isBookmarked:{type:Boolean,default:false},wrongCount:{type:Number,default:0},latestAnswer:mongoose.Schema.Types.Mixed},{versionKey:false});
 progressSchema.index({userId:1,questionId:1},{unique:true});
 const attemptSchema=new mongoose.Schema({userId:mongoose.Schema.Types.ObjectId,questionId:String,sessionId:String,mode:String,answer:mongoose.Schema.Types.Mixed,isCorrect:Boolean,createdAt:{type:Date,default:Date.now}},{versionKey:false});
@@ -28,17 +28,30 @@ const CHAPTERS=[['ch1','Tổng quan về mạng máy tính'],['ch2','Mạng LAN 
 const first=(o,keys,d='')=>{for(const k of keys)if(o?.[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k];return d;};
 const str=v=>typeof v==='string'?v:v==null?'':Array.isArray(v)?v.map(str).join('\n'):JSON.stringify(v);
 function parsePromptAndOptions(value){
- const text=str(value).replace(/\r/g,'');
- const re=/^[ \t]*([A-F])[ \t]*[.)、:-][ \t]*/gim;
- const markers=[...text.matchAll(re)],options=[];
- if(!markers.length)return {questionText:text.trim(),options};
- const questionText=text.slice(0,markers[0].index).replace(/\s*Select one(?: or more)?\s*:?[ \t]*$/i,'').trim();
- for(let i=0;i<markers.length;i++){
-  const start=markers[i].index+markers[i][0].length,end=i+1<markers.length?markers[i+1].index:text.length;
-  const optionText=text.slice(start,end).replace(/(?:^|\n)[ \t]*Select one(?: or more)?\s*:?[ \t]*$/i,'').replace(/\n[ \t]*/g,' ').replace(/[ \t]{2,}/g,' ').trim();
-  if(optionText)options.push({id:markers[i][1].toUpperCase(),text:optionText});
- }
- return {questionText:questionText||text.trim(),options};
+ const text=str(value).replace(/\r/g,''),lines=text.split(/\r?\n/),options=[],stem=[];
+ const marker=/^\s*([A-Fa-f])[.)、:-]\s*(.*?)\s*$/;let started=false;
+ for(const line of lines){const m=line.match(marker);if(m){started=true;options.push({id:m[1].toUpperCase(),text:m[2].trim()});}else if(started&&options.length&&line.trim()&&!/^(select one|select one or more|choose all that apply)\s*:?\s*$/i.test(line.trim()))options[options.length-1].text=(options[options.length-1].text+' '+line.trim()).trim();else if(!started&&!/^\s*(?:Select one(?: or more)?|Choose all that apply)\s*:?\s*$/i.test(line.trim()))stem.push(line);}
+ if(options.length<2){const re=/(?<![A-Za-z0-9])([A-F])[.)、:-]\s*/g,hits=[...text.matchAll(re)],labels=hits.map(m=>m[1].toUpperCase()),ix=labels.findIndex((x,i)=>x==='A'&&labels.slice(i,i+4).join('')==='ABCD');if(ix>=0){const h=hits.slice(ix,ix+4);options.length=0;for(let i=0;i<h.length;i++){const from=h[i].index+h[i][0].length,to=i+1<h.length?h[i+1].index:text.length;options.push({id:h[i][1].toUpperCase(),text:text.slice(from,to).replace(/\s+/g,' ').trim()});}return {questionText:text.slice(0,h[0].index).replace(/\s*Select one(?: or more)?\s*:?\s*$/i,'').trim(),options};}}
+ return {questionText:stem.join('\n').replace(/\s*Select one(?: or more)?\s*:?\s*$/i,'').trim()||text.trim(),options};
+}
+function parseMatching(value,answer){
+ const items=[];for(const line of str(value).split(/\r?\n/)){const m=line.trim().match(/^(.+?)\s+Chọn\s*(?:\.\.\.|…|\.{1,3})\s*$/i);if(m&&m[1].trim()&&!items.includes(m[1].trim()))items.push(m[1].trim());}
+ const map={},parts=str(answer).split(/,\s*(?=[^,]{1,120}\s*(?:→|->|=>))/);for(const part of parts){const m=part.match(/^\s*(.+?)\s*(?:→|->|=>)\s*(.+?)\s*$/);if(m)map[m[1].trim()]=m[2].trim();}
+ return {items,choices:Object.values(map),map,mapped:items.length>0&&items.every(x=>Boolean(map[x]))};
+}
+function inferQuestionChapter(candidates,topics,text){
+ const t=String(text||''),rules=[
+ ['ch7',/(security|secure|encrypt|decrypt|cryptograph|firewall|malware|virus|authentication|authorization|cia triad|confidentiality|integrity|availability|dos|ddos|attack|vulnerability|password|an ninh|mã hóa|mật khẩu)/i],
+ ['ch6',/(active director|domain controller|workgroup|windows server|ntfs|user profile|group policy|linux|file server|print server|administrator|remote desktop|shared folder|ipconfig|ip configuration)/i],
+ ['ch5',/(dns|dhcp|ftp|tftp|http|https|smtp|pop3|imap|telnet|ssh|snmp|network service|port\s*\d|web server|email server|mail server|name resolution|dịch vụ mạng)/i],
+ ['ch4',/(routing|router|rip|ospf|eigrp|bgp|dijkstra|next hop|route add|routing table|static route|dynamic route|traceroute|tracert|định tuyến|bảng định tuyến)/i],
+ ['ch3',/(ipv4|ipv6|ip address|subnet|subnet mask|cidr|vlsm|broadcast address|network address|host address|arp|icmp|mac address|private address|địa chỉ ip|địa chỉ mạng|subnetting|rarp)/i],
+ ['ch2',/(ethernet|wlan|wi.?fi|wireless|vlan|trunk|stp|vtp|switch|hub|bridge|repeater|collision domain|broadcast domain|cable|twisted pair|coaxial|fiber optic|topology|cáp|môi trường truyền dẫn|rj.?45|modem)/i],
+ ['ch1',/(osi|tcp\/ip|network layer|transport layer|data link layer|physical layer|application layer|session layer|presentation layer|encapsulation|packet|segment|frame|udp header|tcp header|tcp flag|three-way handshake|bit rate|bandwidth|throughput|latency|delay|multiplex|transmission|propagation|queuing|protocol stack|tốc độ truyền|độ trễ|đóng gói dữ liệu|client.?server|peer.?to.?peer)/i]
+ ];
+ for(const [ch,re] of rules)if(re.test(t))return ch;
+ const tm={'osi/tcp-ip':'ch1','network fundamentals':'ch1','transmission/delay/multiplexing':'ch1','lan/ethernet':'ch2','wlan/wi-fi':'ch2','cabling/physical media':'ch2','mac addressing':'ch3','ipv4 addressing':'ch3','ipv6':'ch3','arp/icmp':'ch3','subnetting/cidr/vlsm':'ch3','routing':'ch4','vlan/stp':'ch2','switching':'ch2','network services/ports':'ch5','windows/system administration':'ch6','security/monitoring':'ch7','cryptography':'ch7'};
+ const inferred=[...new Set((topics||[]).map(x=>tm[String(x).toLowerCase()]).filter(Boolean))];if(inferred.length===1)return inferred[0];return candidates?.length===1?'ch'+candidates[0]:'';
 }
 function normalizeText(value){
  return str(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
@@ -74,36 +87,32 @@ function mapAnswerToOptions(answer,options,questionType){
  return {value:null,mapped:false};
 }
 function normalize(raw,i){
- const questionId=String(first(raw,['questionId','question_id','id','uid','bankId','code'],`mmt-${i+1}`));
- const directChapter=String(first(raw,['chapterId','chapter_id','chapter','chapterCandidate','chapter_candidate'],''));
- const directMatch=directChapter.match(/(?:ch(?:apter)?\\s*)?(\\d+)/i);
+ const questionId=String(first(raw,['questionId','question_id','id','uid','bankId','code'],'mmt-'+(i+1)));
+ const direct=String(first(raw,['chapterId','chapter_id','chapter','chapterCandidate','chapter_candidate'],'')).match(/(?:ch(?:apter)?\s*)?(\d+)/i);
  const candidates=[...new Set((Array.isArray(raw.chapter_candidates)?raw.chapter_candidates:Array.isArray(raw.chapterCandidates)?raw.chapterCandidates:[]).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=7))];
- const chapterNumber=directMatch?Number(directMatch[1]):candidates.length===1?candidates[0]:0;
- const chapterId=chapterNumber>=1&&chapterNumber<=7?`ch${chapterNumber}`:'';
- const topicIds=[...new Set((Array.isArray(raw.topics)?raw.topics:Array.isArray(raw.topicIds)?raw.topicIds:[]).map(str).map(x=>x.trim()).filter(Boolean))];
- const topic=str(first(raw,['topicId','topic_id','topic','subtopic','subTopic'],topicIds.length===1?topicIds[0]:''));
- const rawType=String(first(raw,['questionType','question_type','type','kind'],'single_choice')).toLowerCase();
- const parsed=parsePromptAndOptions(first(raw,['prompt_and_options','promptAndOptions','questionText','question_text','question','prompt','content','text','question_content'],''));
- const explicitOptions=first(raw,['options','choices','optionList','answerOptions'],null);
- let options=Array.isArray(explicitOptions)?explicitOptions.map((x,j)=>typeof x==='string'?{id:String.fromCharCode(65+j),text:x}:x):parsed.options;
- let questionType=/multiple|multi|nhiều/.test(rawType)?'multiple_select':/match|drag|ghép/.test(rawType)?'matching':/fill|blank|điền/.test(rawType)?'fill_blank':/short|numeric|tính/.test(rawType)?(options.length?'single_choice':'short_answer'):/calculation|diagram/.test(rawType)?(options.length?'single_choice':'short_answer'):'single_choice';
- const answer=first(raw,['correctAnswer','correct_answer','answerKey','answer_key','source_answer_key','sourceAnswerKey','answer','correct','key'],null);
- const answerStatus=str(first(raw,['answer_key_status','answerKeyStatus'],''));
- const unsafeAnswer=/manual_validation|likely_error|needs_correction|needs_review/i.test(answerStatus);
- const mapped=unsafeAnswer?{value:null,mapped:false}:mapAnswerToOptions(answer,options,questionType);
- const page=Number(first(raw,['sourcePage','source_page','page','pageNumber','pdfPage'],NaN));
- const sourceQuestionNumber=Number(first(raw,['source_question_number','sourceQuestionNumber'],NaN));
- const imageIds=Array.isArray(raw.imageIds)?raw.imageIds:[];
+ const topics=[...new Set((Array.isArray(raw.topics)?raw.topics:Array.isArray(raw.topicIds)?raw.topicIds:[]).map(str).map(x=>x.trim()).filter(Boolean))];
  const sourceText=str(first(raw,['prompt_and_options','promptAndOptions','questionText','question_text','question','prompt','content','text','question_content'],raw));
- return {questionId,chapterId,chapterCandidates:candidates,topicId:topic,topicIds,subTopicId:str(first(raw,['subTopicId','sub_topic_id'],'')),questionType,
-  questionText:parsed.questionText||sourceText.trim(),options,correctAnswer:mapped.value,answerKeyMapped:mapped.mapped,
-  sourceAnswerKey:answer===null? '':str(answer),answerKeyStatus:answerStatus,
-  acceptedAnswers:Array.isArray(raw.acceptedAnswers)?raw.acceptedAnswers.map(String):[],explanation:str(first(raw,['explanation','solution','rationale'],'')),
-  solutionSteps:Array.isArray(raw.solutionSteps)?raw.solutionSteps.map(str):[],imageIds,imageDescription:str(first(raw,['imageDescription','image_description'],'')),needsImageReview:(rawType.includes('diagram')||/sơ đồ|hình bên|figure|diagram/i.test(sourceText))&&!imageIds.length,
-  questionLevel:first(raw,['questionLevel','question_level','level'],null)===null?null:Math.max(1,Math.min(20,Number(first(raw,['questionLevel','question_level','level'],1))||1)),
+ const chapterId=direct&&Number(direct[1])>=1&&Number(direct[1])<=7?'ch'+Number(direct[1]):inferQuestionChapter(candidates,topics,sourceText);
+ const parsed=parsePromptAndOptions(sourceText),explicit=first(raw,['options','choices','optionList','answerOptions'],null);
+ const options=Array.isArray(explicit)?explicit.map((x,j)=>typeof x==='string'?{id:String.fromCharCode(65+j),text:x}:x):parsed.options;
+ const rawType=String(first(raw,['questionType','question_type','type','kind'],'single_choice')).toLowerCase();
+ const isFill=/(?:_{3,}|\[\s*blank\s*\]|fill in the blank|điền vào chỗ trống)/i.test(sourceText);
+ const isMulti=/(?:select one or more|choose all that apply|choose two|choose three|choose four|select all|chọn tất cả|chọn nhiều)/i.test(sourceText);
+ const questionType=isFill?'fill_blank':(/match|drag|ghép/.test(rawType)?'drag_drop':(/multiple|multi|nhiều/.test(rawType)||isMulti?'multiple_select':/fill|blank|điền/.test(rawType)?'fill_blank':/short|numeric/.test(rawType)?(options.length?'single_choice':'short_answer'):/calculation|diagram/.test(rawType)?(options.length?'single_choice':'short_answer'):(options.length?'single_choice':'short_answer')));
+ const answer=first(raw,['correctAnswer','correct_answer','answerKey','answer_key','source_answer_key','sourceAnswerKey','answer','correct','key'],null),status=str(first(raw,['answer_key_status','answerKeyStatus'],''));
+ const unsafe=/manual_validation|likely_error|needs_correction|needs_review/i.test(status),matching=questionType==='drag_drop'?parseMatching(sourceText,answer):{items:[],choices:[],map:{},mapped:false};
+ const mapped=unsafe?{value:null,mapped:false}:questionType==='drag_drop'?{value:matching.map,mapped:matching.mapped}:mapAnswerToOptions(answer,options,questionType);
+ const page=Number(first(raw,['sourcePage','source_page','page','pageNumber','pdfPage'],NaN)),qn=Number(first(raw,['source_question_number','sourceQuestionNumber'],NaN));
+ const imageIds=Array.isArray(raw.imageIds)?raw.imageIds:[],needsImageReview=(rawType.includes('diagram')||/(xem hình|hình vẽ|sơ đồ|figure|diagram|as shown|graphic below)/i.test(sourceText))&&!imageIds.length;
+ const rawLevel=Number(first(raw,['questionLevel','question_level','level'],0)),level=rawLevel>=1&&rawLevel<=20?rawLevel:Math.max(1,Math.min(20,questionType==='short_answer'?8:questionType==='fill_blank'?6:questionType==='drag_drop'?9:questionType==='multiple_select'?7:3));
+ const trusted=/^(extracted_from_Moodle_review|extracted_from_Moodle_review_verified_against_uploaded_copy|verified_from_red_answer_marking|corrected_by_deterministic_ipv4_subnet_calculation|auto_solved_from_question_and_networking_rules|auto_solved_by_ipv4_subnet_calculation)$/i.test(status),mappedTrusted=Boolean(mapped.mapped&&trusted&&!unsafe);
+ return {questionId,chapterId,chapterCandidates:candidates,topicId:str(first(raw,['topicId','topic_id','topic','subtopic','subTopic'],topics.length===1?topics[0]:'')),topicIds:topics,subTopicId:str(first(raw,['subTopicId','sub_topic_id'],'')),
+  questionType,questionText:parsed.questionText||sourceText.trim(),options,matchingItems:matching.items,matchingChoices:matching.choices,correctAnswer:mappedTrusted?mapped.value:null,answerKeyMapped:mappedTrusted,
+  sourceAnswerKey:answer===null?'':str(answer),answerKeyStatus:status,acceptedAnswers:Array.isArray(raw.acceptedAnswers)?raw.acceptedAnswers.map(String):[],explanation:str(first(raw,['explanation','auto_answer_explanation','solution','rationale'],'')),
+  solutionSteps:Array.isArray(raw.solutionSteps)?raw.solutionSteps.map(str):[],imageIds,imageDescription:str(first(raw,['imageDescription','image_description'],'')),needsImageReview,questionLevel:level,
   sourceType:str(first(raw,['sourceType','source_type','source','origin'],'original_bank')),sourceReference:str(first(raw,['sourceReference','source_reference','sourceFile','source_file','file'],'')),
-  sourcePage:Number.isFinite(page)?page:null,sourceQuestionNumber:Number.isFinite(sourceQuestionNumber)?sourceQuestionNumber:null,sourceSet:str(first(raw,['sourceSet','source_set'],'')),
-  reviewStatus:'pending',isActive:true,examEligible:false,sourceAnswerAvailable:answer!==null&&!unsafeAnswer,sourcePayload:raw};
+  sourcePage:Number.isFinite(page)?page:null,sourceQuestionNumber:Number.isFinite(qn)?qn:null,sourceSet:str(first(raw,['sourceSet','source_set'],'')),
+  questionImageUrl:str(first(raw,['questionImageUrl','question_image_url','imageUrl'],'')),reviewStatus:mappedTrusted?'approved':'needs_review',isActive:true,examEligible:mappedTrusted&&!needsImageReview,sourceAnswerAvailable:answer!==null&&!unsafe,sourcePayload:raw};
 }
 async function seedBank(){
  if(await Question.estimatedDocumentCount())return;
@@ -134,13 +143,52 @@ async function migrateQuestionBankNormalization(){
  await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
  console.log('Question bank normalization v2:',docs.length,'records; mapped answers:',mapped,'unmapped/manual review:',unmapped);
 }
+async function migrateQuestionBankAutoReviewV3(){
+ const migrationId='question-bank-auto-review-v3';
+ if(await SystemConfig.findById(migrationId))return;
+ const p=path.join(root,'data','auto-review-v3.json.gz.b64');
+ if(!fs.existsSync(p)){console.warn('Auto-review V3 bundle missing; migration skipped.');return;}
+ const zlib=await import('node:zlib'),bundle=JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(p,'utf8').trim(),'base64')).toString('utf8'));
+ const patches=new Map((bundle.patches||[]).map(x=>[String(x.id),x])),bank=JSON.parse(fs.readFileSync(path.join(root,'data','question-bank.json'),'utf8'));
+ const items=Array.isArray(bank)?bank:(bank.items||[]),ops=[];let mapped=0,needsReview=0;
+ for(let i=0;i<items.length;i++){
+  const raw={...items[i]},patch=patches.get(String(raw.id||raw.questionId))||{};
+  if(patch.source_answer_key!==undefined)raw.source_answer_key=patch.source_answer_key;
+  if(patch.answer_key_status)raw.answer_key_status=patch.answer_key_status;
+  if(patch.question_type)raw.question_type=patch.question_type;
+  if(patch.explanation)raw.explanation=patch.explanation;
+  const fresh=normalize(raw,i),status=String(patch.answer_key_status||fresh.answerKeyStatus);
+  const verified=/^(extracted_from_Moodle_review|extracted_from_Moodle_review_verified_against_uploaded_copy|verified_from_red_answer_marking|corrected_by_deterministic_ipv4_subnet_calculation|auto_solved_from_question_and_networking_rules|auto_solved_by_ipv4_subnet_calculation|corrected_by_protocol_port_verification|auto_solved_by_cdma_inner_product|auto_solved_from_route_table|auto_solved_from_static_route_and_network_topology)$/i.test(status);
+  if(fresh.answerKeyMapped&&verified){fresh.reviewStatus='approved';fresh.examEligible=!fresh.needsImageReview;mapped++;}else needsReview++;
+  ops.push({updateOne:{filter:{questionId:fresh.questionId},update:{$set:{
+   chapterId:fresh.chapterId,chapterCandidates:fresh.chapterCandidates,topicId:fresh.topicId,topicIds:fresh.topicIds,questionType:fresh.questionType,
+   questionText:fresh.questionText,options:fresh.options,matchingItems:fresh.matchingItems,matchingChoices:fresh.matchingChoices,correctAnswer:fresh.correctAnswer,
+   answerKeyMapped:fresh.answerKeyMapped,sourceAnswerKey:fresh.sourceAnswerKey,answerKeyStatus:fresh.answerKeyStatus,acceptedAnswers:fresh.acceptedAnswers,
+   explanation:fresh.explanation,questionLevel:fresh.questionLevel,reviewStatus:fresh.reviewStatus,examEligible:fresh.examEligible,
+   sourceAnswerAvailable:fresh.sourceAnswerAvailable,needsImageReview:fresh.needsImageReview,questionImageUrl:fresh.questionImageUrl
+  }},upsert:true}});
+ }
+ for(let i=0;i<ops.length;i+=100)await Question.bulkWrite(ops.slice(i,i+100),{ordered:false});
+ await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
+ console.log('Auto-review V3:',ops.length,'source questions; mapped:',mapped,'needs review:',needsReview);
+}
 async function ensureAdmin(){const email=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase(),password=String(process.env.ADMIN_PASSWORD||'');if(!email||!password){console.warn('Admin bootstrap skipped: ADMIN_EMAIL and ADMIN_PASSWORD are not configured.');return;}const existing=await User.findOne({email});if(!existing){await User.create({name:'Quản trị hệ thống',email,passwordHash:await bcrypt.hash(password,12),role:'admin'});return;}if(existing.role!=='admin'){existing.role='admin';await existing.save();}}
 async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';let config=await SystemConfig.findById(id);if(config?.value){SECRET=config.value;return;}const generated=crypto.randomBytes(64).toString('base64url');try{config=await SystemConfig.create({_id:id,value:generated});SECRET=config.value;}catch(error){config=await SystemConfig.findById(id);if(!config?.value)throw error;SECRET=config.value;}}
 function auth(req,res,next){try{const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)throw new Error('missing');req.user=jwt.verify(token,SECRET);next();}catch{return res.status(401).json({error:'Vui lòng đăng nhập để tiếp tục.'});}}
 function isAdmin(req,res,next){if(req.user?.role!=='admin')return res.status(403).json({error:'Bạn không có quyền quản trị.'});next();}
-function safe(q,answers=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus};if(answers){out.correctAnswer=x.correctAnswer;out.acceptedAnswers=x.acceptedAnswers;out.sourceAnswerKey=x.sourceAnswerKey;}return out;}
-function canon(v){if(Array.isArray(v))return v.map(canon).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));if(v&&typeof v==='object')return Object.keys(v).sort().reduce((o,k)=>(o[k]=canon(v[k]),o),{});return typeof v==='string'?v.trim().toLowerCase():v;}
-function grade(q,a){if(!q.answerKeyMapped||q.correctAnswer===null||q.correctAnswer===undefined)return null;if(q.questionType==='matching')return normalizeText(a)===normalizeText(q.correctAnswer);if(q.questionType==='multiple_select')return JSON.stringify(canon(a||[]))===JSON.stringify(canon(q.correctAnswer));const values=[q.correctAnswer,...(q.acceptedAnswers||[])].map(x=>normalizeText(x));return values.includes(normalizeText(a));}
+function safe(q,answers=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus};if(answers){out.correctAnswer=x.correctAnswer;out.acceptedAnswers=x.acceptedAnswers;out.sourceAnswerKey=x.sourceAnswerKey;}return out;}
+function canon(v){
+ if(Array.isArray(v))return v.map(canon).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+ if(v&&typeof v==='object')return Object.keys(v).sort().reduce((o,k)=>(o[k]=canon(v[k]),o),{});
+ return typeof v==='string'?normalizeText(v):v;
+}
+function grade(q,a){
+ if(!q.answerKeyMapped||q.correctAnswer===null||q.correctAnswer===undefined)return null;
+ if(q.questionType==='matching'||q.questionType==='drag_drop')return JSON.stringify(canon(a||{}))===JSON.stringify(canon(q.correctAnswer));
+ if(q.questionType==='multiple_select')return JSON.stringify(canon(a||[]))===JSON.stringify(canon(q.correctAnswer));
+ return [q.correctAnswer,...(q.acceptedAnswers||[])].map(normalizeText).includes(normalizeText(a));
+}
+app.get('/api/health'
 app.get('/api/health',(req,res)=>res.json({ok:true,service:'mangmaytinh-ute-lms',time:new Date().toISOString()}));
 app.post('/api/auth/register',async(req,res)=>{try{const email=str(req.body.email).trim().toLowerCase(),password=str(req.body.password),name=str(req.body.name||'Sinh viên').trim().slice(0,80);if(!/^\S+@\S+\.\S+$/.test(email)||password.length<8)return res.status(400).json({error:'Email không hợp lệ hoặc mật khẩu phải có ít nhất 8 ký tự.'});if(await User.findOne({email}))return res.status(409).json({error:'Email đã được sử dụng.'});const u=await User.create({name,email,passwordHash:await bcrypt.hash(password,12),role:'student'});res.status(201).json({user:{id:u.id,name:u.name,email:u.email,role:u.role}});}catch{return res.status(500).json({error:'Không thể tạo tài khoản.'});}});
 app.post('/api/auth/login',async(req,res)=>{const email=str(req.body.email).trim().toLowerCase(),u=await User.findOne({email});if(!u||!await bcrypt.compare(str(req.body.password),u.passwordHash))return res.status(401).json({error:'Email hoặc mật khẩu không chính xác.'});const token=jwt.sign({id:u.id,email:u.email,role:u.role,name:u.name},SECRET,{expiresIn:'7d'});res.cookie(COOKIE,token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',maxAge:7*86400000});res.json({user:{id:u.id,name:u.name,email:u.email,role:u.role}});});
@@ -150,7 +198,28 @@ app.get('/api/chapters',auth,async(req,res)=>{const stats=await Question.aggrega
 app.get('/api/dashboard',auth,async(req,res)=>{const uid=new mongoose.Types.ObjectId(req.user.id);const [total,practiced,wrong,attemptCount,acc,cc]=await Promise.all([Question.countDocuments({isActive:true}),Progress.countDocuments({userId:uid,isPracticed:true}),Progress.countDocuments({userId:uid,isPracticed:true,latestResult:false}),Attempt.countDocuments({userId:uid}),Attempt.aggregate([{$match:{userId:uid}},{$group:{_id:null,correct:{$sum:{$cond:['$isCorrect',1,0]}},total:{$sum:1}}}]),Question.aggregate([{$match:{isActive:true}},{$group:{_id:'$chapterId',total:{$sum:1}}}])]);res.json({total,practiced,unpracticed:Math.max(0,total-practiced),progress:total?Math.round(practiced/total*1000)/10:0,wrong,attemptCount,accuracy:acc[0]?.total?Math.round(acc[0].correct/acc[0].total*1000)/10:0,chapters:CHAPTERS.map(c=>({...c,total:cc.find(x=>x._id===c.id)?.total||0}))});});
 app.get('/api/topics',auth,async(req,res)=>{const rows=await Question.aggregate([{$match:{isActive:true,chapterId:String(req.query.chapterId||'')}},{$unwind:'$topicIds'},{$group:{_id:'$topicIds',total:{$sum:1}}},{$sort:{_id:1}}]);res.json({topics:rows.filter(x=>x._id).map(x=>({id:x._id,title:x._id,total:x.total}))});});
 app.get('/api/questions',auth,async(req,res)=>{const f={isActive:true};if(req.query.chapterId)f.chapterId=String(req.query.chapterId);if(req.query.topicId)f.topicIds=String(req.query.topicId);if(req.query.type)f.questionType=String(req.query.type);if(req.query.level)f.questionLevel=Number(req.query.level);const qs=await Question.find(f).sort({chapterId:1,questionId:1}).limit(Math.min(500,Number(req.query.limit)||200));res.json({questions:qs.map(q=>safe(q))});});
-app.post('/api/sessions',auth,async(req,res)=>{const mode=str(req.body.mode||'random'),f={isActive:true};if(req.body.chapterId)f.chapterId=str(req.body.chapterId);if(req.body.topicId)f.topicIds=str(req.body.topicId);if(mode==='exam'){f.reviewStatus='approved';f.examEligible=true;f.answerKeyMapped=true;}if(mode==='wrong'){const w=await Progress.find({userId:req.user.id,isPracticed:true,latestResult:false}).select('questionId');f.questionId={$in:w.map(x=>x.questionId)};}if(mode==='unpracticed'){const p=await Progress.find({userId:req.user.id,isPracticed:true}).select('questionId');f.questionId={$nin:p.map(x=>x.questionId)};}const pool=await Question.find(f).select('questionId');if(mode==='exam'&&pool.length<40)return res.status(409).json({error:`Hiện có ${pool.length} câu đã duyệt, có đáp án chấm được và đủ điều kiện thi; cần 40 câu. Không tạo câu hỏi thay thế.`});const n=mode==='exam'?40:Math.min(Math.max(1,Number(req.body.count)||20),pool.length);if(!n)return res.status(404).json({error:'Không có câu hỏi phù hợp. Câu chưa được phân chương không xuất hiện trong luyện theo chương.'});const ids=pool.map(x=>x.questionId);for(let i=ids.length-1;i>0;i--){const j=crypto.randomInt(i+1);[ids[i],ids[j]]=[ids[j],ids[i]];}const selected=ids.slice(0,n),now=new Date(),expiresAt=mode==='exam'?new Date(now.getTime()+50*60000):null;const s=await Session.create({sessionId:crypto.randomUUID(),userId:req.user.id,mode,title:mode==='exam'?'Mô phỏng thi 40 câu':`Luyện tập ${n} câu`,questionIds:selected,answers:{},marked:[],startedAt:now,expiresAt,status:'in_progress',level:Number(req.body.level)||null,chapterId:f.chapterId,topicId:f.topicId});const qs=await Question.find({questionId:{$in:selected}});const m=new Map(selected.map((id,i)=>[id,i]));qs.sort((a,b)=>m.get(a.questionId)-m.get(b.questionId));res.json({session:{sessionId:s.sessionId,mode:s.mode,title:s.title,count:n,expiresAt:s.expiresAt,questions:qs.map(q=>safe(q))}});});app.get('/api/sessions/:id',auth,async(req,res)=>{const s=await Session.findOne({sessionId:req.params.id,userId:req.user.id,status:'in_progress'});if(!s)return res.status(404).json({error:'Không còn lượt làm đang mở.'});if(s.expiresAt&&Date.now()>=s.expiresAt.getTime())return res.status(410).json({error:'Đã hết giờ.'});const qs=await Question.find({questionId:{$in:s.questionIds}});const m=new Map(s.questionIds.map((id,i)=>[id,i]));qs.sort((a,b)=>m.get(a.questionId)-m.get(b.questionId));res.json({session:{sessionId:s.sessionId,mode:s.mode,title:s.title,expiresAt:s.expiresAt,answers:s.answers,marked:s.marked,questions:qs.map(q=>safe(q))}});});
+app.post('/api/sessions',auth,async(req,res)=>{
+ const mode=str(req.body.mode||'random'),f={isActive:true};
+ if(req.body.chapterId)f.chapterId=str(req.body.chapterId);
+ if(req.body.topicId)f.topicIds=str(req.body.topicId);
+ if(req.body.type)f.questionType=str(req.body.type);
+ if(req.body.level)f.questionLevel=Number(req.body.level);
+ if(mode==='exam'){f.reviewStatus='approved';f.examEligible=true;f.answerKeyMapped=true;}
+ if(mode==='wrong'){const w=await Progress.find({userId:req.user.id,isPracticed:true,latestResult:false}).select('questionId');f.questionId={$in:w.map(x=>x.questionId)};}
+ if(mode==='unpracticed'){const p=await Progress.find({userId:req.user.id,isPracticed:true}).select('questionId');f.questionId={$nin:p.map(x=>x.questionId)};}
+ const pool=await Question.find(f).select('questionId');
+ if(mode==='exam'&&pool.length<40)return res.status(409).json({error:'Hiện có '+pool.length+' câu đủ đáp án tự động xác minh; cần 40 câu.'});
+ const requested=req.body.count==='all'?pool.length:Math.max(1,Number(req.body.count)||20),n=mode==='exam'?40:Math.min(requested,pool.length);
+ if(!n)return res.status(404).json({error:'Không có câu hỏi phù hợp với bộ lọc đã chọn.'});
+ const ids=pool.map(x=>x.questionId);for(let i=ids.length-1;i>0;i--){const j=crypto.randomInt(i+1);[ids[i],ids[j]]=[ids[j],ids[i]];}
+ const selected=ids.slice(0,n),now=new Date(),expiresAt=mode==='exam'?new Date(now.getTime()+50*60000):null;
+ const s=await Session.create({sessionId:crypto.randomUUID(),userId:req.user.id,mode,title:mode==='exam'?'Mô phỏng thi 40 câu':'Luyện tập '+n+' câu',questionIds:selected,answers:{},marked:[],startedAt:now,expiresAt,status:'in_progress',level:Number(req.body.level)||null,chapterId:f.chapterId,topicId:f.topicId});
+ const qs=await Question.find({questionId:{$in:selected}}),order=new Map(selected.map((id,i)=>[id,i]));qs.sort((a,b)=>order.get(a.questionId)-order.get(b.questionId));
+ const shuffle=a=>{const x=[...(a||[])];for(let i=x.length-1;i>0;i--){const j=crypto.randomInt(i+1);[x[i],x[j]]=[x[j],x[i]];}return x;};
+ const questions=qs.map(q=>{const v=safe(q);if(v.options?.length)v.options=shuffle(v.options);if(v.matchingChoices?.length)v.matchingChoices=shuffle(v.matchingChoices);return v;});
+ res.json({session:{sessionId:s.sessionId,mode:s.mode,title:s.title,count:n,available:pool.length,requestedCount:req.body.count==='all'?'all':requested,clamped:mode!=='exam'&&requested>pool.length,expiresAt:s.expiresAt,questions}});
+});
+app.get('/api/sessions/:id',auth,async(req,res)=>{const s=await Session.findOne({sessionId:req.params.id,userId:req.user.id,status:'in_progress'});if(!s)return res.status(404).json({error:'Không còn lượt làm đang mở.'});if(s.expiresAt&&Date.now()>=s.expiresAt.getTime())return res.status(410).json({error:'Đã hết giờ.'});const qs=await Question.find({questionId:{$in:s.questionIds}});const m=new Map(s.questionIds.map((id,i)=>[id,i]));qs.sort((a,b)=>m.get(a.questionId)-m.get(b.questionId));res.json({session:{sessionId:s.sessionId,mode:s.mode,title:s.title,expiresAt:s.expiresAt,answers:s.answers,marked:s.marked,questions:qs.map(q=>safe(q))}});});
 app.post('/api/sessions/:id/answer',auth,async(req,res)=>{const s=await Session.findOne({sessionId:req.params.id,userId:req.user.id,status:'in_progress'});if(!s)return res.status(404).json({error:'Không tìm thấy lượt luyện.'});if(s.expiresAt&&Date.now()>=s.expiresAt.getTime()){s.status='submitted';s.completedAt=new Date();await s.save();return res.status(410).json({error:'Đã hết giờ, bài thi được tự động nộp.'});}const qid=str(req.body.questionId);if(!s.questionIds.includes(qid))return res.status(400).json({error:'Câu hỏi không thuộc lượt này.'});s.answers={...s.answers,[qid]:req.body.answer};if(req.body.marked===true&&!s.marked.includes(qid))s.marked.push(qid);if(req.body.marked===false)s.marked=s.marked.filter(x=>x!==qid);await s.save();if(s.mode==='exam')return res.json({saved:true,graded:false});const q=await Question.findOne({questionId:qid});if(!q||!q.answerKeyMapped||q.correctAnswer===null||q.correctAnswer===undefined)return res.json({saved:true,graded:false,notice:'Câu hỏi chưa có đáp án đã chuẩn hóa để chấm; câu trả lời vẫn được lưu.'});const ok=grade(q,req.body.answer);await Attempt.create({userId:req.user.id,questionId:qid,sessionId:s.sessionId,mode:s.mode,answer:req.body.answer,isCorrect:ok});const old=await Progress.findOne({userId:req.user.id,questionId:qid});await Progress.findOneAndUpdate({userId:req.user.id,questionId:qid},{$set:{lastAttemptAt:new Date(),latestResult:ok,latestAnswer:req.body.answer,isPracticed:true},$setOnInsert:{firstAttemptAt:new Date(),firstResult:ok},$inc:{attemptCount:1,wrongCount:ok?0:1}},{upsert:true});return res.json({saved:true,graded:true,isCorrect:ok,correctAnswer:q.correctAnswer,explanation:q.explanation});});
 async function scoreSession(s){const qs=await Question.find({questionId:{$in:s.questionIds}}),by=new Map(qs.map(q=>[q.questionId,q]));let correct=0,wrong=0,unanswered=0,ungraded=0;const out=[];for(const id of s.questionIds){const q=by.get(id),has=Object.prototype.hasOwnProperty.call(s.answers||{},id),a=s.answers?.[id];if(!has||a===null||a===''||(Array.isArray(a)&&!a.length)){unanswered++;}else{const g=q?grade(q,a):null;if(g===true)correct++;else if(g===false)wrong++;else ungraded++;}out.push(q?{...safe(q,true),userAnswer:a??null,isCorrect:gOrNull(q,a)}:null);}s.correctCount=correct;s.wrongCount=wrong;s.unansweredCount=unanswered;s.ungradedCount=ungraded;s.score=Math.round(correct/Math.max(1,correct+wrong+unanswered)*1000)/100;s.status='submitted';s.completedAt=new Date();await s.save();if(s.mode==='exam'){for(const qid of s.questionIds){const q=by.get(qid);if(!q||!q.answerKeyMapped||q.correctAnswer===null||q.correctAnswer===undefined)continue;const a=s.answers?.[qid];if(a===undefined)continue;const ok=grade(q,a);if(ok===null)continue;await Attempt.create({userId:s.userId,questionId:qid,sessionId:s.sessionId,mode:s.mode,answer:a,isCorrect:ok});await Progress.findOneAndUpdate({userId:s.userId,questionId:qid},{$set:{lastAttemptAt:new Date(),latestResult:ok,latestAnswer:a,isPracticed:true},$setOnInsert:{firstAttemptAt:new Date(),firstResult:ok},$inc:{attemptCount:1,wrongCount:ok?0:1}},{upsert:true});}}return {session:s,questions:out};}
 function gOrNull(q,a){return !q||q.correctAnswer===null||q.correctAnswer===undefined?null:grade(q,a);}
@@ -166,5 +235,5 @@ app.use('/sources',express.static(path.join(root,'assets','sources'),{maxAge:'1d
 app.use(express.static(path.join(root,'dist')));
 app.get(/.*/,(req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 app.use((err,req,res,next)=>{console.error('Request failed:',err.message);res.status(500).json({error:'Đã xảy ra lỗi hệ thống.'});});
-async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}
+async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}
 start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
