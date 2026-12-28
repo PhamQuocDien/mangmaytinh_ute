@@ -18,10 +18,10 @@ app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'},contentSecurit
 app.use(express.json({limit:'5mb'}));app.use(cookieParser());
 app.use('/api',rateLimit({windowMs:60000,limit:240,standardHeaders:true,legacyHeaders:false}));
 const userSchema=new mongoose.Schema({name:String,email:{type:String,unique:true,lowercase:true,trim:true},passwordHash:String,role:{type:String,enum:['student','admin'],default:'student'}},{versionKey:false});
-const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
-const progressSchema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,index:true},questionId:{type:String,index:true},firstAttemptAt:Date,lastAttemptAt:Date,attemptCount:{type:Number,default:0},firstResult:Boolean,latestResult:Boolean,isPracticed:{type:Boolean,default:false},isBookmarked:{type:Boolean,default:false},wrongCount:{type:Number,default:0},latestAnswer:mongoose.Schema.Types.Mixed},{versionKey:false});
+const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourcePageImageUrl:String,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
+const progressSchema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,index:true},questionId:{type:String,index:true},firstAttemptAt:Date,lastAttemptAt:Date,attemptCount:{type:Number,default:0},firstResult:Boolean,latestResult:Boolean,isPracticed:{type:Boolean,default:false},isBookmarked:{type:Boolean,default:false},wrongCount:{type:Number,default:0},latestAnswer:mongoose.Schema.Types.Mixed,isGraded:{type:Boolean,default:false},gradingStatus:{type:String,default:'ungraded'}},{versionKey:false});
 progressSchema.index({userId:1,questionId:1},{unique:true});
-const attemptSchema=new mongoose.Schema({userId:mongoose.Schema.Types.ObjectId,questionId:String,sessionId:String,mode:String,answer:mongoose.Schema.Types.Mixed,isCorrect:Boolean,createdAt:{type:Date,default:Date.now}},{versionKey:false});
+const attemptSchema=new mongoose.Schema({userId:mongoose.Schema.Types.ObjectId,questionId:String,sessionId:String,mode:String,answer:mongoose.Schema.Types.Mixed,isCorrect:Boolean,isGraded:{type:Boolean,default:false},createdAt:{type:Date,default:Date.now}},{versionKey:false});
 const sessionSchema=new mongoose.Schema({sessionId:{type:String,unique:true},userId:mongoose.Schema.Types.ObjectId,mode:String,title:String,questionIds:[String],answers:mongoose.Schema.Types.Mixed,marked:[String],startedAt:Date,expiresAt:Date,completedAt:Date,status:String,score:Number,correctCount:Number,wrongCount:Number,unansweredCount:Number,ungradedCount:Number,level:Number,chapterId:String,topicId:String},{versionKey:false});
 const User=mongoose.model('User',userSchema),Question=mongoose.model('Question',questionSchema),Progress=mongoose.model('Progress',progressSchema),Attempt=mongoose.model('Attempt',attemptSchema),Session=mongoose.model('Session',sessionSchema),SystemConfig=mongoose.model('SystemConfig',new mongoose.Schema({_id:String,value:String},{versionKey:false}));
 const CHAPTERS=[['ch1','Tổng quan về mạng máy tính'],['ch2','Mạng LAN và Wireless LAN'],['ch3','Địa chỉ IP'],['ch4','Các kỹ thuật phổ biến trên hạ tầng mạng'],['ch5','Dịch vụ mạng'],['ch6','Các mô hình quản trị hệ thống mạng'],['ch7','An ninh mạng']].map(([id,title],i)=>({id,title,number:i+1}));
@@ -195,11 +195,29 @@ async function migrateQuestionBankAutoReviewV3(){
  await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
  console.log('Auto-review V4:',ops.length,'source questions; mapped:',mapped,'needs review:',needsReview);
 }
+async function deduplicateSessionAttempts(){
+ const migrationId='attempt-dedupe-session-question-v1';
+ if(await SystemConfig.findById(migrationId))return;
+ await Attempt.updateMany({isGraded:{$exists:false},isCorrect:{$in:[true,false]}},{$set:{isGraded:true}});
+ await Attempt.updateMany({isGraded:{$exists:false}},{$set:{isGraded:false}});
+ const groups=await Attempt.aggregate([
+  {$sort:{createdAt:-1}},
+  {$group:{_id:{userId:'$userId',sessionId:'$sessionId',questionId:'$questionId'},ids:{$push:'$_id'}}},
+  {$match:{$expr:{$gt:[{$size:'$ids'},1]}}},
+  {$project:{duplicates:{$slice:['$ids',1,1000]}}},
+  {$unwind:'$duplicates'},
+  {$group:{_id:null,ids:{$push:'$duplicates'}}}
+ ]);
+ const ids=groups[0]?.ids||[];
+ if(ids.length)await Attempt.deleteMany({_id:{$in:ids}});
+ await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
+ console.log('Removed duplicate same-session attempt rows:',ids.length);
+}
 async function ensureAdmin(){const email=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase(),password=String(process.env.ADMIN_PASSWORD||'');if(!email||!password){console.warn('Admin bootstrap skipped: ADMIN_EMAIL and ADMIN_PASSWORD are not configured.');return;}const existing=await User.findOne({email});if(!existing){await User.create({name:'Quản trị hệ thống',email,passwordHash:await bcrypt.hash(password,12),role:'admin'});return;}if(existing.role!=='admin'){existing.role='admin';await existing.save();}}
 async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';let config=await SystemConfig.findById(id);if(config?.value){SECRET=config.value;return;}const generated=crypto.randomBytes(64).toString('base64url');try{config=await SystemConfig.create({_id:id,value:generated});SECRET=config.value;}catch(error){config=await SystemConfig.findById(id);if(!config?.value)throw error;SECRET=config.value;}}
 function auth(req,res,next){try{const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)throw new Error('missing');req.user=jwt.verify(token,SECRET);next();}catch{return res.status(401).json({error:'Vui lòng đăng nhập để tiếp tục.'});}}
 function isAdmin(req,res,next){if(req.user?.role!=='admin')return res.status(403).json({error:'Bạn không có quyền quản trị.'});next();}
-function safe(q,answers=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus};if(answers){out.correctAnswer=x.correctAnswer;out.acceptedAnswers=x.acceptedAnswers;out.sourceAnswerKey=x.sourceAnswerKey;}return out;}
+function safe(q,answers=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourcePageImageUrl:x.sourcePageImageUrl||'',sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus};if(answers){out.correctAnswer=x.correctAnswer;out.acceptedAnswers=x.acceptedAnswers;out.sourceAnswerKey=x.sourceAnswerKey;}return out;}
 function canon(v){
  if(Array.isArray(v))return v.map(canon).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
  if(v&&typeof v==='object')return Object.keys(v).sort().reduce((o,k)=>(o[k]=canon(v[k]),o),{});
@@ -217,7 +235,18 @@ app.post('/api/auth/login',async(req,res)=>{const email=str(req.body.email).trim
 app.post('/api/auth/logout',(req,res)=>{res.clearCookie(COOKIE);res.json({ok:true});});
 app.get('/api/auth/me',auth,(req,res)=>res.json({user:req.user}));
 app.get('/api/chapters',auth,async(req,res)=>{const stats=await Question.aggregate([{$match:{isActive:true}},{$group:{_id:'$chapterId',total:{$sum:1}}}]);res.json({chapters:CHAPTERS.map(c=>({...c,total:stats.find(s=>s._id===c.id)?.total||0}))});});
-app.get('/api/dashboard',auth,async(req,res)=>{const uid=new mongoose.Types.ObjectId(req.user.id);const [total,practiced,wrong,attemptCount,acc,cc]=await Promise.all([Question.countDocuments({isActive:true}),Progress.countDocuments({userId:uid,isPracticed:true}),Progress.countDocuments({userId:uid,isPracticed:true,latestResult:false}),Attempt.countDocuments({userId:uid}),Attempt.aggregate([{$match:{userId:uid}},{$group:{_id:null,correct:{$sum:{$cond:['$isCorrect',1,0]}},total:{$sum:1}}}]),Question.aggregate([{$match:{isActive:true}},{$group:{_id:'$chapterId',total:{$sum:1}}}])]);res.json({total,practiced,unpracticed:Math.max(0,total-practiced),progress:total?Math.round(practiced/total*1000)/10:0,wrong,attemptCount,accuracy:acc[0]?.total?Math.round(acc[0].correct/acc[0].total*1000)/10:0,chapters:CHAPTERS.map(c=>({...c,total:cc.find(x=>x._id===c.id)?.total||0}))});});
+app.get('/api/dashboard',auth,async(req,res)=>{
+ const uid=new mongoose.Types.ObjectId(req.user.id);
+ const [total,practiced,wrong,attemptCount,acc,cc]=await Promise.all([
+  Question.countDocuments({isActive:true}),
+  Progress.countDocuments({userId:uid,isPracticed:true}),
+  Progress.countDocuments({userId:uid,isPracticed:true,isGraded:true,latestResult:false}),
+  Attempt.countDocuments({userId:uid}),
+  Attempt.aggregate([{$match:{userId:uid,isGraded:true}},{$group:{_id:null,correct:{$sum:{$cond:[{$eq:['$isCorrect',true]},1,0]}},total:{$sum:1}}}]),
+  Question.aggregate([{$match:{isActive:true}},{$group:{_id:'$chapterId',total:{$sum:1}}}])
+ ]);
+ res.json({total,practiced,unpracticed:Math.max(0,total-practiced),progress:total?Math.round(practiced/total*1000)/10:0,wrong,attemptCount,gradedAttemptCount:acc[0]?.total||0,accuracy:acc[0]?.total?Math.round(acc[0].correct/acc[0].total*1000)/10:0,chapters:CHAPTERS.map(c=>({...c,total:cc.find(x=>x._id===c.id)?.total||0}))});
+});
 app.get('/api/topics',auth,async(req,res)=>{const rows=await Question.aggregate([{$match:{isActive:true,chapterId:String(req.query.chapterId||'')}},{$unwind:'$topicIds'},{$group:{_id:'$topicIds',total:{$sum:1}}},{$sort:{_id:1}}]);res.json({topics:rows.filter(x=>x._id).map(x=>({id:x._id,title:x._id,total:x.total}))});});
 app.get('/api/questions',auth,async(req,res)=>{const f={isActive:true};if(req.query.chapterId)f.chapterId=String(req.query.chapterId);if(req.query.topicId)f.topicIds=String(req.query.topicId);if(req.query.type)f.questionType=String(req.query.type);if(req.query.level)f.questionLevel=Number(req.query.level);const qs=await Question.find(f).sort({chapterId:1,questionId:1}).limit(Math.min(500,Number(req.query.limit)||200));res.json({questions:qs.map(q=>safe(q))});});
 app.post('/api/sessions',auth,async(req,res)=>{
@@ -225,9 +254,9 @@ app.post('/api/sessions',auth,async(req,res)=>{
  if(req.body.chapterId)f.chapterId=str(req.body.chapterId);
  if(req.body.topicId)f.topicIds=str(req.body.topicId);
  if(req.body.type)f.questionType=str(req.body.type);
- if(req.body.level)f.questionLevel=Number(req.body.level);
+ const requestedLevel=req.body.level;if(requestedLevel!==undefined&&requestedLevel!==null&&requestedLevel!==''&&requestedLevel!=='all'&&Number.isInteger(Number(requestedLevel))&&Number(requestedLevel)>=1)f.questionLevel=Number(requestedLevel);
  if(mode==='exam'){f.reviewStatus='approved';f.examEligible=true;f.answerKeyMapped=true;}
- if(mode==='wrong'){const w=await Progress.find({userId:req.user.id,isPracticed:true,latestResult:false}).select('questionId');f.questionId={$in:w.map(x=>x.questionId)};}
+ if(mode==='wrong'){const w=await Progress.find({userId:req.user.id,isPracticed:true,isGraded:true,latestResult:false}).select('questionId');f.questionId={$in:w.map(x=>x.questionId)};}
  if(mode==='unpracticed'){const p=await Progress.find({userId:req.user.id,isPracticed:true}).select('questionId');f.questionId={$nin:p.map(x=>x.questionId)};}
  const pool=await Question.find(f).select('questionId');
  if(mode==='exam'&&pool.length<40)return res.status(409).json({error:'Hiện có '+pool.length+' câu đủ đáp án tự động xác minh; cần 40 câu.'});
@@ -242,14 +271,73 @@ app.post('/api/sessions',auth,async(req,res)=>{
  res.json({session:{sessionId:s.sessionId,mode:s.mode,title:s.title,count:n,available:pool.length,requestedCount:req.body.count==='all'?'all':requested,clamped:mode!=='exam'&&requested>pool.length,expiresAt:s.expiresAt,questions}});
 });
 app.get('/api/sessions/:id',auth,async(req,res)=>{const s=await Session.findOne({sessionId:req.params.id,userId:req.user.id,status:'in_progress'});if(!s)return res.status(404).json({error:'Không còn lượt làm đang mở.'});if(s.expiresAt&&Date.now()>=s.expiresAt.getTime())return res.status(410).json({error:'Đã hết giờ.'});const qs=await Question.find({questionId:{$in:s.questionIds}});const m=new Map(s.questionIds.map((id,i)=>[id,i]));qs.sort((a,b)=>m.get(a.questionId)-m.get(b.questionId));res.json({session:{sessionId:s.sessionId,mode:s.mode,title:s.title,expiresAt:s.expiresAt,answers:s.answers,marked:s.marked,questions:qs.map(q=>safe(q))}});});
-app.post('/api/sessions/:id/answer',auth,async(req,res)=>{const s=await Session.findOne({sessionId:req.params.id,userId:req.user.id,status:'in_progress'});if(!s)return res.status(404).json({error:'Không tìm thấy lượt luyện.'});if(s.expiresAt&&Date.now()>=s.expiresAt.getTime()){s.status='submitted';s.completedAt=new Date();await s.save();return res.status(410).json({error:'Đã hết giờ, bài thi được tự động nộp.'});}const qid=str(req.body.questionId);if(!s.questionIds.includes(qid))return res.status(400).json({error:'Câu hỏi không thuộc lượt này.'});s.answers={...s.answers,[qid]:req.body.answer};if(req.body.marked===true&&!s.marked.includes(qid))s.marked.push(qid);if(req.body.marked===false)s.marked=s.marked.filter(x=>x!==qid);await s.save();if(s.mode==='exam')return res.json({saved:true,graded:false});const q=await Question.findOne({questionId:qid});if(!q||!q.answerKeyMapped||q.correctAnswer===null||q.correctAnswer===undefined)return res.json({saved:true,graded:false,notice:'Câu hỏi chưa có đáp án đã chuẩn hóa để chấm; câu trả lời vẫn được lưu.'});const ok=grade(q,req.body.answer);await Attempt.create({userId:req.user.id,questionId:qid,sessionId:s.sessionId,mode:s.mode,answer:req.body.answer,isCorrect:ok});const old=await Progress.findOne({userId:req.user.id,questionId:qid});await Progress.findOneAndUpdate({userId:req.user.id,questionId:qid},{$set:{lastAttemptAt:new Date(),latestResult:ok,latestAnswer:req.body.answer,isPracticed:true},$setOnInsert:{firstAttemptAt:new Date(),firstResult:ok},$inc:{attemptCount:1,wrongCount:ok?0:1}},{upsert:true});return res.json({saved:true,graded:true,isCorrect:ok,correctAnswer:q.correctAnswer,explanation:q.explanation});});
-async function scoreSession(s){const qs=await Question.find({questionId:{$in:s.questionIds}}),by=new Map(qs.map(q=>[q.questionId,q]));let correct=0,wrong=0,unanswered=0,ungraded=0;const out=[];for(const id of s.questionIds){const q=by.get(id),has=Object.prototype.hasOwnProperty.call(s.answers||{},id),a=s.answers?.[id];if(!has||a===null||a===''||(Array.isArray(a)&&!a.length)){unanswered++;}else{const g=q?grade(q,a):null;if(g===true)correct++;else if(g===false)wrong++;else ungraded++;}out.push(q?{...safe(q,true),userAnswer:a??null,isCorrect:gOrNull(q,a)}:null);}s.correctCount=correct;s.wrongCount=wrong;s.unansweredCount=unanswered;s.ungradedCount=ungraded;s.score=Math.round(correct/Math.max(1,correct+wrong+unanswered)*1000)/100;s.status='submitted';s.completedAt=new Date();await s.save();if(s.mode==='exam'){for(const qid of s.questionIds){const q=by.get(qid);if(!q||!q.answerKeyMapped||q.correctAnswer===null||q.correctAnswer===undefined)continue;const a=s.answers?.[qid];if(a===undefined)continue;const ok=grade(q,a);if(ok===null)continue;await Attempt.create({userId:s.userId,questionId:qid,sessionId:s.sessionId,mode:s.mode,answer:a,isCorrect:ok});await Progress.findOneAndUpdate({userId:s.userId,questionId:qid},{$set:{lastAttemptAt:new Date(),latestResult:ok,latestAnswer:a,isPracticed:true},$setOnInsert:{firstAttemptAt:new Date(),firstResult:ok},$inc:{attemptCount:1,wrongCount:ok?0:1}},{upsert:true});}}return {session:s,questions:out};}
-function gOrNull(q,a){return !q||q.correctAnswer===null||q.correctAnswer===undefined?null:grade(q,a);}
-app.post('/api/sessions/:id/submit',auth,async(req,res)=>{const s=await Session.findOne({sessionId:req.params.id,userId:req.user.id,status:'in_progress'});if(!s)return res.status(404).json({error:'Lượt làm không tồn tại hoặc đã nộp.'});const r=await scoreSession(s);res.json({result:{sessionId:s.sessionId,mode:s.mode,score:s.score,correct:s.correctCount,wrong:s.wrongCount,unanswered:s.unansweredCount,ungraded:s.ungradedCount||0,total:s.questionIds.length,completedAt:s.completedAt,questions:r.questions}});});
-app.get('/api/wrong',auth,async(req,res)=>{const p=await Progress.find({userId:req.user.id,isPracticed:true,latestResult:false}).sort({wrongCount:-1,lastAttemptAt:-1});const qs=await Question.find({questionId:{$in:p.map(x=>x.questionId)}});res.json({questions:qs.map(q=>safe(q,true))});});
+app.post('/api/sessions/:id/answer',auth,async(req,res)=>{
+ const s=await Session.findOne({sessionId:req.params.id,userId:req.user.id,status:'in_progress'});
+ if(!s)return res.status(404).json({error:'Không tìm thấy lượt luyện.'});
+ if(s.expiresAt&&Date.now()>=s.expiresAt.getTime()){
+  const scoring=await Session.findOneAndUpdate({sessionId:s.sessionId,userId:req.user.id,status:'in_progress'},{$set:{status:'scoring'}},{new:true});
+  if(scoring)await scoreSession(scoring);
+  return res.status(410).json({error:'Đã hết giờ; bài thi đã được tự động nộp.'});
+ }
+ const qid=str(req.body.questionId);
+ if(!s.questionIds.includes(qid))return res.status(400).json({error:'Câu hỏi không thuộc lượt này.'});
+ s.answers={...s.answers,[qid]:req.body.answer};
+ if(req.body.marked===true&&!s.marked.includes(qid))s.marked.push(qid);
+ if(req.body.marked===false)s.marked=s.marked.filter(x=>x!==qid);
+ await s.save();
+ const now=new Date();
+ await Progress.findOneAndUpdate(
+  {userId:req.user.id,questionId:qid},
+  {$set:{isPracticed:true},$setOnInsert:{firstAttemptAt:now,attemptCount:0,wrongCount:0,isGraded:false,gradingStatus:'in_progress',latestResult:null,latestAnswer:req.body.answer}},
+  {upsert:true,new:true}
+ );
+ if(s.mode==='exam')return res.json({saved:true,graded:false});
+ const q=await Question.findOne({questionId:qid});
+ const graded=Boolean(q&&q.answerKeyMapped&&q.correctAnswer!==null&&q.correctAnswer!==undefined);
+ if(!graded)return res.json({saved:true,graded:false,ungraded:true,notice:'Câu đã được lưu vào tiến độ; đáp án chưa có căn cứ chấm tự động.'});
+ const ok=grade(q,req.body.answer);
+ return res.json({saved:true,graded:true,isCorrect:ok,correctAnswer:q.correctAnswer,explanation:q.explanation});
+});
+async function scoreSession(s){
+ const qs=await Question.find({questionId:{$in:s.questionIds}}),by=new Map(qs.map(q=>[q.questionId,q]));
+ let correct=0,wrong=0,unanswered=0,ungraded=0;
+ const out=[],now=new Date();
+ for(const id of s.questionIds){
+  const q=by.get(id),has=Object.prototype.hasOwnProperty.call(s.answers||{},id),a=s.answers?.[id];
+  const empty=!has||a===undefined||a===null||a===''||(Array.isArray(a)&&!a.length)||(a&&typeof a==='object'&&!Array.isArray(a)&&!Object.keys(a).length);
+  let g=null;
+  if(empty)unanswered++;
+  else {
+   g=q?grade(q,a):null;
+   if(g===true)correct++;else if(g===false)wrong++;else ungraded++;
+   const isGraded=g!==null;
+   await Attempt.findOneAndUpdate(
+    {userId:s.userId,questionId:id,sessionId:s.sessionId},
+    {$set:{mode:s.mode,answer:a,isCorrect:isGraded?g:null,isGraded,createdAt:now}},
+    {upsert:true,new:true}
+   );
+   await Progress.findOneAndUpdate(
+    {userId:s.userId,questionId:id},
+    {$set:{lastAttemptAt:now,latestResult:isGraded?g:null,latestAnswer:a,isPracticed:true,isGraded,gradingStatus:isGraded?'graded':'ungraded'},
+     $setOnInsert:{firstAttemptAt:now,firstResult:isGraded?g:null,attemptCount:0,wrongCount:0},
+     $inc:{attemptCount:1,wrongCount:g===false?1:0}},
+    {upsert:true,new:true}
+   );
+  }
+  out.push(q?{...safe(q,true),userAnswer:empty?null:a,isCorrect:empty?null:g,isGraded:!empty&&g!==null}:null);
+ }
+ s.correctCount=correct;s.wrongCount=wrong;s.unansweredCount=unanswered;s.ungradedCount=ungraded;
+ // Full paper is the denominator. Ungraded and unanswered items receive no point.
+ s.score=Math.round((correct/Math.max(1,s.questionIds.length))*1000)/100;
+ s.status='submitted';s.completedAt=now;await s.save();
+ return {session:s,questions:out};
+});
+
+app.post('/api/sessions/:id/submit',auth,async(req,res)=>{const s=await Session.findOneAndUpdate({sessionId:req.params.id,userId:req.user.id,status:'in_progress'},{$set:{status:'scoring'}},{new:true});if(!s)return res.status(404).json({error:'Lượt làm không tồn tại hoặc đã nộp.'});const r=await scoreSession(s);res.json({result:{sessionId:s.sessionId,mode:s.mode,score:s.score,correct:s.correctCount,wrong:s.wrongCount,unanswered:s.unansweredCount,ungraded:s.ungradedCount||0,total:s.questionIds.length,completedAt:s.completedAt,questions:r.questions}});});
+app.get('/api/wrong',auth,async(req,res)=>{const p=await Progress.find({userId:req.user.id,isPracticed:true,isGraded:true,latestResult:false}).sort({wrongCount:-1,lastAttemptAt:-1});const qs=await Question.find({questionId:{$in:p.map(x=>x.questionId)}});res.json({questions:qs.map(q=>safe(q,true))});});
 app.get('/api/progress',auth,async(req,res)=>{const rows=await Progress.find({userId:req.user.id,isPracticed:true});res.json({items:rows});});
 app.post('/api/progress/:id/bookmark',auth,async(req,res)=>{const p=await Progress.findOneAndUpdate({userId:req.user.id,questionId:req.params.id},{$set:{isBookmarked:!!req.body.bookmarked},$setOnInsert:{firstAttemptAt:new Date(),attemptCount:0}},{upsert:true,new:true});res.json({bookmarked:p.isBookmarked});});
-app.get('/api/admin/questions',auth,isAdmin,async(req,res)=>{const f={};if(req.query.status)f.reviewStatus=str(req.query.status);if(req.query.chapterId)f.chapterId=str(req.query.chapterId);const qs=await Question.find(f).sort({reviewStatus:1,sourceType:1,questionId:1}).limit(1000);res.json({questions:qs.map(q=>safe(q,true))});});
+app.get('/api/admin/questions',auth,isAdmin,async(req,res)=>{const f={};const status=str(req.query.status||'needs_review');if(status&&status!=='all')f.reviewStatus=status;if(req.query.chapterId)f.chapterId=str(req.query.chapterId);const qs=await Question.find(f).sort({reviewStatus:1,sourceType:1,questionId:1}).limit(1000);res.json({status,questions:qs.map(q=>safe(q,true))});});
 app.get('/api/admin/stats',auth,isAdmin,async(req,res)=>{const [total,byStatus,byChapter]=await Promise.all([Question.countDocuments(),Question.aggregate([{$group:{_id:'$reviewStatus',count:{$sum:1}}}]),Question.aggregate([{$group:{_id:'$chapterId',count:{$sum:1}}}])]);res.json({total,byStatus,byChapter});});
 app.put('/api/admin/questions/:id/review',auth,isAdmin,async(req,res)=>{const q=await Question.findOne({questionId:req.params.id});if(!q)return res.status(404).json({error:'Không tìm thấy câu hỏi.'});const status=str(req.body.reviewStatus||'pending');if(!['pending','approved','rejected','needs_review'].includes(status))return res.status(400).json({error:'Trạng thái không hợp lệ.'});if(status==='approved'&&(!q.answerKeyMapped||q.correctAnswer===null||q.correctAnswer===undefined))return res.status(422).json({error:'Chưa thể duyệt: đáp án chưa được chuẩn hóa hoặc xác minh.'});if(status==='approved'&&!/^ch[1-7]$/.test(q.chapterId||''))return res.status(422).json({error:'Cần xác định chính xác chương trước khi đưa câu vào đề thi.'});if(status==='approved'&&q.needsImageReview)return res.status(422).json({error:'Câu hỏi đang thiếu hình/sơ đồ nguồn; cần bổ sung hình trước khi duyệt.'});q.reviewStatus=status;q.examEligible=status==='approved'&&req.body.examEligible===true;await q.save();res.json({question:safe(q,true),examEligible:q.examEligible});});
 app.put('/api/admin/questions/:id',auth,isAdmin,async(req,res)=>{const allowed=['chapterId','topicId','topicIds','subTopicId','questionType','questionText','options','correctAnswer','acceptedAnswers','explanation','solutionSteps','questionLevel','answerKeyMapped'];const u={};for(const k of allowed)if(req.body[k]!==undefined)u[k]=req.body[k];const q=await Question.findOneAndUpdate({questionId:req.params.id},{$set:u},{new:true});if(!q)return res.status(404).json({error:'Không tìm thấy câu hỏi.'});res.json({question:safe(q,true)});});
@@ -257,5 +345,5 @@ app.use('/sources',express.static(path.join(root,'assets','sources'),{maxAge:'1d
 app.use(express.static(path.join(root,'dist')));
 app.get(/.*/,(req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 app.use((err,req,res,next)=>{console.error('Request failed:',err.message);res.status(500).json({error:'Đã xảy ra lỗi hệ thống.'});});
-async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}
+async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}
 start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
