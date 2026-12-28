@@ -11,7 +11,8 @@ import {fileURLToPath} from 'node:url';
 import crypto from 'node:crypto';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const app=express(),PORT=Number(process.env.PORT||10000),COOKIE='mmt_ute_session';\nlet SECRET=process.env.JWT_SECRET||'';
+const app=express(),PORT=Number(process.env.PORT||10000),COOKIE='mmt_ute_session';
+let SECRET=process.env.JWT_SECRET||'';
 app.disable('x-powered-by');
 app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'},contentSecurityPolicy:false}));
 app.use(express.json({limit:'5mb'}));app.use(cookieParser());
