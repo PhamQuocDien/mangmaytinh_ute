@@ -376,7 +376,7 @@ async function scoreSession(s){
    await Progress.findOneAndUpdate(
     {userId:s.userId,questionId:id},
     {$set:{lastAttemptAt:now,latestResult:isGraded?g:null,latestAnswer:a,isPracticed:true,isGraded,gradingStatus:isGraded?'graded':'ungraded'},
-     $setOnInsert:{firstAttemptAt:now,firstResult:isGraded?g:null,attemptCount:0,wrongCount:0},
+     $setOnInsert:{firstAttemptAt:now,firstResult:isGraded?g:null},
      $inc:{attemptCount:1,wrongCount:g===false?1:0}},
     {upsert:true,new:true}
    );
