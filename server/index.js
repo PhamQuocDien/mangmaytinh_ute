@@ -283,14 +283,14 @@ function requireLearnHubInternal(req,res,next){
  next();
 }
 
-function safe(q,answers=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourcePageImageUrl:x.sourcePageImageUrl||'',sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus};if(answers){out.correctAnswer=x.correctAnswer;out.acceptedAnswers=x.acceptedAnswers;out.sourceAnswerKey=x.sourceAnswerKey;}return out;}
+function safe(q,answers=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourcePageImageUrl:x.sourcePageImageUrl||'',sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus};if(answers){const verified=x.reviewStatus==='approved'&&!!x.answerKeyMapped&&!x.needsImageReview&&x.correctAnswer!==null&&x.correctAnswer!==undefined;out.answerVerified=verified;out.correctAnswer=verified?x.correctAnswer:null;out.acceptedAnswers=verified?(x.acceptedAnswers||[]):[];out.sourceAnswerKey=verified?(x.sourceAnswerKey||''):'';}return out;}
 function canon(v){
  if(Array.isArray(v))return v.map(canon).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
  if(v&&typeof v==='object')return Object.keys(v).sort().reduce((o,k)=>(o[k]=canon(v[k]),o),{});
  return typeof v==='string'?normalizeText(v):v;
 }
 function grade(q,a){
- if(!q.answerKeyMapped||q.correctAnswer===null||q.correctAnswer===undefined)return null;
+ if(!q.answerKeyMapped||q.correctAnswer===null||q.correctAnswer===undefined||q.reviewStatus!=='approved'||q.needsImageReview)return null;
  if(q.questionType==='matching'||q.questionType==='drag_drop')return JSON.stringify(canon(a||{}))===JSON.stringify(canon(q.correctAnswer));
  if(q.questionType==='multiple_select')return JSON.stringify(canon(a||[]))===JSON.stringify(canon(q.correctAnswer));
  return [q.correctAnswer,...(q.acceptedAnswers||[])].map(normalizeText).includes(normalizeText(a));
@@ -393,7 +393,7 @@ app.post('/api/sessions/:id/answer',auth,async(req,res)=>{
  );
  if(s.mode==='exam')return res.json({saved:true,graded:false});
  const q=await Question.findOne({questionId:qid});
- const graded=Boolean(q&&q.answerKeyMapped&&q.correctAnswer!==null&&q.correctAnswer!==undefined);
+ const graded=Boolean(q&&q.answerKeyMapped&&q.correctAnswer!==null&&q.correctAnswer!==undefined&&q.reviewStatus==='approved'&&!q.needsImageReview);
  if(!graded)return res.json({saved:true,graded:false,ungraded:true,notice:'Câu đã được lưu vào tiến độ; đáp án chưa có căn cứ chấm tự động.'});
  const ok=grade(q,req.body.answer);
  return res.json({saved:true,graded:true,isCorrect:ok,correctAnswer:q.correctAnswer,explanation:q.explanation});
