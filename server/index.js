@@ -28,30 +28,50 @@ const CHAPTERS=[['ch1','Tổng quan về mạng máy tính'],['ch2','Mạng LAN 
 const first=(o,keys,d='')=>{for(const k of keys)if(o?.[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k];return d;};
 const str=v=>typeof v==='string'?v:v==null?'':Array.isArray(v)?v.map(str).join('\n'):JSON.stringify(v);
 function parsePromptAndOptions(value){
- const text=str(value).replace(/\\r/g,'');
- const re=/^[ \\t]*([A-F])[ \\t]*[.)、:-][ \\t]*/gim,markers=[...text.matchAll(re)],options=[];
+ const text=str(value).replace(/\r/g,'');
+ const re=/^[ \t]*([A-F])[ \t]*[.)、:-][ \t]*/gim;
+ const markers=[...text.matchAll(re)],options=[];
  if(!markers.length)return {questionText:text.trim(),options};
- const questionText=text.slice(0,markers[0].index).replace(/\\s*Select one(?: or more)?\\s*:?[ \\t]*$/i,'').trim();
+ const questionText=text.slice(0,markers[0].index).replace(/\s*Select one(?: or more)?\s*:?[ \t]*$/i,'').trim();
  for(let i=0;i<markers.length;i++){
   const start=markers[i].index+markers[i][0].length,end=i+1<markers.length?markers[i+1].index:text.length;
-  const optionText=text.slice(start,end).replace(/(?:^|\\n)[ \\t]*Select one(?: or more)?\\s*:?[ \\t]*$/i,'').replace(/\\n[ \\t]*/g,' ').replace(/[ \\t]{2,}/g,' ').trim();
+  const optionText=text.slice(start,end).replace(/(?:^|\n)[ \t]*Select one(?: or more)?\s*:?[ \t]*$/i,'').replace(/\n[ \t]*/g,' ').replace(/[ \t]{2,}/g,' ').trim();
   if(optionText)options.push({id:markers[i][1].toUpperCase(),text:optionText});
  }
  return {questionText:questionText||text.trim(),options};
 }
-function normalizeText(v){return str(v).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');}
+function normalizeText(value){
+ return str(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+}
 function mapAnswerToOptions(answer,options,questionType){
- const key=str(answer).trim();
+ const key=Array.isArray(answer)?answer.map(str).join(','):str(answer).trim();
  if(!key)return {value:null,mapped:false};
  if(!options.length)return {value:key,mapped:['matching','short_answer','fill_blank'].includes(questionType)};
- const findId=part=>{const n=normalizeText(part);const found=options.find(o=>normalizeText(o.text)===n||normalizeText(o.id)===n);return found?.id||null;};
+ const byId=id=>options.find(o=>String(o.id??o.key??'').toUpperCase()===String(id).toUpperCase());
+ const findId=part=>{
+  const n=normalizeText(part);
+  const found=options.find(o=>normalizeText(o.text??o.label??o.value??'')===n||normalizeText(o.id??o.key??'')===n);
+  return found?String(found.id??found.key):null;
+ };
+ const clean=key.match(/^([A-F])\s*[.)、:-]\s*(.*)$/i);
+ if(clean&&clean[2]){
+  const opt=byId(clean[1]);
+  if(opt&&normalizeText(opt.text??opt.label??'')===normalizeText(clean[2]))return {value:String(opt.id??opt.key),mapped:true};
+ }
+ if(/^[A-F]$/i.test(key)&&byId(key))return {value:String(byId(key).id??byId(key).key),mapped:true};
  const direct=findId(key);
  if(direct)return {value:questionType==='multiple_select'?[direct]:direct,mapped:true};
  if(questionType==='multiple_select'){
-  const parts=key.split(/\\s*[,;\\n]\\s*/).map(x=>x.trim()).filter(Boolean),ids=parts.map(findId);
+  let parts=Array.isArray(answer)?answer.map(str):key.split(/\s*(?:,|;|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
+  if(parts.length===1&&/^[A-F]{2,}$/i.test(parts[0]))parts=parts[0].split('');
+  const ids=parts.map(part=>{
+   const letter=String(part).match(/^([A-F])$/i);
+   if(letter&&byId(letter[1]))return String(byId(letter[1]).id??byId(letter[1]).key);
+   return findId(part);
+  });
   if(parts.length&&ids.every(Boolean))return {value:[...new Set(ids)],mapped:true};
  }
- return {value:key,mapped:false};
+ return {value:null,mapped:false};
 }
 function normalize(raw,i){
  const questionId=String(first(raw,['questionId','question_id','id','uid','bankId','code'],`mmt-${i+1}`));
@@ -69,7 +89,7 @@ function normalize(raw,i){
  let questionType=/multiple|multi|nhiều/.test(rawType)?'multiple_select':/match|drag|ghép/.test(rawType)?'matching':/fill|blank|điền/.test(rawType)?'fill_blank':/short|numeric|tính/.test(rawType)?(options.length?'single_choice':'short_answer'):/calculation|diagram/.test(rawType)?(options.length?'single_choice':'short_answer'):'single_choice';
  const answer=first(raw,['correctAnswer','correct_answer','answerKey','answer_key','source_answer_key','sourceAnswerKey','answer','correct','key'],null);
  const answerStatus=str(first(raw,['answer_key_status','answerKeyStatus'],''));
- const unsafeAnswer=answerStatus==='source_key_contains_likely_error_needs_correction';
+ const unsafeAnswer=/manual_validation|likely_error|needs_correction|needs_review/i.test(answerStatus);
  const mapped=unsafeAnswer?{value:null,mapped:false}:mapAnswerToOptions(answer,options,questionType);
  const page=Number(first(raw,['sourcePage','source_page','page','pageNumber','pdfPage'],NaN));
  const sourceQuestionNumber=Number(first(raw,['source_question_number','sourceQuestionNumber'],NaN));
@@ -85,7 +105,35 @@ function normalize(raw,i){
   sourcePage:Number.isFinite(page)?page:null,sourceQuestionNumber:Number.isFinite(sourceQuestionNumber)?sourceQuestionNumber:null,sourceSet:str(first(raw,['sourceSet','source_set'],'')),
   reviewStatus:'pending',isActive:true,examEligible:false,sourceAnswerAvailable:answer!==null&&!unsafeAnswer,sourcePayload:raw};
 }
-async function seedBank(){if(await Question.estimatedDocumentCount())return;const p=path.join(root,'data','question-bank.json');if(!fs.existsSync(p)){console.warn('Question-bank data file missing; seed skipped.');return;}const data=JSON.parse(fs.readFileSync(p,'utf8')),items=Array.isArray(data)?data:(data.items||[]);for(let i=0;i<items.length;i+=100){const docs=items.slice(i,i+100).map(normalize);await Question.insertMany(docs,{ordered:false});}console.log('Imported original question items:',items.length);}
+async function seedBank(){
+ if(await Question.estimatedDocumentCount())return;
+ const p=path.join(root,'data','question-bank.json');
+ if(!fs.existsSync(p)){console.warn('Question-bank data file missing; seed skipped.');return;}
+ const data=JSON.parse(fs.readFileSync(p,'utf8')),items=Array.isArray(data)?data:(data.items||[]);
+ for(let i=0;i<items.length;i+=100){const docs=items.slice(i,i+100).map(normalize);await Question.insertMany(docs,{ordered:false});}
+ console.log('Imported original question items:',items.length);
+}
+async function migrateQuestionBankNormalization(){
+ const migrationId='question-bank-normalization-v2';
+ if(await SystemConfig.findById(migrationId))return;
+ const docs=await Question.find({sourcePayload:{$exists:true}}).lean();
+ let mapped=0,unmapped=0;
+ const ops=docs.map((doc,index)=>{
+  const fresh=normalize(doc.sourcePayload||doc,index);
+  if(fresh.answerKeyMapped)mapped++;else unmapped++;
+  const set={
+   questionText:fresh.questionText,options:fresh.options,questionType:fresh.questionType,
+   correctAnswer:fresh.correctAnswer,answerKeyMapped:fresh.answerKeyMapped,
+   sourceAnswerKey:fresh.sourceAnswerKey,answerKeyStatus:fresh.answerKeyStatus,
+   sourceAnswerAvailable:fresh.sourceAnswerAvailable,needsImageReview:fresh.needsImageReview,
+   chapterCandidates:fresh.chapterCandidates
+  };
+  return {updateOne:{filter:{_id:doc._id},update:{$set:set}}};
+ });
+ for(let i=0;i<ops.length;i+=100)await Question.bulkWrite(ops.slice(i,i+100),{ordered:false});
+ await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
+ console.log('Question bank normalization v2:',docs.length,'records; mapped answers:',mapped,'unmapped/manual review:',unmapped);
+}
 async function ensureAdmin(){const email=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase(),password=String(process.env.ADMIN_PASSWORD||'');if(!email||!password){console.warn('Admin bootstrap skipped: ADMIN_EMAIL and ADMIN_PASSWORD are not configured.');return;}const existing=await User.findOne({email});if(!existing){await User.create({name:'Quản trị hệ thống',email,passwordHash:await bcrypt.hash(password,12),role:'admin'});return;}if(existing.role!=='admin'){existing.role='admin';await existing.save();}}
 async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';let config=await SystemConfig.findById(id);if(config?.value){SECRET=config.value;return;}const generated=crypto.randomBytes(64).toString('base64url');try{config=await SystemConfig.create({_id:id,value:generated});SECRET=config.value;}catch(error){config=await SystemConfig.findById(id);if(!config?.value)throw error;SECRET=config.value;}}
 function auth(req,res,next){try{const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)throw new Error('missing');req.user=jwt.verify(token,SECRET);next();}catch{return res.status(401).json({error:'Vui lòng đăng nhập để tiếp tục.'});}}
@@ -118,5 +166,5 @@ app.use('/sources',express.static(path.join(root,'assets','sources'),{maxAge:'1d
 app.use(express.static(path.join(root,'dist')));
 app.get(/.*/,(req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 app.use((err,req,res,next)=>{console.error('Request failed:',err.message);res.status(500).json({error:'Đã xảy ra lỗi hệ thống.'});});
-async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}
+async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}
 start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
