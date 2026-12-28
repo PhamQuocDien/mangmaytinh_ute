@@ -388,7 +388,7 @@ async function scoreSession(s){
  s.score=Math.round((correct/Math.max(1,s.questionIds.length))*1000)/100;
  s.status='submitted';s.completedAt=now;await s.save();
  return {session:s,questions:out};
-});
+}
 
 app.post('/api/sessions/:id/submit',auth,async(req,res)=>{const s=await Session.findOneAndUpdate({sessionId:req.params.id,userId:req.user.id,status:'in_progress'},{$set:{status:'scoring'}},{new:true});if(!s)return res.status(404).json({error:'Lượt làm không tồn tại hoặc đã nộp.'});const r=await scoreSession(s);res.json({result:{sessionId:s.sessionId,mode:s.mode,score:s.score,correct:s.correctCount,wrong:s.wrongCount,unanswered:s.unansweredCount,ungraded:s.ungradedCount||0,total:s.questionIds.length,completedAt:s.completedAt,questions:r.questions}});});
 app.get('/api/wrong',auth,async(req,res)=>{const p=await Progress.find({userId:req.user.id,isPracticed:true,isGraded:true,latestResult:false}).sort({wrongCount:-1,lastAttemptAt:-1});const qs=await Question.find({questionId:{$in:p.map(x=>x.questionId)}});res.json({questions:qs.map(q=>safe(q,true))});});
