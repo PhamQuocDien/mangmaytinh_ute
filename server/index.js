@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const app=express(),PORT=Number(process.env.PORT||10000),COOKIE='mmt_ute_session';
@@ -18,7 +19,7 @@ app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'},contentSecurit
 app.use(express.json({limit:'5mb'}));app.use(cookieParser());
 app.use('/api',rateLimit({windowMs:60000,limit:240,standardHeaders:true,legacyHeaders:false}));
 const userSchema=new mongoose.Schema({name:String,email:{type:String,unique:true,lowercase:true,trim:true},passwordHash:String,role:{type:String,enum:['student','admin'],default:'student'}},{versionKey:false});
-const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourcePageImageUrl:String,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
+const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},sourceId:String,chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourcePageImageUrl:String,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
 const progressSchema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,index:true},questionId:{type:String,index:true},firstAttemptAt:Date,lastAttemptAt:Date,attemptCount:{type:Number,default:0},firstResult:Boolean,latestResult:Boolean,isPracticed:{type:Boolean,default:false},isBookmarked:{type:Boolean,default:false},wrongCount:{type:Number,default:0},latestAnswer:mongoose.Schema.Types.Mixed,isGraded:{type:Boolean,default:false},gradingStatus:{type:String,default:'ungraded'}},{versionKey:false});
 progressSchema.index({userId:1,questionId:1},{unique:true});
 const attemptSchema=new mongoose.Schema({userId:mongoose.Schema.Types.ObjectId,questionId:String,sessionId:String,mode:String,answer:mongoose.Schema.Types.Mixed,isCorrect:Boolean,isGraded:{type:Boolean,default:false},createdAt:{type:Date,default:Date.now}},{versionKey:false});
@@ -213,6 +214,62 @@ async function deduplicateSessionAttempts(){
  await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
  console.log('Removed duplicate same-session attempt rows:',ids.length);
 }
+function readChunkDirectory(dir){
+ if(!fs.existsSync(dir))return '';
+ const names=fs.readdirSync(dir).filter(n=>/^part-\d+\.txt$/.test(n)).sort();
+ return names.map(n=>fs.readFileSync(path.join(dir,n),'utf8').trim()).join('');
+}
+function ensureQuestionImageAssets(){
+ const imageDir=path.join(root,'assets','sources','question-images');
+ const marker=path.join(imageDir,'.assets-ready');
+ if(fs.existsSync(marker))return;
+ const encoded=readChunkDirectory(path.join(root,'assets','sources','question-image-parts'));
+ if(!encoded){console.warn('Question image archive not present; image links will remain unavailable.');return;}
+ fs.mkdirSync(imageDir,{recursive:true});
+ const archive=path.join(root,'assets','sources','.question-images.tar.gz');
+ fs.writeFileSync(archive,Buffer.from(encoded,'base64'));
+ execFileSync('tar',['-xzf',archive,'-C',imageDir],{stdio:'pipe'});
+ fs.writeFileSync(marker,new Date().toISOString());
+ fs.rmSync(archive,{force:true});
+ console.log('Question source images extracted:',fs.readdirSync(imageDir).filter(x=>x.endsWith('.webp')).length);
+}
+async function importQuestionBankV7(){
+ const migrationId='question-bank-v7-import';
+ if(await SystemConfig.findById(migrationId))return;
+ const encoded=readChunkDirectory(path.join(root,'data','question-bank-v7-parts'));
+ if(!encoded){console.warn('Question bank V7 package missing; retaining existing MongoDB bank.');return;}
+ const zlib=await import('node:zlib');
+ const bank=JSON.parse(zlib.gunzipSync(Buffer.from(encoded,'base64')).toString('utf8'));
+ const items=Array.isArray(bank)?bank:(bank.items||bank.questions||[]);
+ if(!items.length)throw new Error('Question bank V7 is empty; refusing to mark import complete.');
+ const ops=items.map(q=>({updateOne:{
+  filter:{questionId:String(q.questionId)},
+  update:{$set:{
+   sourceId:q.sourceId||q.questionId,chapterId:q.chapterId||'',chapterCandidates:q.chapterCandidates||[],
+   topicIds:q.topicIds||[],topicId:Array.isArray(q.topicIds)&&q.topicIds.length===1?q.topicIds[0]:'',
+   questionType:q.questionType,questionText:q.questionText,options:q.options||[],
+   matchingItems:q.matchingItems||[],matchingChoices:q.matchingChoices||[],
+   correctAnswer:q.correctAnswer??null,answerKeyMapped:!!q.answerKeyMapped,sourceAnswerKey:q.sourceAnswerKey||'',
+   answerKeyStatus:q.answerKeyStatus||'',explanation:q.explanation||'',acceptedAnswers:q.acceptedAnswers||[],
+   questionLevel:q.questionLevel,sourceType:q.sourceType||'',sourceReference:q.sourceReference||'',
+   sourcePage:q.sourcePage??null,sourcePageImageUrl:q.sourcePageImageUrl||'',
+   sourceQuestionNumber:q.sourceQuestionNumber??null,sourceSet:q.sourceSet||'',
+   questionImageUrl:q.questionImageUrl||'',needsImageReview:!!q.needsImageReview,
+   reviewStatus:q.reviewStatus||'needs_review',examEligible:!!q.examEligible,isActive:q.isActive!==false,
+   sourceAnswerAvailable:!!q.answerKeyMapped,imageIds:q.questionImageUrl?[q.questionImageUrl]:[]
+  }},upsert:true
+ }}));
+ let imported=0;
+ for(let i=0;i<ops.length;i+=100){const r=await Question.bulkWrite(ops.slice(i,i+100),{ordered:false});imported+=r.upsertedCount+r.modifiedCount;}
+ await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
+ const [mapped,eligible,images,chapters]=await Promise.all([
+  Question.countDocuments({answerKeyMapped:true,isActive:true}),
+  Question.countDocuments({examEligible:true,isActive:true}),
+  Question.countDocuments({questionImageUrl:{$ne:''},isActive:true}),
+  Question.countDocuments({chapterId:{$in:['ch1','ch2','ch3','ch4','ch5','ch6','ch7']},isActive:true})
+ ]);
+ console.log('Question bank V7 imported:',items.length,'mapped:',mapped,'exam eligible:',eligible,'images:',images,'chapter assigned:',chapters);
+}
 async function ensureAdmin(){const email=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase(),password=String(process.env.ADMIN_PASSWORD||'');if(!email||!password){console.warn('Admin bootstrap skipped: ADMIN_EMAIL and ADMIN_PASSWORD are not configured.');return;}const existing=await User.findOne({email});if(!existing){await User.create({name:'Quản trị hệ thống',email,passwordHash:await bcrypt.hash(password,12),role:'admin'});return;}if(existing.role!=='admin'){existing.role='admin';await existing.save();}}
 async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';let config=await SystemConfig.findById(id);if(config?.value){SECRET=config.value;return;}const generated=crypto.randomBytes(64).toString('base64url');try{config=await SystemConfig.create({_id:id,value:generated});SECRET=config.value;}catch(error){config=await SystemConfig.findById(id);if(!config?.value)throw error;SECRET=config.value;}}
 function auth(req,res,next){try{const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)throw new Error('missing');req.user=jwt.verify(token,SECRET);next();}catch{return res.status(401).json({error:'Vui lòng đăng nhập để tiếp tục.'});}}
@@ -345,5 +402,5 @@ app.use('/sources',express.static(path.join(root,'assets','sources'),{maxAge:'1d
 app.use(express.static(path.join(root,'dist')));
 app.get(/.*/,(req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 app.use((err,req,res,next)=>{console.error('Request failed:',err.message);res.status(500).json({error:'Đã xảy ra lỗi hệ thống.'});});
-async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}
+async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();ensureQuestionImageAssets();await importQuestionBankV7();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}
 start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
