@@ -1,0 +1,4353 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-28T11:25:07.668Z",
+  "items": [
+    {
+      "questionId": "STUDOCU-QUIZ-001",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-002",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-003",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-004",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-005",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-006",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-007",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-008",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-009",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-010",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-011",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-012",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-013",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-014",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-015",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-016",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-017",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-018",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-019",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-020",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-021",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-022",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-023",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-024",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-025",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-026",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-027",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-028",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 14,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-029",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 14,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-030",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 14,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-031",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-032",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-033",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-034",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-035",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-036",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-037",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 17,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-038",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 17,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-039",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 17,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-040",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-041",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-042",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-043",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 19,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-044",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 19,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-045",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 19,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-046",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 20,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-047",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 20,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-048",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 20,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-049",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 21,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-050",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 21,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-051",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 21,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-052",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 22,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-053",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 22,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-054",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 23,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-055",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 24,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-056",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 25,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-057",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 25,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-058",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 26,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-059",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 26,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-060",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 27,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-061",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 27,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-062",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-063",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-064",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 29,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-065",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 29,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-066",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 29,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-067",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 30,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-068",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 30,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-069",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 31,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-070",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 31,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-071",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 32,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-072",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 32,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-073",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 33,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-074",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 33,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-075",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 33,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-076",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 34,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-077",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 34,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-078",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 34,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-079",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 35,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-080",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 35,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-081",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 35,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-082",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 36,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-083",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 36,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-084",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 36,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-085",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 37,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-086",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 37,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-087",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 37,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-088",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 38,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-089",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 38,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-090",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 38,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-091",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 39,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-092",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 39,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-093",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 39,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-094",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 40,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-095",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 40,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-096",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 40,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-097",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 41,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-098",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 41,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-099",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 41,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-100",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 42,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-101",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 42,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-102",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 42,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-103",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 43,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-104",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 44,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-105",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 44,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-106",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 45,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-107",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 45,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-108",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 45,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-109",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 46,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-110",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 46,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-111",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 46,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-112",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 47,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-113",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 47,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-114",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 47,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-115",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 48,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-116",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 48,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-117",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 48,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-118",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 49,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-119",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 49,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-120",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 49,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-121",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 50,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-122",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 50,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-123",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 50,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-124",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 51,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-125",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 51,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-126",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 51,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-127",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 52,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-128",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 52,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-129",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 53,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-130",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 53,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-131",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 54,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-132",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 54,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-133",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 55,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-134",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 55,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-135",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 56,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-136",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 57,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-137",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 58,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-138",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 59,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-139",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 60,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-140",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 61,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-141",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 62,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-142",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 63,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-143",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 64,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-144",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 65,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-145",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 65,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-146",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 66,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-147",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 66,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-148",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 67,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-149",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 67,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-150",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 67,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-151",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 68,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-152",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 68,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-153",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 69,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-154",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 69,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-155",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 69,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-156",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 70,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-157",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 70,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-158",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 70,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-159",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 71,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-160",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 71,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-161",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 71,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-162",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 72,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-163",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 72,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-164",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 73,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-165",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 73,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-166",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 74,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-167",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 74,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-168",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 74,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-169",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 75,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-170",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 75,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-171",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 75,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-172",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 76,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-173",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 76,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-174",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 77,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-175",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 77,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-176",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 78,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-177",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 78,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-178",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 79,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-179",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 79,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-180",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 79,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-181",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 80,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-182",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 80,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-183",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 80,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-184",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 81,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-185",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 81,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-186",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 81,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-187",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 82,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-188",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 82,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-189",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 82,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-190",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 83,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-191",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 83,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-192",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 84,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-193",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 84,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-194",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 84,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-195",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 85,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-196",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 85,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-197",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 86,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-198",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 86,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-199",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 87,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-200",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 87,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-201",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 88,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-202",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 88,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-203",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 89,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-204",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 90,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-205",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 90,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-206",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 91,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-207",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 91,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-208",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 91,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-209",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 92,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-210",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 92,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-211",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 92,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-212",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 93,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-213",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 93,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-214",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 93,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-215",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 94,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-216",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 94,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-217",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 94,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-218",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 95,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-219",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 95,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-220",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 95,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-221",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 96,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-222",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 96,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-223",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 96,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-224",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 97,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-225",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 97,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-226",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 98,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-227",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 98,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-228",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 99,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-229",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 99,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-230",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 100,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-231",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 100,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-232",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 101,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-233",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 101,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-234",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 102,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-235",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 102,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-236",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 103,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-237",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 104,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-238",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 105,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-239",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 105,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-240",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 106,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-241",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 106,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-242",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 107,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-243",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 107,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-244",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 107,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-245",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 108,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-246",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 108,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-247",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 108,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-248",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 109,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-249",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 109,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-250",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 109,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-251",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 110,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-252",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 110,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-253",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 111,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-254",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 111,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-255",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 112,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-256",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 112,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-257",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 113,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-258",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 113,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-259",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 114,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-260",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 114,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-261",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 115,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-262",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 115,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-263",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 116,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-264",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 116,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-265",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 117,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-266",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 117,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-267",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 118,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-268",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 118,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-269",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 118,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-270",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 119,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-271",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 119,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-272",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 120,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-273",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 120,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-274",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 121,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-275",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 121,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-276",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 122,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-277",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 122,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-278",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 123,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-279",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 123,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-280",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 124,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-281",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 124,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-282",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 125,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-283",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 125,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-284",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 126,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-285",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 126,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-286",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 127,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-287",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 127,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-288",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 128,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-289",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 128,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-290",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 129,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-291",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 129,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-292",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 130,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-293",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 130,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-294",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 131,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-295",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 131,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-296",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 132,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-297",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 132,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-298",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 133,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-299",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 133,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-300",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 134,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-301",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 134,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-302",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 135,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-303",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 135,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-304",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 136,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-305",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 136,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-306",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 136,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-307",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 137,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-308",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 137,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-309",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 138,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-310",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 138,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-311",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 139,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-312",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 140,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-313",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 141,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-314",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 142,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-315",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 143,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-316",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 143,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-317",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 144,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-318",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 144,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-319",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 145,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-320",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 146,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-321",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 147,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-322",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 148,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-323",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 149,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-324",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 149,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-325",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 150,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-326",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 150,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-327",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 151,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-328",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 151,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-329",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 152,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-330",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 152,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-331",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 153,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-332",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 153,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-333",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 154,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-334",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 154,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-335",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 155,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-336",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 155,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-337",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 156,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-338",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 156,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-339",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 157,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-340",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 157,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-341",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 158,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-342",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 158,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-343",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 159,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-344",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 159,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-345",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 160,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-346",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 160,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-347",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 161,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-348",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 161,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-349",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 161,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-350",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 162,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-351",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 162,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-352",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 162,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-353",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 163,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-354",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 163,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-355",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 164,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-356",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 164,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-357",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 164,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-358",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 165,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-359",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 166,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-360",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 167,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-361",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 167,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-362",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 168,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-363",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 168,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-364",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 169,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-365",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 169,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-366",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 169,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-367",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 170,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-368",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 170,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-369",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 170,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-370",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 171,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-371",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 171,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-372",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 171,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-373",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 172,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-374",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 172,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-375",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 172,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-376",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 173,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-377",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 173,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-378",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 173,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-379",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 174,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-380",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 174,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-381",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 174,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-382",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 175,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-383",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 175,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-384",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 175,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-385",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 176,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-386",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 176,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-387",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 176,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-388",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 177,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-389",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 177,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-390",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 177,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-391",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 178,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-392",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 178,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-393",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 178,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-394",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 179,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-395",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 179,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-396",
+      "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
+      "sourcePage": 180,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q01",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q02",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q03",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q04",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q05",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q06",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q07",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q08",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q09",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 2,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q10",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q11",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q12",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q13",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q14",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q15",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q16",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q17",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q18",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q19",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q20",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q21",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q22",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q23",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q24",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q25",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q26",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q27",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 3,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q28",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q29",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q30",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q31",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q32",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q33",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q34",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q35",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q36",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q37",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q38",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q39",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q40",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q41",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q42",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q43",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q44",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 4,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q45",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q46",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q47",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q48",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q49",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-1-75-PH-T-Q50",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q01",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q02",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q03",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q04",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q05",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 5,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q06",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q07",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q08",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q09",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q10",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q11",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q12",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q13",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q14",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q15",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 6,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q16",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q17",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q18",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q19",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q20",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q21",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q22",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q23",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q24",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q25",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q26",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 7,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q27",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q28",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q29",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q30",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q31",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q32",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q33",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q34",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q35",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q36",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q37",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q38",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q39",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 8,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q40",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q41",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q42",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q43",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q44",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q45",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q46",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q47",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q48",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 9,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q49",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q50",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q01",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q02",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q03",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q04",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q05",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q06",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q07",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 10,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q08",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q09",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q10",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q11",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q12",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q13",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q14",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q15",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q16",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q17",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q18",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q19",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 11,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q20",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q21",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q22",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q23",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q24",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q25",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q26",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q27",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q28",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q29",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q30",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q31",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q32",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q33",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 12,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q34",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q35",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q36",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q37",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q38",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q39",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q40",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q41",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q42",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q43",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q44",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q45",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q46",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q47",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q48",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q49",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-EXAM-3-M-132-90-PH-T-Q50",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 13,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q01",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q02",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q03",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q04",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q05",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q06",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q07",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q08",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q09",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q10",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q11",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 15,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q12",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q13",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q14",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q15",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q16",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q17",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q18",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q19",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q20",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q21",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q22",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q23",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 16,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q24",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 17,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q25",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q26",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q27",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q28",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q29",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q30",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q31",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q32",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q33",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 18,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q34",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 20,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q35",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 20,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q36",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 20,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q37",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 20,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q38",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 20,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q41",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 21,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q03",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 24,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q04",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 24,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q05",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 24,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q06",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 24,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q07",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 25,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q08",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 25,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q09",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 25,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q10",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 25,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q11",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 25,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q12",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 26,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q13",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 26,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q14",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 26,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q15",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 26,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q16",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 26,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q17",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 27,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q18",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 27,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q19",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 27,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q20",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 27,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q21",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 27,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q22",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q23",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q24",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q25",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q26",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q27",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q28",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q29",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q30",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q31",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 28,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q32",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 29,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q33",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 29,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q34",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 29,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q35",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 29,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q36",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 29,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q37",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 29,
+      "imageIds": [],
+      "imageDescription": null
+    },
+    {
+      "questionId": "123DOC-A1-60-PH-T-Q38",
+      "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
+      "sourcePage": 30,
+      "imageIds": [],
+      "imageDescription": null
+    }
+  ]
+}
