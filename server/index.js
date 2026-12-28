@@ -14,11 +14,12 @@ import {execFileSync} from 'node:child_process';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const app=express(),PORT=Number(process.env.PORT||10000),COOKIE='mmt_ute_session';
 let SECRET=process.env.JWT_SECRET||'';
+const LEARNHUB_INTERNAL_SECRET=process.env.LEARNHUB_INTERNAL_SECRET||'';
 app.disable('x-powered-by');
 app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'},contentSecurityPolicy:false}));
 app.use(express.json({limit:'5mb'}));app.use(cookieParser());
 app.use('/api',rateLimit({windowMs:60000,limit:240,standardHeaders:true,legacyHeaders:false}));
-const userSchema=new mongoose.Schema({name:String,email:{type:String,unique:true,lowercase:true,trim:true},passwordHash:String,role:{type:String,enum:['student','admin'],default:'student'}},{versionKey:false});
+const userSchema=new mongoose.Schema({name:String,email:{type:String,unique:true,lowercase:true,trim:true},passwordHash:String,role:{type:String,enum:['student','admin'],default:'student'},subscription:{type:mongoose.Schema.Types.Mixed,default:()=>({plan:'free',status:'active'})}},{versionKey:false});
 const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},sourceId:String,chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourcePageImageUrl:String,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
 const progressSchema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,index:true},questionId:{type:String,index:true},firstAttemptAt:Date,lastAttemptAt:Date,attemptCount:{type:Number,default:0},firstResult:Boolean,latestResult:Boolean,isPracticed:{type:Boolean,default:false},isBookmarked:{type:Boolean,default:false},wrongCount:{type:Number,default:0},latestAnswer:mongoose.Schema.Types.Mixed,isGraded:{type:Boolean,default:false},gradingStatus:{type:String,default:'ungraded'}},{versionKey:false});
 progressSchema.index({userId:1,questionId:1},{unique:true});
@@ -274,6 +275,14 @@ async function ensureAdmin(){const email=String(process.env.ADMIN_EMAIL||'').tri
 async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';let config=await SystemConfig.findById(id);if(config?.value){SECRET=config.value;return;}const generated=crypto.randomBytes(64).toString('base64url');try{config=await SystemConfig.create({_id:id,value:generated});SECRET=config.value;}catch(error){config=await SystemConfig.findById(id);if(!config?.value)throw error;SECRET=config.value;}}
 function auth(req,res,next){try{const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)throw new Error('missing');req.user=jwt.verify(token,SECRET);next();}catch{return res.status(401).json({error:'Vui lòng đăng nhập để tiếp tục.'});}}
 function isAdmin(req,res,next){if(req.user?.role!=='admin')return res.status(403).json({error:'Bạn không có quyền quản trị.'});next();}
+function requireLearnHubInternal(req,res,next){
+ const supplied=req.headers['x-learnhub-internal']||'',expected=LEARNHUB_INTERNAL_SECRET;
+ if(!expected||typeof supplied!=='string')return res.status(503).json({error:'LearnHub internal integration is not configured.'});
+ const a=Buffer.from(supplied),b=Buffer.from(expected);
+ if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return res.status(401).json({error:'Unauthorized internal request.'});
+ next();
+}
+
 function safe(q,answers=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourcePageImageUrl:x.sourcePageImageUrl||'',sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus};if(answers){out.correctAnswer=x.correctAnswer;out.acceptedAnswers=x.acceptedAnswers;out.sourceAnswerKey=x.sourceAnswerKey;}return out;}
 function canon(v){
  if(Array.isArray(v))return v.map(canon).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
@@ -287,6 +296,40 @@ function grade(q,a){
  return [q.correctAnswer,...(q.acceptedAnswers||[])].map(normalizeText).includes(normalizeText(a));
 }
 app.get('/api/health',(req,res)=>res.json({ok:true,service:'mangmaytinh-ute-lms',time:new Date().toISOString()}));
+app.post('/api/internal/learnhub/account',requireLearnHubInternal,async(req,res)=>{
+ try{
+  const email=str(req.body.email).trim().toLowerCase(),password=str(req.body.password),name=str(req.body.name||req.body.displayName||'Sinh viên').trim().slice(0,80);
+  const createIfMissing=req.body.createIfMissing===true;
+  if(!/^\S+@\S+\.\S+$/.test(email)||email.length>160)return res.status(400).json({error:'Email không hợp lệ.'});
+  if(password.length<8||password.length>100)return res.status(400).json({error:'Mật khẩu phải từ 8 đến 100 ký tự.'});
+  let user=await User.findOne({email});
+  if(user){
+   if(!await bcrypt.compare(password,user.passwordHash))return res.status(401).json({error:'Mật khẩu tài khoản Mạng máy tính không khớp. Hãy kiểm tra tài khoản hiện có.'});
+   if(name.length>=2&&name!==user.name){user.name=name;await user.save();}
+   const token=jwt.sign({id:user.id,email:user.email,role:user.role,name:user.name},SECRET,{expiresIn:'14d'});
+   return res.json({token,user:{id:user.id,name:user.name,email:user.email,role:user.role,subscription:user.subscription||{plan:'free',status:'active'}},created:false});
+  }
+  if(!createIfMissing)return res.status(404).json({error:'Tài khoản Mạng máy tính chưa tồn tại.'});
+  const created=await User.create({name:name||'Sinh viên',email,passwordHash:await bcrypt.hash(password,12),role:'student',subscription:{plan:'free',status:'active'}});
+  const token=jwt.sign({id:created.id,email:created.email,role:created.role,name:created.name},SECRET,{expiresIn:'14d'});
+  return res.status(201).json({token,user:{id:created.id,name:created.name,email:created.email,role:created.role,subscription:created.subscription},created:true});
+ }catch(error){
+  if(error?.code===11000)return res.status(409).json({error:'Email Mạng máy tính vừa được đăng ký. Hãy thử đăng nhập lại.'});
+  console.error('LearnHub account sync failed:',error?.message||error);
+  return res.status(500).json({error:'Không thể đồng bộ tài khoản Mạng máy tính.'});
+ }
+});
+app.post('/api/internal/learnhub/subscription',requireLearnHubInternal,async(req,res)=>{
+ try{
+  const email=str(req.body.email).trim().toLowerCase();
+  if(!/^\S+@\S+\.\S+$/.test(email)||email.length>160)return res.status(400).json({error:'Email không hợp lệ.'});
+  const subscription={plan:req.body.plan==='pro'?'pro':'free',status:req.body.status==='active'?'active':'inactive',expiresAt:req.body.expiresAt?new Date(req.body.expiresAt):null,source:str(req.body.source||'learnhub').slice(0,40),updatedAt:new Date()};
+  if(subscription.expiresAt&&Number.isNaN(subscription.expiresAt.getTime()))return res.status(400).json({error:'Ngày hết hạn không hợp lệ.'});
+  const result=await User.updateOne({email},{$set:{subscription}});
+  if(!result.matchedCount)return res.status(404).json({error:'Chưa tìm thấy tài khoản Mạng máy tính để đồng bộ gói.'});
+  return res.json({synced:true,subscription});
+ }catch(error){return res.status(500).json({error:'Không thể đồng bộ gói thành viên Mạng máy tính.'});}
+});
 app.post('/api/auth/register',async(req,res)=>{try{const email=str(req.body.email).trim().toLowerCase(),password=str(req.body.password),name=str(req.body.name||'Sinh viên').trim().slice(0,80);if(!/^\S+@\S+\.\S+$/.test(email)||password.length<8)return res.status(400).json({error:'Email không hợp lệ hoặc mật khẩu phải có ít nhất 8 ký tự.'});if(await User.findOne({email}))return res.status(409).json({error:'Email đã được sử dụng.'});const u=await User.create({name,email,passwordHash:await bcrypt.hash(password,12),role:'student'});res.status(201).json({user:{id:u.id,name:u.name,email:u.email,role:u.role}});}catch{return res.status(500).json({error:'Không thể tạo tài khoản.'});}});
 app.post('/api/auth/login',async(req,res)=>{const email=str(req.body.email).trim().toLowerCase(),u=await User.findOne({email});if(!u||!await bcrypt.compare(str(req.body.password),u.passwordHash))return res.status(401).json({error:'Email hoặc mật khẩu không chính xác.'});const token=jwt.sign({id:u.id,email:u.email,role:u.role,name:u.name},SECRET,{expiresIn:'7d'});res.cookie(COOKIE,token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',maxAge:7*86400000});res.json({user:{id:u.id,name:u.name,email:u.email,role:u.role}});});
 app.post('/api/auth/logout',(req,res)=>{res.clearCookie(COOKIE);res.json({ok:true});});
