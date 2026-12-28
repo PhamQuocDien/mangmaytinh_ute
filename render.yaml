@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: mangmaytinh-ute-lms
+    runtime: node
+    region: singapore
+    plan: free
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
