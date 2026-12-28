@@ -56,3 +56,10 @@
 .review-steps p{margin:7px 0;white-space:pre-wrap;line-height:1.6}
 .review-source{font-size:9px;color:#98a3b2;display:block;margin-top:12px}
 @media(max-width:760px){.review-row.review-card{padding:16px 12px;gap:9px}.review-answer-summary{grid-template-columns:1fr}.review-question{font-size:13px}.review-option{padding:10px}.review-card-top{align-items:flex-start}}
+
+.review-matching{border:1px solid #e7ecf3;border-radius:10px;padding:12px;margin:13px 0;background:#fbfcfe}
+.review-matching-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.review-matching-lists b{display:block;font-size:10px;color:#718098;margin-bottom:7px}
+.review-chip-list{display:flex;gap:6px;flex-wrap:wrap}
+.review-chip-list span{display:inline-block;padding:5px 8px;border-radius:7px;background:#eef2f8;color:#42536d;font-size:10px;line-height:1.4}
+@media(max-width:760px){.review-matching-lists{grid-template-columns:1fr}}
