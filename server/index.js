@@ -60,6 +60,7 @@ function questionApprovalIssue(q){
 }
 const first=(o,keys,d='')=>{for(const k of keys)if(o?.[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k];return d;};
 const str=v=>typeof v==='string'?v:v==null?'':Array.isArray(v)?v.map(str).join('\n'):JSON.stringify(v);
+const hasResponse=value=>value!==null&&value!==undefined&&(typeof value==='string'?value.trim().length>0:Array.isArray(value)?value.length>0:typeof value==='object'?Object.keys(value).length>0:true);
 function parsePromptAndOptions(value){
  const text=str(value).replace(/\r/g,''),lines=text.split(/\r?\n/),options=[],stem=[];
  const marker=/^\s*([A-La-l])[.)、:-]\s*(.*?)\s*$/;let started=false;
