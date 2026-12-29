@@ -691,15 +691,19 @@ async function restoreQuestionSourceImageMapV2(){
   '123DOC-A1-60-PH-T-Q37':'123doc_a1_q37_host-gateway-topology.webp',
   '123DOC-A1-60-PH-T-Q38':'123doc_a1_q38_dijkstra-graph-and-worked-table.webp'
  };
- const ops=Object.entries(map).map(([questionId,file])=>({
-  updateOne:{filter:{questionId},update:{$set:{
+ const ops=[];
+ for(const [questionId,file] of Object.entries(map)){
+  const diskPath=path.join(root,'assets','sources','question-images',file);
+  if(!fs.existsSync(diskPath))continue;
+  ops.push({updateOne:{filter:{questionId},update:{$set:{
    questionImageUrl:'/sources/question-images/'+file,
    imageIds:['/sources/question-images/'+file],
    needsImageReview:false,
    reviewNote:'Đã khôi phục ảnh cắt từ đúng trang PDF nguồn; trạng thái duyệt câu hỏi và điều kiện vào đề vẫn được giữ nguyên, cần duyệt nội dung/đáp án riêng.'
-  }}}
- }));
- if(ops.length)await Question.bulkWrite(ops,{ordered:false});
+  }}}});
+ }
+ if(!ops.length){console.warn('Question image map V2 deferred: no source images are deployed yet.');return;}
+ await Question.bulkWrite(ops,{ordered:false});
  await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
  console.log('Question source image map V2 applied:',ops.length);
 }
