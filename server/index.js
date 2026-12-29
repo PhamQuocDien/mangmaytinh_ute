@@ -256,11 +256,13 @@ function ensureQuestionImageAssets(){
  const imageDir=path.join(root,'assets','sources','question-images');
  const marker=path.join(imageDir,'.assets-ready');
  if(fs.existsSync(marker))return;
- const encoded=readChunkDirectory(path.join(root,'assets','sources','question-image-parts'));
- if(!encoded){console.warn('Question image archive not present; image links will remain unavailable.');return;}
- fs.mkdirSync(imageDir,{recursive:true});
  const archive=path.join(root,'assets','sources','.question-images.tar.gz');
- fs.writeFileSync(archive,Buffer.from(encoded,'base64'));
+ if(!fs.existsSync(archive)){
+  const encoded=readChunkDirectory(path.join(root,'assets','sources','question-image-parts'));
+  if(!encoded){console.warn('Question image archive not present; image links will remain unavailable.');return;}
+  fs.writeFileSync(archive,Buffer.from(encoded,'base64'));
+ }
+ fs.mkdirSync(imageDir,{recursive:true});
  execFileSync('tar',['-xzf',archive,'-C',imageDir],{stdio:'pipe'});
  fs.writeFileSync(marker,new Date().toISOString());
  fs.rmSync(archive,{force:true});
@@ -679,4 +681,26 @@ app.use('/sources',express.static(path.join(root,'assets','sources'),{maxAge:'1d
 app.use(express.static(path.join(root,'dist')));
 app.get(/.*/,(req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 app.use((err,req,res,next)=>{console.error('Request failed:',err.message);res.status(500).json({error:'Đã xảy ra lỗi hệ thống.'});});
-async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await importQuestionBankV7();ensureQuestionImageAssets();await restoreQuestionSourceFidelityV1();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
+async function restoreQuestionSourceImageMapV2(){
+ const migrationId='question-bank-source-image-map-v2';
+ if(await SystemConfig.findById(migrationId))return;
+ const map={
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q38':'123doc_b1_q38_host-gateway-topology.webp',
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q41':'123doc_b1_q41_dijkstra-graph-and-table.webp',
+  '123DOC-EXAM-2-M-481-75-PH-T-Q39':'123doc_exam2_q39_host-gateway-topology.webp',
+  '123DOC-A1-60-PH-T-Q37':'123doc_a1_q37_host-gateway-topology.webp',
+  '123DOC-A1-60-PH-T-Q38':'123doc_a1_q38_dijkstra-graph-and-worked-table.webp'
+ };
+ const ops=Object.entries(map).map(([questionId,file])=>({
+  updateOne:{filter:{questionId},update:{$set:{
+   questionImageUrl:'/sources/question-images/'+file,
+   imageIds:['/sources/question-images/'+file],
+   needsImageReview:false,
+   reviewNote:'Đã khôi phục ảnh cắt từ đúng trang PDF nguồn; trạng thái duyệt câu hỏi và điều kiện vào đề vẫn được giữ nguyên, cần duyệt nội dung/đáp án riêng.'
+  }}}
+ }));
+ if(ops.length)await Question.bulkWrite(ops,{ordered:false});
+ await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
+ console.log('Question source image map V2 applied:',ops.length);
+}
+async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await importQuestionBankV7();ensureQuestionImageAssets();await restoreQuestionSourceFidelityV1();await restoreQuestionSourceImageMapV2();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
