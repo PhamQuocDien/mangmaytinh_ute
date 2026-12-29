@@ -20,7 +20,7 @@ app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'},contentSecurit
 app.use(express.json({limit:'5mb'}));app.use(cookieParser());
 app.use('/api',rateLimit({windowMs:60000,limit:240,standardHeaders:true,legacyHeaders:false}));
 const userSchema=new mongoose.Schema({name:String,email:{type:String,unique:true,lowercase:true,trim:true},passwordHash:String,role:{type:String,enum:['student','admin'],default:'student'},subscription:{type:mongoose.Schema.Types.Mixed,default:()=>({plan:'free',status:'active'})}},{versionKey:false});
-const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},sourceId:String,chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourcePageImageUrl:String,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
+const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},sourceId:String,chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourcePageImageUrl:String,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,reviewNote:String,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
 const progressSchema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,index:true},questionId:{type:String,index:true},firstAttemptAt:Date,lastAttemptAt:Date,attemptCount:{type:Number,default:0},firstResult:Boolean,latestResult:Boolean,isPracticed:{type:Boolean,default:false},isBookmarked:{type:Boolean,default:false},wrongCount:{type:Number,default:0},latestAnswer:mongoose.Schema.Types.Mixed,isGraded:{type:Boolean,default:false},gradingStatus:{type:String,default:'ungraded'}},{versionKey:false});
 progressSchema.index({userId:1,questionId:1},{unique:true});
 const attemptSchema=new mongoose.Schema({userId:mongoose.Schema.Types.ObjectId,questionId:String,sessionId:String,mode:String,answer:mongoose.Schema.Types.Mixed,isCorrect:Boolean,isGraded:{type:Boolean,default:false},createdAt:{type:Date,default:Date.now}},{versionKey:false});
@@ -493,6 +493,242 @@ async function importQuestionBankV7(){
  ]);
  console.log('Question bank V7 imported:',items.length,'mapped:',mapped,'exam eligible:',eligible,'images:',images,'chapter assigned:',chapters);
 }
+
+function parseQuestionOptionsSafely(source){
+ const raw=str(source).replace(/\r/g,'');
+ const lines=raw.split(/\n/),stem=[],options=[];let started=false;
+ for(const line of lines){
+  const matches=[...line.matchAll(/(?:^|\s{2,})([A-L])[\.)、:-]\s*/gi)];
+  if(matches.length){
+   if(!started){const first=matches[0],prefix=first[0];stem.push(line.slice(0,first.index+(prefix.startsWith(' ')?prefix.length-1:0)).trim());}
+   for(let i=0;i<matches.length;i++){
+    const m=matches[i],from=m.index+m[0].length,to=i+1<matches.length?matches[i+1].index:line.length;
+    const label=m[1],text=line.slice(from,to).trim();
+    options.push({id:label.toUpperCase(),sourceLabel:label,text});
+   }
+   started=true;continue;
+  }
+  const first=line.match(/^\s*([A-L])[\.)、:-]\s*(.*?)\s*$/i);
+  if(first){started=true;options.push({id:first[1].toUpperCase(),sourceLabel:first[1],text:first[2].trim()});continue;}
+  if(started&&options.length&&line.trim()&&!/^(select one(?: or more)?|choose all that apply)\s*:?\s*$/i.test(line.trim())){
+   options[options.length-1].text=(options[options.length-1].text+' '+line.trim()).trim();
+  }else if(!started&&!/^(select one(?: or more)?|choose all that apply)\s*:?\s*$/i.test(line.trim()))stem.push(line);
+ }
+ return {questionText:stem.join('\n').replace(/\n{3,}/g,'\n\n').trim(),options};
+}
+function autoReviewNormalize(v){
+ return str(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+}
+function autoReviewPairs(value){
+ const result=[],re=/([^,]+?)\s*(?:→|->|=>)\s*([^,]+)/g;let match;
+ while((match=re.exec(str(value))))result.push([match[1].trim(),match[2].trim()]);
+ return result;
+}
+function autoReviewMapAnswer(key,options,type){
+ const raw=str(key).trim();if(!raw)return null;
+ const norm=autoReviewNormalize(raw),findExact=value=>{
+  const n=autoReviewNormalize(value);
+  const hits=options.filter(o=>autoReviewNormalize(o.text)===n);
+  return hits.length===1?String(hits[0].id):null;
+ };
+ if(/^[A-L]$/i.test(raw)){
+  const hit=options.find(o=>String(o.id).toUpperCase()===raw.toUpperCase());
+  if(hit)return String(hit.id);
+ }
+ if(type==='multiple_select'){
+  let parts=Array.isArray(key)?key.map(str):raw.split(/\s*(?:,|;|\band\b)\s*/i).map(x=>x.trim()).filter(Boolean);
+  if(parts.length===1&&/^[A-L]{2,}$/i.test(parts[0]))parts=parts[0].split('');
+  const ids=parts.map(part=>{
+   if(/^[A-L]$/i.test(part)){const hit=options.find(o=>String(o.id).toUpperCase()===part.toUpperCase());if(hit)return String(hit.id);}
+   return findExact(part);
+  }).filter(Boolean);
+  return ids.length===parts.length&&ids.length>=2?[...new Set(ids)]:null;
+ }
+ const exact=findExact(raw);if(exact)return exact;
+ const candidates=options.filter(o=>{
+  const text=autoReviewNormalize(o.text);
+  return text.length>=12&&(norm.startsWith(text)||text.startsWith(norm)||norm.includes(text));
+ });
+ return candidates.length===1?String(candidates[0].id):null;
+}
+async function autoReviewQuestionBankV5(){
+ const migrationId='question-bank-auto-review-v5';
+ const prior=await SystemConfig.findById(migrationId);
+ if(prior?.value){try{return JSON.parse(prior.value);}catch{return {status:'already_ran'};}}
+ const matching={
+  'STUDOCU-QUIZ-001':{'Data Link':'frame','MAC':'48bits','ARP':'ánh xạ IP & MAC của một thiết bị','Transport':'Segment','IPv4':'32bit','IPv6':'128bit'},
+  'STUDOCU-QUIZ-002':{'Ethernet':'802.3','Trunk tagging':'802.1Q','Wi‑Fi 6':'802.11ax','Token Ring':'802.5','Port-based network access control':'802.1X'},
+  'STUDOCU-QUIZ-003':{'Presentation':'data','Application':'data','Transport':'Segment','Data Link':'frame','Network':'packet','Physical':'bit'},
+  'STUDOCU-QUIZ-004':{'UDP':'8 bytes','IPv6 header':'40 bytes','TCP':'20 bytes','IPv4 header':'20 to 60 bytes'},
+  'STUDOCU-QUIZ-005':{'Telnet':'Truy cập dòng lệnh từ xa; dữ liệu không được mã hóa.','ping':'Kiểm tra khả năng kết nối IP đến máy đích bằng ICMP Echo.','ipconfig':'Hiển thị cấu hình IP của các giao diện mạng cục bộ.','tracert':'Hiển thị các bước định tuyến từ nguồn đến đích.','SSH':'Quản trị dòng lệnh từ xa qua kết nối được mã hóa.','nslookup':'Truy vấn DNS để phân giải tên máy/tên miền và địa chỉ IP.'},
+  'STUDOCU-QUIZ-006':{'HTTPS':'443','ssh':'22','SMTP':'25','DNS':'53','POP3':'110','FTP':'21','DHCP':'67','Telnet':'23'},
+  'STUDOCU-QUIZ-007':{'Repeater':'Physical','Hub':'Physical','Switch':'Data Link','Router':'Network','Bridge':'Data Link'},
+  'STUDOCU-QUIZ-008':{'SMTP':'Application','IP':'Network','ICMP':'Network','HTTP':'Application','UDP':'Transport','TCP':'Transport','OSPF':'Network'},
+  'STUDOCU-QUIZ-009':{'Nén dữ liệu':'Presentation','Truyền các bít dữ liệu trên môi trường truyền dẫn':'Physical','Mã hóa dữ liệu':'Presentation','Phân đoạn dữ liệu':'Transport','Đóng gói dữ liệu thành frame':'Data Link','Đánh địa chỉ IP':'Network','Đánh số các packet':'Transport'},
+  'STUDOCU-QUIZ-011':{'SMTP':'Giao thức gửi thư điện tử.','DNS':'Dịch vụ phân giải tên miền.','DNS record PTR':'Phân giải ngược: địa chỉ IP thành tên host.','DNS record A':'Phân giải xuôi: tên host thành địa chỉ IPv4.','Đường trunk':'Liên kết Layer 2 mang lưu lượng của nhiều VLAN.'},
+  'STUDOCU-QUIZ-012':{'FTP':'21','SSH':'22','Telnet':'23','HTTPS':'443','POP3':'110'}
+ };
+ const overrides={
+  'STUDOCU-QUIZ-069':{answer:'A',note:'Đáp án A được giữ theo kết quả rà soát topology: sửa đáp án cũ B theo MAC interface phía Host_B.'},
+  'STUDOCU-QUIZ-071':{answer:'C',note:'Đáp án C được khôi phục theo frame ở chặng cuối trong sơ đồ nguồn.'},
+  'STUDOCU-QUIZ-082':{answer:'C'},'STUDOCU-QUIZ-094':{answer:'A'},'STUDOCU-QUIZ-042':{answer:'A'},
+  'STUDOCU-QUIZ-097':{answer:'C'},'STUDOCU-QUIZ-162':{answer:'D',note:'Sửa đáp án nguồn từ port 21 thành port 20 theo cơ chế FTP active.'},
+  'STUDOCU-QUIZ-196':{answer:'B'},'STUDOCU-QUIZ-110':{answer:'D'},'STUDOCU-QUIZ-178':{answer:'C'},
+  'STUDOCU-QUIZ-231':{type:'multiple_select',answer:['A','D']},
+  'STUDOCU-QUIZ-262':{type:'multiple_select',answer:['A','D']},
+  'STUDOCU-QUIZ-265':{type:'multiple_select',answer:['B','D']},
+  'STUDOCU-QUIZ-377':{answer:'E',questionText:'Ở Layer 2, một miền quảng bá (broadcast domain) tương ứng với khái niệm nào sau đây?',note:'Làm rõ câu dẫn ở Layer 2 để chỉ có VLAN là đáp án phù hợp.'},
+  'STUDOCU-QUIZ-392':{type:'multiple_select',answer:['B','C'],explanation:'Địa chỉ 192.168.20.19/28 thuộc mạng 192.168.20.16/28. Địa chỉ mạng .16 và broadcast .31 không gán cho máy; hai địa chỉ host hợp lệ trong các lựa chọn là .17 và .29.'},
+  'STUDOCU-QUIZ-396':{answer:'A',questionText:'Cách rút gọn đúng của địa chỉ IPv6 đã cho là:'},
+  '123DOC-EXAM-2-M-481-75-PH-T-Q21':{answer:'A',note:'Giữ đáp án lớp A theo kết quả kiểm chứng; loại phương án lớp B trong khóa cũ.'},
+  '123DOC-EXAM-2-M-481-75-PH-T-Q10':{type:'multiple_select',answer:['A','B','C','D'],questionText:'DHCP có thể cấp phát những thông số nào sau đây cho máy trạm client?',note:'Sửa câu phủ định sai ở nguồn; cả bốn tham số đều có thể được DHCP cấp.'},
+  '123DOC-EXAM-2-M-481-75-PH-T-Q32':{answer:'D'},
+  '123DOC-EXAM-2-M-481-75-PH-T-Q38':{answer:'B'},
+  '123DOC-EXAM-3-M-132-90-PH-T-Q22':{answer:'C'},
+  '123DOC-EXAM-3-M-132-90-PH-T-Q37':{type:'single_choice',questionText:'Cho hai chuỗi mã CDMA A = (-1 -1 -1 +1 +1 -1 +1 +1) và B = (-1 -1 +1 -1 +1 +1 +1 -1). Tích trong (internal product) A⊗B bằng:',options:[{id:'A',sourceLabel:'A',text:'1'},{id:'B',sourceLabel:'B',text:'0'},{id:'C',sourceLabel:'C',text:'2'},{id:'D',sourceLabel:'D',text:'A, B, C đều sai'}],answer:'B',note:'Khôi phục bốn phương án trắc nghiệm từ nội dung OCR; phép nhân từng cặp thành phần và cộng lại cho kết quả 0.'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q05':{answer:'D'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q12':{answer:'A'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q13':{answer:'C'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q17':{type:'multiple_select',answer:['B','D'],note:'Đáp án nhiều lựa chọn: FTP dùng TCP, không phải UDP port 22; TFTP dùng UDP, không phải TCP port 69.'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q20':{answer:'C'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q21':{answer:'C'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q22':{answer:'D'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q26':{answer:'B'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q28':{answer:'B',optionText:{B:'Tầng 3 (Network)'},note:'Chuẩn hóa phương án B về đúng tầng hoạt động thông thường của router.'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q31':{answer:'D'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q34':{answer:'B'},
+  '123DOC-A1-60-PH-T-Q06':{answer:'M'},
+  '123DOC-A1-60-PH-T-Q36':{type:'multiple_select',answer:['A','B'],note:'Cả hai cặp A và B cùng thuộc một subnet /26; các cặp C và D khác subnet.'},
+  'STUDOCU-QUIZ-230':{block:'Các phương án B/D đồng nghĩa về tăng collision domain và A/F chồng lấn ý nghĩa; câu nguồn không phân biệt được hai đáp án duy nhất.'},
+  'STUDOCU-QUIZ-315':{block:'Stem nguồn vẫn mâu thuẫn: phần đầu mô tả Host A tới Host C nhưng phần hỏi lại nói PDU từ Host B tới router.'},
+  'STUDOCU-QUIZ-325':{block:'Đề ghi Choose two nhưng nguồn chỉ xác nhận một đáp án; chưa đủ khóa đáp án.'},
+  'STUDOCU-QUIZ-327':{block:'Đề ghi Choose two nhưng phương án E trống trong dữ liệu nguồn.'},
+  'STUDOCU-QUIZ-330':{block:'Câu hỏi tham chiếu hình của câu 4 nhưng không khôi phục được hình/dữ kiện đó.'},
+  'STUDOCU-QUIZ-392x':{block:'Không dùng khóa đáp án cũ; khóa mới phải được tính lại từ subnet.'},
+  'STUDOCU-QUIZ-284':{block:'Thiếu sơ đồ/dữ kiện nguồn cần để trả lời.'},
+  'STUDOCU-QUIZ-393':{block:'Thiếu sơ đồ/dữ kiện nguồn cần để trả lời.'},
+  '123DOC-EXAM-1-75-PH-T-Q35':{block:'Nguồn có đồng thời hai cặp đúng nhưng chỉ yêu cầu chọn một đáp án.'},
+  '123DOC-A1-60-PH-T-Q14':{block:'Đáp án trong nguồn và phần rà soát đang mâu thuẫn.'},
+  '123DOC-A1-60-PH-T-Q37':{block:'Thiếu căn cứ topology/địa chỉ nguồn đầy đủ để xác minh route.'},
+  '123DOC-A1-60-PH-T-Q38':{block:'Bài Dijkstra dạng bảng cần sơ đồ/đầu vào đầy đủ; không thể chấm tự động an toàn.'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-IJKSTRA-Q41':{block:'Bài Dijkstra có nhãn đỉnh trùng nhau trong sơ đồ; cần sửa dữ liệu nguồn trước khi tự chấm.'}
+ };
+ const addOptions={
+  '123DOC-A1-60-PH-T-Q31':{id:'C',sourceLabel:'C (bổ sung)',text:'4 mạng con, mỗi mạng con có 62 máy'},
+  '123DOC-A1-60-PH-T-Q33':{id:'F',sourceLabel:'F (bổ sung)',text:'Từ 131.107.2.33 đến 131.107.2.62'},
+  '123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q23':{id:'C',sourceLabel:'C (bổ sung)',text:'ACK=0, SYN=1'}
+ };
+ const rejectedNote=/duplicate|trùng bộ|trùng câu|để tránh lặp|loại khỏi ngân hàng/i;
+ const hardBlock=/pending_manual_review|pending_review|manual_validation|requires_manual_validation|open_ended_dijkstra|source_options_do_not|source_answer_disagrees|source_answer_has_two_correct/i;
+ const docs=await Question.find({reviewStatus:'needs_review'}).lean();
+ const report={version:migrationId,processed:docs.length,approved:0,rejected:0,locked:0,byType:{},byReason:{},examples:[]};
+ const ops=[];
+ for(const doc of docs){
+  const id=doc.questionId,raw=doc.sourcePayload||{},override=overrides[id]||{},note=str(doc.reviewNote||'');
+  let patch={questionType:doc.questionType,questionText:doc.questionText,options:Array.isArray(doc.options)?doc.options:[],
+   matchingItems:doc.matchingItems||[],matchingChoices:doc.matchingChoices||[],correctAnswer:null,answerKeyMapped:false,
+   reviewStatus:'needs_review',isActive:false,examEligible:false,needsImageReview:!!doc.needsImageReview};
+  let reason='';
+  if(rejectedNote.test(note)){patch.reviewStatus='rejected';patch.reviewNote=(note?note+' ':'')+'Tự động loại khỏi ngân hàng thi vì nguồn đánh dấu câu trùng/lặp.';report.rejected++;reason='duplicate';}
+  else if(doc.needsImageReview){reason='Thiếu hình/sơ đồ hoặc dữ kiện hình ảnh nguồn; giữ khóa khỏi luyện và thi.';}
+  else if(override.block){reason=override.block;}
+  else if(hardBlock.test(str(doc.answerKeyStatus))){reason='Nguồn đang đánh dấu đáp án/sơ đồ cần kiểm tra thủ công hoặc có mâu thuẫn chưa xử lý.';}
+  else{
+   if(override.questionText)patch.questionText=override.questionText;
+   if(override.options)patch.options=override.options;
+   else{
+    const opts=patch.options,ids=opts.map(o=>String(o?.id??''));
+    if(opts.length<2||opts.length>12||ids.some(x=>!x)||new Set(ids).size!==ids.length||opts.some(o=>!str(o?.text).trim())){
+     const parsed=parseQuestionOptionsSafely(raw.prompt_and_options||patch.questionText);
+     if(parsed.options.length>=2&&parsed.options.length<=12&&new Set(parsed.options.map(o=>o.id)).size===parsed.options.length&&parsed.options.every(o=>str(o.text).trim())){
+      patch.options=parsed.options;if(parsed.questionText&&!override.questionText)patch.questionText=parsed.questionText;
+     }
+    }
+   }
+   if(override.type)patch.questionType=override.type;
+   const generated=addOptions[id];
+   if(generated){patch.options=[...patch.options,generated];}
+   if(id==='123DOC-EXAM-2-M-481-75-PH-T-Q10')patch.questionType='multiple_select';
+   const source=str(raw.prompt_and_options||patch.questionText);
+   if(!override.type&&patch.questionType==='single_choice'&&/(choose two|which two|select two|two of the following|what are two|chọn hai|chọn 2)/i.test(source))patch.questionType='multiple_select';
+   const pairs=matching[id];
+   if(pairs){
+    patch.questionType='drag_drop';
+    const map={};let complete=true;
+    for(const item of patch.matchingItems){
+     let value=pairs[item];
+     if(value===undefined){
+      const pairKey=Object.keys(pairs).find(k=>autoReviewNormalize(k)===autoReviewNormalize(item));
+      if(pairKey!==undefined)value=pairs[pairKey];
+     }
+     const choice=(patch.matchingChoices||[]).find(x=>autoReviewNormalize(x)===autoReviewNormalize(value));
+     if(value===undefined||!choice){complete=false;break;}map[item]=choice;
+    }
+    if(complete)patch.correctAnswer=map;else reason='Không khớp đủ các cặp ghép với danh sách nguồn.';
+   }else if(Object.prototype.hasOwnProperty.call(override,'answer'))patch.correctAnswer=override.answer;
+   else{
+    let key=str(raw.source_answer_key||doc.sourceAnswerKey||'').trim();
+    const mapped=autoReviewMapAnswer(key,patch.options,patch.questionType);
+    if(mapped!==null)patch.correctAnswer=mapped;else reason='Không ánh xạ được đáp án nguồn vào phương án duy nhất.';
+   }
+   if(generated)patch.correctAnswer=generated.id;
+   if(override.optionText){
+    patch.options=patch.options.map(o=>override.optionText[o.id]?{...o,text:override.optionText[o.id]}:o);
+   }
+   if(id==='123DOC-A1-60-PH-T-Q31'){
+    patch.options=[...patch.options,{id:'C',sourceLabel:'C (bổ sung)',text:'4 mạng con, mỗi mạng con có 62 máy'}];patch.correctAnswer='C';
+    patch.questionText='Cho địa chỉ mạng lớp C 192.64.10.0/24 được chia subnet /26. Hãy cho biết số lượng mạng con và số host có thể cấp phát trên mỗi mạng con:';
+   }
+   if(id==='123DOC-A1-60-PH-T-Q33'){
+    patch.options=[...patch.options,{id:'F',sourceLabel:'F (bổ sung)',text:'Từ 131.107.2.33 đến 131.107.2.62'}];patch.correctAnswer='F';
+   }
+   if(override.type==='multiple_select'&&Array.isArray(override.answer))patch.correctAnswer=override.answer;
+   if(!/^ch[1-7]$/.test(doc.chapterId||'')){
+    const candidates=doc.chapterCandidates||[];
+    if(candidates.length===1)patch.chapterId='ch'+candidates[0];
+   }
+   const candidate={...doc,...patch,chapterId:patch.chapterId||doc.chapterId};
+   if(!reason){
+    if(!/^ch[1-7]$/.test(candidate.chapterId||''))reason='Chưa thể gán chính xác một chương trong Chương 1–7.';
+    else if(!str(candidate.questionText).trim())reason='Nội dung câu hỏi đang trống sau khi phục hồi nguồn.';
+    else if(!candidate.correctAnswer||candidate.correctAnswer===null)reason='Chưa tạo được khóa đáp án hợp lệ.';
+    else{
+     candidate.answerKeyMapped=true;
+     const issue=questionApprovalIssue(candidate);
+     if(issue)reason=issue;
+     else{
+      patch.chapterId=candidate.chapterId;patch.answerKeyMapped=true;
+      patch.answerKeyStatus='automatically_verified_v5_source_and_rule_check';
+      patch.reviewStatus='approved';patch.isActive=true;patch.examEligible=true;
+      patch.reviewNote=[note,override.note||'',(generated?'Đã bổ sung phương án còn thiếu từ phép tính/định nghĩa chuẩn; bản gốc giữ trong sourcePayload.':''),'Tự động chuẩn hóa và duyệt bởi bộ kiểm tra V5: chương, loại câu, phương án, khóa đáp án và quy tắc hợp lệ đều đạt.'].filter(Boolean).join(' ');
+      if(override.explanation)patch.explanation=override.explanation;
+      if(id==='123DOC-B1-40-TR-C-NGHI-M-B-I-DIJKSTRA-Q23')patch.reviewNote+=' Đáp án SYN=1, ACK=0 là gói SYN mở kết nối TCP.';
+      if(id==='123DOC-A1-60-PH-T-Q33')patch.reviewNote+=' /27 tạo dải host 131.107.2.33–131.107.2.62; .63 là broadcast.';
+      if(id==='123DOC-A1-60-PH-T-Q31')patch.reviewNote+=' /24 chia /26 tạo 4 subnet; mỗi subnet có 64 địa chỉ, 62 host dùng được.';
+      report.approved++;
+      report.byType[patch.questionType]=(report.byType[patch.questionType]||0)+1;
+      reason='auto_approved';
+     }
+    }
+   }
+  }
+  if(patch.reviewStatus==='rejected'){report.byReason[reason]=(report.byReason[reason]||0)+1;}
+  else if(reason&&reason!=='auto_approved'){
+   patch.reviewStatus='needs_review';patch.isActive=false;patch.examEligible=false;patch.correctAnswer=patch.correctAnswer??null;
+   patch.reviewNote=[note,'Tự động rà soát: '+reason].filter(Boolean).join(' ');
+   report.locked++;report.byReason[reason]=(report.byReason[reason]||0)+1;
+  }
+  const update={$set:patch};
+  ops.push({updateOne:{filter:{_id:doc._id},update}});
+  if(report.examples.length<35)report.examples.push({questionId:id,result:patch.reviewStatus,reason:reason||'kept_locked'});
+ }
+ for(let i=0;i<ops.length;i+=100)await Question.bulkWrite(ops.slice(i,i+100),{ordered:false});
+ report.completedAt=new Date().toISOString();
+ await SystemConfig.create({_id:migrationId,value:JSON.stringify(report)});
+ console.log('Question bank auto-review V5:',JSON.stringify(report));
+ return report;
+}
+
 async function ensureAdmin(){const email=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase(),password=String(process.env.ADMIN_PASSWORD||'');if(!email||!password){console.warn('Admin bootstrap skipped: ADMIN_EMAIL and ADMIN_PASSWORD are not configured.');return;}const existing=await User.findOne({email});if(!existing){await User.create({name:'Quản trị hệ thống',email,passwordHash:await bcrypt.hash(password,12),role:'admin'});return;}if(existing.role!=='admin'){existing.role='admin';await existing.save();}}
 async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';let config=await SystemConfig.findById(id);if(config?.value){SECRET=config.value;return;}const generated=crypto.randomBytes(64).toString('base64url');try{config=await SystemConfig.create({_id:id,value:generated});SECRET=config.value;}catch(error){config=await SystemConfig.findById(id);if(!config?.value)throw error;SECRET=config.value;}}
 function auth(req,res,next){try{const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)throw new Error('missing');req.user=jwt.verify(token,SECRET);next();}catch{return res.status(401).json({error:'Vui lòng đăng nhập để tiếp tục.'});}}
@@ -674,6 +910,7 @@ app.get('/api/wrong',auth,async(req,res)=>{const p=await Progress.find({userId:r
 app.get('/api/progress',auth,async(req,res)=>{const rows=await Progress.find({userId:req.user.id,isPracticed:true});res.json({items:rows});});
 app.post('/api/progress/:id/bookmark',auth,async(req,res)=>{const p=await Progress.findOneAndUpdate({userId:req.user.id,questionId:req.params.id},{$set:{isBookmarked:!!req.body.bookmarked},$setOnInsert:{firstAttemptAt:new Date(),attemptCount:0}},{upsert:true,new:true});res.json({bookmarked:p.isBookmarked});});
 app.get('/api/admin/questions',auth,isAdmin,async(req,res)=>{const f={};const status=str(req.query.status||'needs_review');if(status&&status!=='all')f.reviewStatus=status;if(req.query.chapterId)f.chapterId=str(req.query.chapterId);const qs=await Question.find(f).sort({reviewStatus:1,sourceType:1,questionId:1}).limit(1000);res.json({status,questions:qs.map(q=>safe(q,true,true))});});
+app.get('/api/admin/auto-review',auth,isAdmin,async(req,res)=>{const doc=await SystemConfig.findById('question-bank-auto-review-v5');let report=null;try{report=doc?.value?JSON.parse(doc.value):null;}catch{}res.json({report});});
 app.get('/api/admin/stats',auth,isAdmin,async(req,res)=>{const [total,byStatus,byChapter,eligibleTotal,eligibleByChapter]=await Promise.all([Question.countDocuments(),Question.aggregate([{$group:{_id:'$reviewStatus',count:{$sum:1}}}]),Question.aggregate([{$group:{_id:'$chapterId',count:{$sum:1}}}]),Question.countDocuments(eligibleQuestionFilter()),Question.aggregate([{$match:eligibleQuestionFilter()},{$group:{_id:'$chapterId',count:{$sum:1}}}])]);res.json({total,byStatus,byChapter,eligibleTotal,eligibleByChapter});});
 app.put('/api/admin/questions/:id/review',auth,isAdmin,async(req,res)=>{const q=await Question.findOne({questionId:req.params.id});if(!q)return res.status(404).json({error:'Không tìm thấy câu hỏi.'});const status=str(req.body.reviewStatus||'pending');if(!['pending','approved','rejected','needs_review'].includes(status))return res.status(400).json({error:'Trạng thái không hợp lệ.'});if(status==='approved'){const issue=questionApprovalIssue(q);if(issue)return res.status(422).json({error:'Chưa thể duyệt: '+issue});}q.reviewStatus=status;q.examEligible=status==='approved'&&req.body.examEligible===true;q.isActive=q.examEligible;await q.save();res.json({question:safe(q,true,true),examEligible:q.examEligible});});
 app.put('/api/admin/questions/:id',auth,isAdmin,async(req,res)=>{const allowed=['chapterId','topicId','topicIds','subTopicId','questionType','questionText','options','correctAnswer','acceptedAnswers','explanation','solutionSteps','questionLevel','answerKeyMapped'];const u={};for(const k of allowed)if(req.body[k]!==undefined)u[k]=req.body[k];const q=await Question.findOne({questionId:req.params.id});if(!q)return res.status(404).json({error:'Không tìm thấy câu hỏi.'});const changed=Object.keys(u).length>0;if(changed){Object.assign(q,u);q.reviewStatus='needs_review';q.examEligible=false;q.isActive=false;await q.save();}res.json({question:safe(q,true,true)});});
@@ -707,4 +944,4 @@ async function restoreQuestionSourceImageMapV2(){
  await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
  console.log('Question source image map V2 applied:',ops.length);
 }
-async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await importQuestionBankV7();ensureQuestionImageAssets();await restoreQuestionSourceFidelityV1();await restoreQuestionSourceImageMapV2();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
+async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await importQuestionBankV7();ensureQuestionImageAssets();await restoreQuestionSourceFidelityV1();await restoreQuestionSourceImageMapV2();await autoReviewQuestionBankV5();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
