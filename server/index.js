@@ -600,22 +600,24 @@ app.post('/api/sessions/:id/answer',auth,async(req,res)=>{
  }
  const qid=str(req.body.questionId);
  if(!s.questionIds.includes(qid))return res.status(400).json({error:'Câu hỏi không thuộc lượt này.'});
- s.answers={...s.answers,[qid]:req.body.answer};
- if(req.body.marked===true&&!s.marked.includes(qid))s.marked.push(qid);
- if(req.body.marked===false)s.marked=s.marked.filter(x=>x!==qid);
- await s.save();
+ if(!hasResponse(req.body.answer))return res.status(400).json({error:'Bạn cần chọn hoặc nhập câu trả lời trước khi xác nhận.'});
+ if(Object.prototype.hasOwnProperty.call(s.answers||{},qid))return res.status(409).json({error:'Câu này đã được khóa sau lần xác nhận đầu tiên; không thể thay đổi đáp án.'});
+ const answerPath='answers.'+qid;
+ const update={$set:{[answerPath]:req.body.answer}};
+ if(req.body.marked===true)update.$addToSet={marked:qid};
+ if(req.body.marked===false)update.$pull={marked:qid};
+ const saved=await Session.findOneAndUpdate(
+  {sessionId:s.sessionId,userId:req.user.id,status:'in_progress',[answerPath]:{$exists:false}},
+  update,{new:true}
+ );
+ if(!saved)return res.status(409).json({error:'Câu này vừa được xác nhận ở một thao tác khác và đã bị khóa.'});
  const now=new Date();
  await Progress.findOneAndUpdate(
   {userId:req.user.id,questionId:qid},
   {$set:{isPracticed:true},$setOnInsert:{firstAttemptAt:now,attemptCount:0,wrongCount:0,isGraded:false,gradingStatus:'in_progress',latestResult:null,latestAnswer:req.body.answer}},
   {upsert:true,new:true}
  );
- if(s.mode==='exam')return res.json({saved:true,graded:false});
- const q=await Question.findOne({questionId:qid});
- const graded=Boolean(q&&q.answerKeyMapped&&q.correctAnswer!==null&&q.correctAnswer!==undefined&&q.reviewStatus==='approved'&&!q.needsImageReview);
- if(!graded)return res.json({saved:true,graded:false,ungraded:true,notice:'Câu đã được lưu vào tiến độ; đáp án chưa có căn cứ chấm tự động.'});
- const ok=grade(q,req.body.answer);
- return res.json({saved:true,graded:true,isCorrect:ok,correctAnswer:q.correctAnswer,explanation:q.explanation});
+ return res.json({saved:true,locked:true,graded:false,notice:'Câu trả lời đã được khóa. Kết quả chỉ hiển thị sau khi nộp bài.'});
 });
 async function scoreSession(s){
  const qs=await Question.find({questionId:{$in:s.questionIds}}),by=new Map(qs.map(q=>[q.questionId,q]));
