@@ -1,0 +1,18 @@
+name: Validate V7 question bank
+on:
+  push:
+    branches:
+      - phase1-question-bank-cleanup
+  pull_request:
+    branches:
+      - main
+jobs:
+  validate-question-bank:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate source-reviewed V7 dataset
+        run: node scripts/validate-question-bank-v7.mjs
