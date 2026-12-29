@@ -256,7 +256,7 @@ function ensureQuestionImageAssets(){
  const imageDir=path.join(root,'assets','sources','question-images');
  fs.mkdirSync(imageDir,{recursive:true});
  const aiArchive=path.join(root,'assets','sources','.ai-question-images.tar.gz');
- const aiMarker=path.join(imageDir,'.ai-455-ready');
+ const aiMarker=path.join(imageDir,'.ai-455-ready-v2');
  if(!fs.existsSync(aiMarker)&&fs.existsSync(aiArchive)){
   execFileSync('tar',['-xzf',aiArchive,'-C',imageDir],{stdio:'pipe'});
   fs.writeFileSync(aiMarker,new Date().toISOString());
