@@ -20,7 +20,7 @@ app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'},contentSecurit
 app.use(express.json({limit:'5mb'}));app.use(cookieParser());
 app.use('/api',rateLimit({windowMs:60000,limit:240,standardHeaders:true,legacyHeaders:false}));
 const userSchema=new mongoose.Schema({name:String,email:{type:String,unique:true,lowercase:true,trim:true},passwordHash:String,role:{type:String,enum:['student','admin'],default:'student'},subscription:{type:mongoose.Schema.Types.Mixed,default:()=>({plan:'free',status:'active'})}},{versionKey:false});
-const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},sourceId:String,chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourcePageImageUrl:String,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
+const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},sourceId:String,chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourcePageImageUrl:String,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,sourcePayload:mongoose.Schema.Types.Mixed,reviewNote:String,duplicateOf:String,crossSourceVerifications:[mongoose.Schema.Types.Mixed]},{versionKey:false});
 const progressSchema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,index:true},questionId:{type:String,index:true},firstAttemptAt:Date,lastAttemptAt:Date,attemptCount:{type:Number,default:0},firstResult:Boolean,latestResult:Boolean,isPracticed:{type:Boolean,default:false},isBookmarked:{type:Boolean,default:false},wrongCount:{type:Number,default:0},latestAnswer:mongoose.Schema.Types.Mixed,isGraded:{type:Boolean,default:false},gradingStatus:{type:String,default:'ungraded'}},{versionKey:false});
 progressSchema.index({userId:1,questionId:1},{unique:true});
 const attemptSchema=new mongoose.Schema({userId:mongoose.Schema.Types.ObjectId,questionId:String,sessionId:String,mode:String,answer:mongoose.Schema.Types.Mixed,isCorrect:Boolean,isGraded:{type:Boolean,default:false},createdAt:{type:Date,default:Date.now}},{versionKey:false});
@@ -29,6 +29,7 @@ const User=mongoose.model('User',userSchema),Question=mongoose.model('Question',
 const CHAPTERS=[['ch1','Tổng quan về mạng máy tính'],['ch2','Mạng LAN và Wireless LAN'],['ch3','Địa chỉ IP'],['ch4','Các kỹ thuật phổ biến trên hạ tầng mạng'],['ch5','Dịch vụ mạng'],['ch6','Các mô hình quản trị hệ thống mạng'],['ch7','An ninh mạng']].map(([id,title],i)=>({id,title,number:i+1}));
 const eligibleQuestionFilter=()=>({isActive:true,reviewStatus:'approved',examEligible:true,answerKeyMapped:true,needsImageReview:{$ne:true},chapterId:{$in:CHAPTERS.map(c=>c.id)}});
 function questionApprovalIssue(q){
+ if(q.duplicateOf)return 'Đây là bản trùng; chỉ được duyệt bản chuẩn '+q.duplicateOf+'.';
  if(!/^ch[1-7]$/.test(q.chapterId||''))return 'Cần phân chương chính xác từ Chương 1 đến Chương 7.';
  if(!str(q.questionText).trim())return 'Nội dung câu hỏi đang trống.';
  if(q.needsImageReview)return 'Câu hỏi còn thiếu hình/sơ đồ hoặc dữ kiện nguồn.';
@@ -39,11 +40,13 @@ function questionApprovalIssue(q){
   if(ids.some(x=>!x)||new Set(ids).size!==ids.length)return 'Mã phương án phải đầy đủ và không trùng.';
   if(options.some(o=>!str(o?.text).trim()))return 'Có phương án đang thiếu nội dung.';
   if(!ids.includes(String(q.correctAnswer)))return 'Đáp án đúng không khớp một trong các phương án.';
+  const labels=options.map(o=>str(o?.text).replace(/\s+/g,' ').trim());if(new Set(labels).size!==labels.length)return 'Có phương án trùng nội dung; cần sửa trước khi duyệt.';
   return '';
  }
  if(q.questionType==='multiple_select'){
   if(options.length<2||options.length>12||ids.some(x=>!x)||new Set(ids).size!==ids.length||options.some(o=>!str(o?.text).trim()))return 'Câu multiple_select cần 2–12 phương án đầy đủ, mã phương án duy nhất.';
   if(!Array.isArray(q.correctAnswer)||q.correctAnswer.length<2||new Set(q.correctAnswer.map(String)).size!==q.correctAnswer.length||q.correctAnswer.some(x=>!ids.includes(String(x))))return 'Danh sách đáp án đúng của câu multiple_select không hợp lệ.';
+  const labels=options.map(o=>str(o?.text).replace(/\s+/g,' ').trim());if(new Set(labels).size!==labels.length)return 'Có phương án trùng nội dung; cần sửa trước khi duyệt.';
   return '';
  }
  if(q.questionType==='drag_drop'||q.questionType==='matching'){
@@ -253,18 +256,34 @@ function readChunkDirectory(dir){
  return names.map(n=>fs.readFileSync(path.join(dir,n),'utf8').trim()).join('');
 }
 function ensureQuestionImageAssets(){
- const imageDir=path.join(root,'assets','sources','question-images');
- const marker=path.join(imageDir,'.assets-ready');
+ const imageDir=path.join(root,'assets','sources','question-images'),marker=path.join(imageDir,'.assets-ready');
  if(fs.existsSync(marker))return;
  const encoded=readChunkDirectory(path.join(root,'assets','sources','question-image-parts'));
- if(!encoded){console.warn('Question image archive not present; image links will remain unavailable.');return;}
- fs.mkdirSync(imageDir,{recursive:true});
+ if(!encoded){console.warn('Question source image archive missing; image-dependent questions stay locked.');return;}
  const archive=path.join(root,'assets','sources','.question-images.tar.gz');
- fs.writeFileSync(archive,Buffer.from(encoded,'base64'));
- execFileSync('tar',['-xzf',archive,'-C',imageDir],{stdio:'pipe'});
- fs.writeFileSync(marker,new Date().toISOString());
- fs.rmSync(archive,{force:true});
- console.log('Question source images extracted:',fs.readdirSync(imageDir).filter(x=>x.endsWith('.webp')).length);
+ try{
+  fs.mkdirSync(imageDir,{recursive:true});fs.writeFileSync(archive,Buffer.from(encoded,'base64'));
+  const listing=execFileSync('tar',['-tzf',archive],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
+  const count=listing.split(/\r?\n/).filter(x=>/\.webp$/i.test(x)).length;
+  if(count<26)throw new Error('incomplete archive: '+count+' WebP files');
+  execFileSync('tar',['-xzf',archive,'-C',imageDir],{stdio:'pipe'});
+  const extracted=fs.readdirSync(imageDir).filter(x=>/\.webp$/i.test(x));
+  if(extracted.length<26)throw new Error('only '+extracted.length+' WebP images extracted');
+  fs.writeFileSync(marker,new Date().toISOString());console.log('Question source images extracted:',extracted.length);
+ }catch(error){
+  for(const name of fs.readdirSync(imageDir)){if(/\.webp$/i.test(name))fs.rmSync(path.join(imageDir,name),{force:true});}
+  console.warn('Question source image archive not ready; keeping image questions locked:',error.message);
+ }finally{fs.rmSync(archive,{force:true});}
+}
+function imageAssetExists(value){
+ const raw=typeof value==='string'?value:(value&&typeof value==='object'?(value.url||value.path||value.src||''):'');if(!raw)return false;
+ if(String(raw).startsWith('/sources/')){const base=path.resolve(root,'assets','sources'),file=path.resolve(base,String(raw).replace(/^\/sources\//,''));return file.startsWith(base+path.sep)&&fs.existsSync(file);}
+ return fs.existsSync(path.join(root,'assets','sources','question-images',path.basename(String(raw))));
+}
+function questionNeedsFigure(q){
+ const refs=[q.questionImageUrl,q.sourcePageImageUrl,...(q.imageIds||[])].filter(Boolean);
+ if(refs.some(x=>!imageAssetExists(x)))return true;
+ return /\b(following graphic|according to the graphic|as shown in the graphic|shown in the following|the topology|shown in the figure|graphic below|hình bên dưới|hình bên|hình vẽ|xem mô hình mạng|xem sơ đồ|sơ đồ mạng sau|mô hình mạng sau|mô hình mạng như hình)\b/i.test(str(q.questionText))&&!refs.some(imageAssetExists);
 }
 function parseOriginalSourceQuestion(value){
  const raw=str(value).replace(/\r/g,'');
@@ -455,41 +474,45 @@ async function restoreQuestionSourceFidelityV1(){
  console.log('Source fidelity migration:',restored,'records; images:',withImages,'type corrections:',typeFixed,'locked:',lockedCount);
 }
 async function importQuestionBankV7(){
- const migrationId='question-bank-v7-import';
+ const migrationId='question-bank-v7-self-reviewed-v2';
  if(await SystemConfig.findById(migrationId))return;
- const encoded=readChunkDirectory(path.join(root,'data','question-bank-v7-parts'));
- if(!encoded){console.warn('Question bank V7 package missing; retaining existing MongoDB bank.');return;}
- const zlib=await import('node:zlib');
- const bank=JSON.parse(zlib.gunzipSync(Buffer.from(encoded,'base64')).toString('utf8'));
+ const raw=readChunkDirectory(path.join(root,'data','question-bank-v7-parts'));
+ if(!raw){console.warn('Question bank V7 package missing; retaining existing MongoDB bank.');return;}
+ let bank;
+ try{bank=JSON.parse(raw);}catch{
+  const zlib=await import('node:zlib');
+  try{bank=JSON.parse(zlib.gunzipSync(Buffer.from(raw,'base64')).toString('utf8'));}
+  catch{throw new Error('Question bank V7 is neither raw JSON nor valid legacy gzip/base64.');}
+ }
  const items=Array.isArray(bank)?bank:(bank.items||bank.questions||[]);
- if(!items.length)throw new Error('Question bank V7 is empty; refusing to mark import complete.');
- const ops=items.map(q=>({updateOne:{
-  filter:{questionId:String(q.questionId)},
-  update:{$set:{
-   sourceId:q.sourceId||q.questionId,chapterId:q.chapterId||'',chapterCandidates:q.chapterCandidates||[],
-   topicIds:q.topicIds||[],topicId:Array.isArray(q.topicIds)&&q.topicIds.length===1?q.topicIds[0]:'',
-   questionType:q.questionType,questionText:q.questionText,options:q.options||[],
-   matchingItems:q.matchingItems||[],matchingChoices:q.matchingChoices||[],
-   correctAnswer:q.correctAnswer??null,answerKeyMapped:!!q.answerKeyMapped,sourceAnswerKey:q.sourceAnswerKey||'',
-   answerKeyStatus:q.answerKeyStatus||'',explanation:q.explanation||'',acceptedAnswers:q.acceptedAnswers||[],
-   questionLevel:q.questionLevel,sourceType:q.sourceType||'',sourceReference:q.sourceReference||'',
-   sourcePage:q.sourcePage??null,sourcePageImageUrl:q.sourcePageImageUrl||'',
-   sourceQuestionNumber:q.sourceQuestionNumber??null,sourceSet:q.sourceSet||'',
-   questionImageUrl:q.questionImageUrl||'',needsImageReview:!!q.needsImageReview,
-   reviewStatus:q.reviewStatus||'needs_review',examEligible:!!q.examEligible,isActive:q.isActive!==false,
-   sourceAnswerAvailable:!!q.answerKeyMapped,imageIds:q.questionImageUrl?[q.questionImageUrl]:[]
-  }},upsert:true
- }}));
- let imported=0;
- for(let i=0;i<ops.length;i+=100){const r=await Question.bulkWrite(ops.slice(i,i+100),{ordered:false});imported+=r.upsertedCount+r.modifiedCount;}
+ if(items.length!==621)throw new Error('Question bank V7 integrity check failed: expected 621 records, found '+items.length);
+ const ids=items.map(q=>String(q.questionId||''));
+ if(ids.some(x=>!x)||new Set(ids).size!==ids.length)throw new Error('Question bank V7 contains missing or duplicate questionId values.');
+ const ops=items.map(source=>{
+  const q={...source};
+  if(questionNeedsFigure(q)){q.needsImageReview=true;q.reviewStatus='needs_review';q.reviewNote=q.reviewNote||'Thiếu file hình/sơ đồ nguồn; câu hỏi bị khóa tự động.';}
+  let approved=q.reviewStatus==='approved'&&!q.needsImageReview;
+  if(approved){const issue=questionApprovalIssue(q);if(issue){approved=false;q.reviewStatus='needs_review';q.reviewNote=q.reviewNote||('Không duyệt tự động: '+issue);}}
+  q.isActive=approved;q.examEligible=approved;
+  return {updateOne:{filter:{questionId:String(q.questionId)},update:{$set:{
+   sourceId:q.sourceId||q.questionId,chapterId:q.chapterId||'',chapterCandidates:q.chapterCandidates||[],topicIds:q.topicIds||[],
+   topicId:Array.isArray(q.topicIds)&&q.topicIds.length===1?q.topicIds[0]:'',questionType:q.questionType,questionText:q.questionText,options:q.options||[],
+   matchingItems:q.matchingItems||[],matchingChoices:q.matchingChoices||[],correctAnswer:q.correctAnswer??null,answerKeyMapped:!!q.answerKeyMapped,
+   sourceAnswerKey:q.sourceAnswerKey||'',answerKeyStatus:q.answerKeyStatus||'',explanation:q.explanation||'',acceptedAnswers:q.acceptedAnswers||[],
+   questionLevel:q.questionLevel,sourceType:q.sourceType||'',sourceReference:q.sourceReference||'',sourcePage:q.sourcePage??null,
+   sourcePageImageUrl:q.sourcePageImageUrl||'',sourceQuestionNumber:q.sourceQuestionNumber??null,sourceSet:q.sourceSet||'',
+   questionImageUrl:q.questionImageUrl||'',needsImageReview:!!q.needsImageReview,reviewStatus:q.reviewStatus||'needs_review',
+   examEligible:approved,isActive:approved,sourceAnswerAvailable:!!q.sourceAnswerAvailable,imageIds:q.imageIds||[],
+   sourcePayload:q.sourcePayload||null,reviewNote:q.reviewNote||'',duplicateOf:q.duplicateOf||'',crossSourceVerifications:q.crossSourceVerifications||[]
+  }},upsert:true}};
+ });
+ for(let i=0;i<ops.length;i+=100)await Question.bulkWrite(ops.slice(i,i+100),{ordered:false});
  await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
- const [mapped,eligible,images,chapters]=await Promise.all([
-  Question.countDocuments({answerKeyMapped:true,isActive:true}),
-  Question.countDocuments({examEligible:true,isActive:true}),
-  Question.countDocuments({questionImageUrl:{$ne:''},isActive:true}),
-  Question.countDocuments({chapterId:{$in:['ch1','ch2','ch3','ch4','ch5','ch6','ch7']},isActive:true})
+ const [eligible,pending,images,duplicates]=await Promise.all([
+  Question.countDocuments({examEligible:true,isActive:true}),Question.countDocuments({reviewStatus:'needs_review'}),
+  Question.countDocuments({needsImageReview:true}),Question.countDocuments({duplicateOf:{$ne:''}})
  ]);
- console.log('Question bank V7 imported:',items.length,'mapped:',mapped,'exam eligible:',eligible,'images:',images,'chapter assigned:',chapters);
+ console.log('Self-reviewed question bank import:',items.length,'eligible:',eligible,'pending:',pending,'image-locked:',images,'duplicates:',duplicates);
 }
 async function ensureAdmin(){const email=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase(),password=String(process.env.ADMIN_PASSWORD||'');if(!email||!password){console.warn('Admin bootstrap skipped: ADMIN_EMAIL and ADMIN_PASSWORD are not configured.');return;}const existing=await User.findOne({email});if(!existing){await User.create({name:'Quản trị hệ thống',email,passwordHash:await bcrypt.hash(password,12),role:'admin'});return;}if(existing.role!=='admin'){existing.role='admin';await existing.save();}}
 async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';let config=await SystemConfig.findById(id);if(config?.value){SECRET=config.value;return;}const generated=crypto.randomBytes(64).toString('base64url');try{config=await SystemConfig.create({_id:id,value:generated});SECRET=config.value;}catch(error){config=await SystemConfig.findById(id);if(!config?.value)throw error;SECRET=config.value;}}
@@ -503,7 +526,7 @@ function requireLearnHubInternal(req,res,next){
  next();
 }
 
-function safe(q,answers=false,admin=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourcePageImageUrl:x.sourcePageImageUrl||'',sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus,examEligible:!!x.examEligible,isActive:!!x.isActive,reviewNote:x.reviewNote||''};if(answers){const verified=x.reviewStatus==='approved'&&x.isActive===true&&x.examEligible===true&&!!x.answerKeyMapped&&!x.needsImageReview&&x.correctAnswer!==null&&x.correctAnswer!==undefined;out.answerVerified=verified;out.correctAnswer=admin?x.correctAnswer:(verified?x.correctAnswer:null);out.acceptedAnswers=admin?(x.acceptedAnswers||[]):(verified?(x.acceptedAnswers||[]):[]);out.sourceAnswerKey=admin?(x.sourceAnswerKey||''):(verified?(x.sourceAnswerKey||''):'');}return out;}
+function safe(q,answers=false,admin=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourcePageImageUrl:x.sourcePageImageUrl||'',sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus,examEligible:!!x.examEligible,isActive:!!x.isActive,reviewNote:x.reviewNote||'',duplicateOf:x.duplicateOf||'',crossSourceVerifications:x.crossSourceVerifications||[]};if(answers){const verified=x.reviewStatus==='approved'&&x.isActive===true&&x.examEligible===true&&!!x.answerKeyMapped&&!x.needsImageReview&&x.correctAnswer!==null&&x.correctAnswer!==undefined;out.answerVerified=verified;out.correctAnswer=admin?x.correctAnswer:(verified?x.correctAnswer:null);out.acceptedAnswers=admin?(x.acceptedAnswers||[]):(verified?(x.acceptedAnswers||[]):[]);out.sourceAnswerKey=admin?(x.sourceAnswerKey||''):(verified?(x.sourceAnswerKey||''):'');}return out;}
 function canon(v){
  if(Array.isArray(v))return v.map(canon).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
  if(v&&typeof v==='object')return Object.keys(v).sort().reduce((o,k)=>(o[k]=canon(v[k]),o),{});
@@ -679,4 +702,4 @@ app.use('/sources',express.static(path.join(root,'assets','sources'),{maxAge:'1d
 app.use(express.static(path.join(root,'dist')));
 app.get(/.*/,(req,res)=>res.sendFile(path.join(root,'dist','index.html')));
 app.use((err,req,res,next)=>{console.error('Request failed:',err.message);res.status(500).json({error:'Đã xảy ra lỗi hệ thống.'});});
-async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await importQuestionBankV7();ensureQuestionImageAssets();await restoreQuestionSourceFidelityV1();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
+async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();ensureQuestionImageAssets();await restoreQuestionSourceFidelityV1();await importQuestionBankV7();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});

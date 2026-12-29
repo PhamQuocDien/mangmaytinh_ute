@@ -1,0 +1,41 @@
+{
+  "version": "V7-self-review-2026-12-29",
+  "repo": "PhamQuocDien/mangmaytinh_ute",
+  "branch": "phase1-question-bank-cleanup",
+  "policy": "Approve only when the prompt, answer, option set, chapter and figure dependencies are reviewed. All source records remain in the bank.",
+  "totals": {
+    "total": 621,
+    "approved": 473,
+    "needsReview": 148,
+    "approvedFromScans": 167,
+    "approvedFromMoodle": 306,
+    "sourceQuestionsReviewed": 169,
+    "moodleQuestionsReviewed": 43,
+    "reparsedSourceQuestions": 43,
+    "blockedForFigures": 63,
+    "duplicateRecords": 27,
+    "chapterUnassigned": 19,
+    "blockers": {
+      "duplicate-options": 4,
+      "chapter": 8,
+      "wrong-key": 27,
+      "answer": 23
+    }
+  },
+  "changes": [
+    "Restored options split horizontally across scan rows.",
+    "Corrected shared-folder/NTFS permissions, hidden share, subnet-host, binary-value and HTTP-method answer keys/types.",
+    "HTTPS port corrected to 443 (not OCR 143).",
+    "Duplicate options/records, ambiguous questions, malformed answer maps and unavailable figures remain locked."
+  ],
+  "pending": [
+    "Image/diagram binary pack incomplete; dependent questions remain locked.",
+    "Questions with duplicate choices or uncertain answer mappings remain pending.",
+    "Questions whose chapter cannot be determined reliably remain pending."
+  ],
+  "deployment": {
+    "mongoStagingImport": false,
+    "renderDeploy": false,
+    "mergedToMain": false
+  }
+}
