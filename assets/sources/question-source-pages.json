@@ -377,21 +377,27 @@
       "questionId": "STUDOCU-QUIZ-054",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 23,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q54_coax-cable.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-055",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 24,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q55_https-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-056",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 25,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q56_utp-cable.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -412,21 +418,27 @@
       "questionId": "STUDOCU-QUIZ-059",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 26,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q59_network-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-060",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 27,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q60_connector-pinout-a.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-061",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 27,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q61_connector-pinout-b.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -440,7 +452,9 @@
       "questionId": "STUDOCU-QUIZ-063",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 28,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q63_wlan-bss-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -482,7 +496,9 @@
       "questionId": "STUDOCU-QUIZ-069",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 31,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q69_lan-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -496,7 +512,9 @@
       "questionId": "STUDOCU-QUIZ-071",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 32,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q71_router-host-mac-ip.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -720,14 +738,18 @@
       "questionId": "STUDOCU-QUIZ-103",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 43,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q103_teachers-students-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-104",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 44,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q104_q312_q322_two-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -895,49 +917,63 @@
       "questionId": "STUDOCU-QUIZ-128",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 52,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q128_q130_q131_three-switch-stp.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-129",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 53,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q128_q130_q131_three-switch-stp.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-130",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 53,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q128_q130_q131_three-switch-stp.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-131",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 54,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q128_q130_q131_three-switch-stp.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-132",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 54,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q132_q133_q134_vlan-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-133",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 55,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q132_q133_q134_vlan-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-134",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 55,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q132_q133_q134_vlan-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -951,77 +987,99 @@
       "questionId": "STUDOCU-QUIZ-136",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 57,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q136_q138_vlan-router-config.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-137",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 58,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q136_q138_vlan-router-config.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-138",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 59,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q136_q138_vlan-router-config.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-139",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 60,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q136_q138_vlan-router-config.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-140",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 61,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q140_q141_sales-marketing-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-141",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 62,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q140_q141_sales-marketing-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-142",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 63,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q142_q143_q144_router-subnet-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-143",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 64,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q142_q143_q144_router-subnet-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-144",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 65,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q142_q143_q144_router-subnet-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-145",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 65,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q145_q146_mac-address-table.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-146",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 66,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q145_q146_mac-address-table.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -1056,7 +1114,9 @@
       "questionId": "STUDOCU-QUIZ-151",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 68,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q104_q312_q322_two-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -1784,7 +1844,9 @@
       "questionId": "STUDOCU-QUIZ-255",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 112,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q255_q271_q272_arp-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -1896,14 +1958,18 @@
       "questionId": "STUDOCU-QUIZ-271",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 119,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q255_q271_q272_arp-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-272",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 120,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q255_q271_q272_arp-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -2183,28 +2249,36 @@
       "questionId": "STUDOCU-QUIZ-312",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 140,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q104_q312_q322_two-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-313",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 141,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q104_q312_q322_two-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-314",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 142,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q104_q312_q322_two-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-315",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 143,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q103_teachers-students-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -2225,35 +2299,45 @@
       "questionId": "STUDOCU-QUIZ-318",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 144,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q318_sales-marketing-route-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-319",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 145,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q104_q312_q322_two-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-320",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 146,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q104_q312_q322_two-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-321",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 147,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q104_q312_q322_two-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "STUDOCU-QUIZ-322",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 148,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q104_q312_q322_two-router-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -2274,7 +2358,9 @@
       "questionId": "STUDOCU-QUIZ-325",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 150,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q325_q327_q344_https-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -2288,7 +2374,9 @@
       "questionId": "STUDOCU-QUIZ-327",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 151,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q325_q327_q344_https-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -2407,7 +2495,9 @@
       "questionId": "STUDOCU-QUIZ-344",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 159,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q325_q327_q344_https-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -2757,7 +2847,9 @@
       "questionId": "STUDOCU-QUIZ-394",
       "sourceFile": "[studocu.com] - Thi cuối kỳ MMT2022 - Mạng máy tính căn bản - Xem lại bài làm thử.pdf",
       "sourcePage": 179,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/mmt2022_q394_broadcast-domains-vlan-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -3394,7 +3486,9 @@
       "questionId": "123DOC-EXAM-2-M-481-75-PH-T-Q39",
       "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
       "sourcePage": 8,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/123doc_exam2_q39_host-gateway-topology.webp"
+      ],
       "imageDescription": null
     },
     {
@@ -4339,14 +4433,18 @@
       "questionId": "123DOC-A1-60-PH-T-Q37",
       "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
       "sourcePage": 29,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/123doc_a1_q37_host-gateway-topology.webp"
+      ],
       "imageDescription": null
     },
     {
       "questionId": "123DOC-A1-60-PH-T-Q38",
       "sourceFile": "[studocu.com] - ĐỀ THI HỌC KỲ MON MẠNG MÁY TÍNH [123doc] - ĐỀ THI 75 PHÚT.pdf",
       "sourcePage": 30,
-      "imageIds": [],
+      "imageIds": [
+        "/sources/question-images/123doc_a1_q38_dijkstra-graph-and-worked-table.webp"
+      ],
       "imageDescription": null
     }
   ]
