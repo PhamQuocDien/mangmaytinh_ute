@@ -254,6 +254,15 @@ function readChunkDirectory(dir){
 }
 function ensureQuestionImageAssets(){
  const imageDir=path.join(root,'assets','sources','question-images');
+ fs.mkdirSync(imageDir,{recursive:true});
+ const aiArchive=path.join(root,'assets','sources','.ai-question-images.tar.gz');
+ const aiMarker=path.join(imageDir,'.ai-455-ready');
+ if(!fs.existsSync(aiMarker)&&fs.existsSync(aiArchive)){
+  execFileSync('tar',['-xzf',aiArchive,'-C',imageDir],{stdio:'pipe'});
+  fs.writeFileSync(aiMarker,new Date().toISOString());
+  fs.rmSync(aiArchive,{force:true});
+  console.log('AI question images extracted:',fs.readdirSync(imageDir).filter(x=>x.startsWith('ai_')&&x.endsWith('.webp')).length);
+ }
  const marker=path.join(imageDir,'.assets-ready');
  if(fs.existsSync(marker))return;
  const archive=path.join(root,'assets','sources','.question-images.tar.gz');
@@ -729,6 +738,31 @@ async function autoReviewQuestionBankV5(){
  return report;
 }
 
+async function importAIQuestionBankV1(){
+ const migrationId='ai-question-bank-455-v1';
+ const file=path.join(root,'data','ai-question-bank-455-v1.json');
+ if(!fs.existsSync(file))throw new Error('AI question bank package is missing.');
+ const bank=JSON.parse(fs.readFileSync(file,'utf8'));
+ const items=Array.isArray(bank)?bank:(bank.items||[]);
+ if(items.length!==455)throw new Error('AI question bank must contain exactly 455 questions.');
+ const existing=await Question.countDocuments({sourceSet:'AI-MMT-455-V1'});
+ if(existing<455){
+  const ops=items.map(q=>({updateOne:{
+   filter:{questionId:String(q.questionId)},
+   update:{$setOnInsert:q},
+   upsert:true
+  }}));
+  for(let i=0;i<ops.length;i+=100)await Question.bulkWrite(ops.slice(i,i+100),{ordered:false});
+ }
+ const count=await Question.countDocuments({sourceSet:'AI-MMT-455-V1'});
+ if(count!==455)throw new Error('AI question bank import incomplete: '+count+'/455.');
+ await SystemConfig.updateOne(
+  {_id:migrationId},
+  {$set:{value:JSON.stringify({version:'AI-MMT-455-V1',count,importedAt:new Date().toISOString()})}},
+  {upsert:true}
+ );
+ console.log('AI question bank V1 ready:',count);
+}
 async function ensureAdmin(){const email=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase(),password=String(process.env.ADMIN_PASSWORD||'');if(!email||!password){console.warn('Admin bootstrap skipped: ADMIN_EMAIL and ADMIN_PASSWORD are not configured.');return;}const existing=await User.findOne({email});if(!existing){await User.create({name:'Quản trị hệ thống',email,passwordHash:await bcrypt.hash(password,12),role:'admin'});return;}if(existing.role!=='admin'){existing.role='admin';await existing.save();}}
 async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';let config=await SystemConfig.findById(id);if(config?.value){SECRET=config.value;return;}const generated=crypto.randomBytes(64).toString('base64url');try{config=await SystemConfig.create({_id:id,value:generated});SECRET=config.value;}catch(error){config=await SystemConfig.findById(id);if(!config?.value)throw error;SECRET=config.value;}}
 function auth(req,res,next){try{const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)throw new Error('missing');req.user=jwt.verify(token,SECRET);next();}catch{return res.status(401).json({error:'Vui lòng đăng nhập để tiếp tục.'});}}
@@ -793,6 +827,16 @@ app.post('/api/auth/login',async(req,res)=>{const email=str(req.body.email).trim
 app.post('/api/auth/logout',(req,res)=>{res.clearCookie(COOKIE);res.json({ok:true});});
 app.get('/api/auth/me',auth,(req,res)=>res.json({user:req.user}));
 app.get('/api/chapters',auth,async(req,res)=>{const stats=await Question.aggregate([{$match:eligibleQuestionFilter()},{$group:{_id:'$chapterId',total:{$sum:1}}}]);res.json({chapters:CHAPTERS.map(c=>({...c,total:stats.find(s=>s._id===c.id)?.total||0}))});});
+app.get('/api/ai-bank/stats',auth,async(req,res)=>{
+ const f={...eligibleQuestionFilter(),sourceSet:'AI-MMT-455-V1'};
+ const [total,byChapter,byType,byLevel]=await Promise.all([
+  Question.countDocuments(f),
+  Question.aggregate([{$match:f},{$group:{_id:'$chapterId',count:{$sum:1}}},{$sort:{_id:1}}]),
+  Question.aggregate([{$match:f},{$group:{_id:'$questionType',count:{$sum:1}}},{$sort:{_id:1}}]),
+  Question.aggregate([{$match:f},{$group:{_id:'$questionLevel',count:{$sum:1}}},{$sort:{_id:1}}])
+ ]);
+ res.json({total,byChapter,byType,byLevel,version:'AI-MMT-455-V1'});
+});
 app.get('/api/dashboard',auth,async(req,res)=>{
  const uid=new mongoose.Types.ObjectId(req.user.id);
  const [total,practiced,wrong,attemptCount,acc,cc]=await Promise.all([
@@ -814,6 +858,7 @@ app.post('/api/sessions',auth,async(req,res)=>{
  if(req.body.type)f.questionType=str(req.body.type);
  const requestedLevel=req.body.level;if(requestedLevel!==undefined&&requestedLevel!==null&&requestedLevel!==''&&requestedLevel!=='all'&&Number.isInteger(Number(requestedLevel))&&Number(requestedLevel)>=1)f.questionLevel=Number(requestedLevel);
  if(mode==='exam'){f.reviewStatus='approved';f.examEligible=true;f.answerKeyMapped=true;}
+ if(mode==='ai')f.sourceSet='AI-MMT-455-V1';
  if(mode==='wrong'){const w=await Progress.find({userId:req.user.id,isPracticed:true,isGraded:true,latestResult:false}).select('questionId');f.questionId={$in:w.map(x=>x.questionId)};}
  if(mode==='unpracticed'){const p=await Progress.find({userId:req.user.id,isPracticed:true}).select('questionId');f.questionId={$nin:p.map(x=>x.questionId)};}
  const pool=await Question.find(f).select('questionId');
@@ -822,7 +867,7 @@ app.post('/api/sessions',auth,async(req,res)=>{
  if(!n)return res.status(404).json({error:'Không có câu hỏi phù hợp với bộ lọc đã chọn.'});
  const ids=pool.map(x=>x.questionId);for(let i=ids.length-1;i>0;i--){const j=crypto.randomInt(i+1);[ids[i],ids[j]]=[ids[j],ids[i]];}
  const selected=ids.slice(0,n),now=new Date(),expiresAt=mode==='exam'?new Date(now.getTime()+50*60000):null;
- const s=await Session.create({sessionId:crypto.randomUUID(),userId:req.user.id,mode,title:mode==='exam'?'Mô phỏng thi 40 câu':'Luyện tập '+n+' câu',questionIds:selected,answers:{},marked:[],startedAt:now,expiresAt,status:'in_progress',level:Number(req.body.level)||null,chapterId:f.chapterId,topicId:f.topicId});
+ const s=await Session.create({sessionId:crypto.randomUUID(),userId:req.user.id,mode,title:mode==='exam'?'Mô phỏng thi 40 câu':mode==='ai'?'Luyện tập '+n+' câu AI bổ sung':'Luyện tập '+n+' câu',questionIds:selected,answers:{},marked:[],startedAt:now,expiresAt,status:'in_progress',level:Number(req.body.level)||null,chapterId:f.chapterId,topicId:f.topicId});
  const qs=await Question.find({questionId:{$in:selected}}),order=new Map(selected.map((id,i)=>[id,i]));qs.sort((a,b)=>order.get(a.questionId)-order.get(b.questionId));
  const shuffle=a=>{const x=[...(a||[])];for(let i=x.length-1;i>0;i--){const j=crypto.randomInt(i+1);[x[i],x[j]]=[x[j],x[i]];}return x;};
  const questions=qs.map(q=>{const v=safe(q);if(v.options?.length)v.options=shuffle(v.options);if(v.matchingChoices?.length)v.matchingChoices=shuffle(v.matchingChoices);return v;});
@@ -944,4 +989,4 @@ async function restoreQuestionSourceImageMapV2(){
  await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
  console.log('Question source image map V2 applied:',ops.length);
 }
-async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await importQuestionBankV7();ensureQuestionImageAssets();await restoreQuestionSourceFidelityV1();await restoreQuestionSourceImageMapV2();await autoReviewQuestionBankV5();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
+async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await importQuestionBankV7();ensureQuestionImageAssets();await importAIQuestionBankV1();await restoreQuestionSourceFidelityV1();await restoreQuestionSourceImageMapV2();await autoReviewQuestionBankV5();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
