@@ -60,6 +60,7 @@ function questionApprovalIssue(q){
 }
 const first=(o,keys,d='')=>{for(const k of keys)if(o?.[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k];return d;};
 const str=v=>typeof v==='string'?v:v==null?'':Array.isArray(v)?v.map(str).join('\n'):JSON.stringify(v);
+const hasResponse=value=>value!==null&&value!==undefined&&(typeof value==='string'?value.trim().length>0:Array.isArray(value)?value.length>0:typeof value==='object'?Object.keys(value).length>0:true);
 function parsePromptAndOptions(value){
  const text=str(value).replace(/\r/g,''),lines=text.split(/\r?\n/),options=[],stem=[];
  const marker=/^\s*([A-La-l])[.)、:-]\s*(.*?)\s*$/;let started=false;
@@ -600,22 +601,36 @@ app.post('/api/sessions/:id/answer',auth,async(req,res)=>{
  }
  const qid=str(req.body.questionId);
  if(!s.questionIds.includes(qid))return res.status(400).json({error:'Câu hỏi không thuộc lượt này.'});
- s.answers={...s.answers,[qid]:req.body.answer};
- if(req.body.marked===true&&!s.marked.includes(qid))s.marked.push(qid);
- if(req.body.marked===false)s.marked=s.marked.filter(x=>x!==qid);
- await s.save();
+ if(!hasResponse(req.body.answer))return res.status(400).json({error:'Bạn cần chọn hoặc nhập câu trả lời trước khi xác nhận.'});
+ if(Object.prototype.hasOwnProperty.call(s.answers||{},qid))return res.status(409).json({error:'Câu này đã được khóa sau lần xác nhận đầu tiên; không thể thay đổi đáp án.'});
+ const q=await Question.findOne({questionId:qid}).select('questionType options matchingItems matchingChoices');
+ if(!q)return res.status(404).json({error:'Không tìm thấy dữ liệu câu hỏi.'});
+ const optionIds=(q.options||[]).map((o,i)=>String(o?.id??o?.key??String.fromCharCode(65+i)));
+ const answer=req.body.answer;
+ if(q.questionType==='single_choice'&&!optionIds.includes(String(answer)))return res.status(400).json({error:'Đáp án không nằm trong các lựa chọn của câu hỏi.'});
+ if(q.questionType==='multiple_select'&&(!Array.isArray(answer)||answer.length<2||new Set(answer.map(String)).size!==answer.length||answer.some(x=>!optionIds.includes(String(x)))))return res.status(400).json({error:'Câu nhiều đáp án cần xác nhận ít nhất hai lựa chọn hợp lệ, không trùng.'});
+ if(['matching','drag_drop'].includes(q.questionType)){
+  const items=q.matchingItems||[],choices=(q.matchingChoices||[]).map(String);
+  if(!answer||typeof answer!=='object'||Array.isArray(answer)||items.length===0||Object.keys(answer).length!==items.length||items.some(item=>!Object.prototype.hasOwnProperty.call(answer,item)||!choices.includes(String(answer[item]))))return res.status(400).json({error:'Bạn cần ghép đủ tất cả các mục bằng lựa chọn hợp lệ.'});
+ }
+ if(['short_answer','fill_blank'].includes(q.questionType)&&typeof answer!=='string')return res.status(400).json({error:'Câu trả lời cần ở dạng văn bản.'});
+ if(!['single_choice','multiple_select','matching','drag_drop','short_answer','fill_blank'].includes(q.questionType))return res.status(422).json({error:'Loại câu hỏi chưa được hỗ trợ xác nhận.'});
+ const answerPath='answers.'+qid;
+ const update={$set:{[answerPath]:req.body.answer}};
+ if(req.body.marked===true)update.$addToSet={marked:qid};
+ if(req.body.marked===false)update.$pull={marked:qid};
+ const saved=await Session.findOneAndUpdate(
+  {sessionId:s.sessionId,userId:req.user.id,status:'in_progress',[answerPath]:{$exists:false}},
+  update,{new:true}
+ );
+ if(!saved)return res.status(409).json({error:'Câu này vừa được xác nhận ở một thao tác khác và đã bị khóa.'});
  const now=new Date();
  await Progress.findOneAndUpdate(
   {userId:req.user.id,questionId:qid},
   {$set:{isPracticed:true},$setOnInsert:{firstAttemptAt:now,attemptCount:0,wrongCount:0,isGraded:false,gradingStatus:'in_progress',latestResult:null,latestAnswer:req.body.answer}},
   {upsert:true,new:true}
  );
- if(s.mode==='exam')return res.json({saved:true,graded:false});
- const q=await Question.findOne({questionId:qid});
- const graded=Boolean(q&&q.answerKeyMapped&&q.correctAnswer!==null&&q.correctAnswer!==undefined&&q.reviewStatus==='approved'&&!q.needsImageReview);
- if(!graded)return res.json({saved:true,graded:false,ungraded:true,notice:'Câu đã được lưu vào tiến độ; đáp án chưa có căn cứ chấm tự động.'});
- const ok=grade(q,req.body.answer);
- return res.json({saved:true,graded:true,isCorrect:ok,correctAnswer:q.correctAnswer,explanation:q.explanation});
+ return res.json({saved:true,locked:true,graded:false,notice:'Câu trả lời đã được khóa. Kết quả chỉ hiển thị sau khi nộp bài.'});
 });
 async function scoreSession(s){
  const qs=await Question.find({questionId:{$in:s.questionIds}}),by=new Map(qs.map(q=>[q.questionId,q]));
