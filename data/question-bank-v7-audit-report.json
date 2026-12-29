@@ -1,0 +1,64 @@
+{
+  "version": "phase1-question-bank-v7",
+  "generatedAt": "2026-12-29",
+  "sourceCounts": {
+    "total": 621,
+    "moodle": 396,
+    "source123doc": 225
+  },
+  "reviewCounts": {
+    "approved": 337,
+    "needsReview": 284,
+    "duplicates": 24,
+    "missingImages": 12,
+    "unassignedChapter": 78,
+    "unmappedAnswers": 229,
+    "crossVerified": 18
+  },
+  "chapter4CrossCheck": {
+    "source": "Trắc nghiệm chương 4 (15_12_2026)_ Xem lại lần làm thử _ UTEx.pdf",
+    "questionCount": 19,
+    "score": "18/19",
+    "linkedVerifications": 18,
+    "invalidVariant": {
+      "questionNumber": 9,
+      "pdfPage": 6,
+      "score": "0/1",
+      "routerInterface": "192.168.1.158/28",
+      "subnet": "192.168.1.144/28",
+      "networkAddress": "192.168.1.144",
+      "broadcastAddress": "192.168.1.159",
+      "usableHostRange": "192.168.1.145-192.168.1.158",
+      "routerAlreadyUses": "192.168.1.158",
+      "options": [
+        "192.168.1.160",
+        "192.168.1.159",
+        "192.168.1.144",
+        "192.168.1.143"
+      ],
+      "conclusion": "Không có phương án host hợp lệ còn trống; không nhập biến thể này. Câu nguồn MMT2022 có lựa chọn .145 được giữ riêng."
+    }
+  },
+  "corrections": [
+    {
+      "questionId": "STUDOCU-QUIZ-006",
+      "change": "HTTPS → 443",
+      "evidence": "Đối chiếu hình trang 5 PDF Moodle gốc.",
+      "status": "corrected"
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-005",
+      "change": "tenet → Telnet",
+      "evidence": "Chuẩn hóa lỗi OCR, bản gốc vẫn được bảo tồn.",
+      "status": "corrected"
+    },
+    {
+      "questionId": "STUDOCU-QUIZ-002",
+      "change": "RADIUS và IEEE 802.1X",
+      "evidence": "Giữ hàng chờ xác minh vì hai khái niệm khác nhau.",
+      "status": "needs_review"
+    }
+  ],
+  "source123docPolicy": "225 câu 123doc giữ needs_review vì dấu đỏ/ghi chú tay chưa được xác minh độc lập.",
+  "duplicatePolicy": "Giữ record nguồn; các bản trùng chính xác bị khóa và liên kết duplicateOf."
+}
