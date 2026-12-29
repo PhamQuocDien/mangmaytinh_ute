@@ -603,6 +603,18 @@ app.post('/api/sessions/:id/answer',auth,async(req,res)=>{
  if(!s.questionIds.includes(qid))return res.status(400).json({error:'Câu hỏi không thuộc lượt này.'});
  if(!hasResponse(req.body.answer))return res.status(400).json({error:'Bạn cần chọn hoặc nhập câu trả lời trước khi xác nhận.'});
  if(Object.prototype.hasOwnProperty.call(s.answers||{},qid))return res.status(409).json({error:'Câu này đã được khóa sau lần xác nhận đầu tiên; không thể thay đổi đáp án.'});
+ const q=await Question.findOne({questionId:qid}).select('questionType options matchingItems matchingChoices');
+ if(!q)return res.status(404).json({error:'Không tìm thấy dữ liệu câu hỏi.'});
+ const optionIds=(q.options||[]).map((o,i)=>String(o?.id??o?.key??String.fromCharCode(65+i)));
+ const answer=req.body.answer;
+ if(q.questionType==='single_choice'&&!optionIds.includes(String(answer)))return res.status(400).json({error:'Đáp án không nằm trong các lựa chọn của câu hỏi.'});
+ if(q.questionType==='multiple_select'&&(!Array.isArray(answer)||answer.length<2||new Set(answer.map(String)).size!==answer.length||answer.some(x=>!optionIds.includes(String(x)))))return res.status(400).json({error:'Câu nhiều đáp án cần xác nhận ít nhất hai lựa chọn hợp lệ, không trùng.'});
+ if(['matching','drag_drop'].includes(q.questionType)){
+  const items=q.matchingItems||[],choices=(q.matchingChoices||[]).map(String);
+  if(!answer||typeof answer!=='object'||Array.isArray(answer)||items.length===0||Object.keys(answer).length!==items.length||items.some(item=>!Object.prototype.hasOwnProperty.call(answer,item)||!choices.includes(String(answer[item]))))return res.status(400).json({error:'Bạn cần ghép đủ tất cả các mục bằng lựa chọn hợp lệ.'});
+ }
+ if(['short_answer','fill_blank'].includes(q.questionType)&&typeof answer!=='string')return res.status(400).json({error:'Câu trả lời cần ở dạng văn bản.'});
+ if(!['single_choice','multiple_select','matching','drag_drop','short_answer','fill_blank'].includes(q.questionType))return res.status(422).json({error:'Loại câu hỏi chưa được hỗ trợ xác nhận.'});
  const answerPath='answers.'+qid;
  const update={$set:{[answerPath]:req.body.answer}};
  if(req.body.marked===true)update.$addToSet={marked:qid};
