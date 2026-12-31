@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import {rateLimit,ipKeyGenerator} from 'express-rate-limit';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,12 +13,14 @@ import {execFileSync} from 'node:child_process';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const app=express(),PORT=Number(process.env.PORT||10000),COOKIE='mmt_ute_session';
+// Vercel forwards client addresses through one trusted reverse-proxy hop.
+app.set('trust proxy',1);
 let SECRET=process.env.JWT_SECRET||'';
 const LEARNHUB_INTERNAL_SECRET=process.env.LEARNHUB_INTERNAL_SECRET||'';
 app.disable('x-powered-by');
 app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'},contentSecurityPolicy:false}));
 app.use(express.json({limit:'5mb'}));app.use(cookieParser());
-app.use('/api',rateLimit({windowMs:60000,limit:240,standardHeaders:true,legacyHeaders:false}));
+app.use('/api',rateLimit({windowMs:60000,limit:240,standardHeaders:true,legacyHeaders:false,keyGenerator:(req)=>ipKeyGenerator(req.ip)}));
 const userSchema=new mongoose.Schema({name:String,email:{type:String,unique:true,lowercase:true,trim:true},passwordHash:String,role:{type:String,enum:['student','admin'],default:'student'},subscription:{type:mongoose.Schema.Types.Mixed,default:()=>({plan:'free',status:'active'})}},{versionKey:false});
 const questionSchema=new mongoose.Schema({questionId:{type:String,unique:true,index:true},sourceId:String,chapterId:{type:String,default:''},chapterCandidates:[Number],topicId:{type:String,default:''},topicIds:[String],subTopicId:{type:String,default:''},questionType:String,questionText:String,options:mongoose.Schema.Types.Mixed,matchingItems:[String],matchingChoices:[String],questionImageUrl:String,correctAnswer:mongoose.Schema.Types.Mixed,acceptedAnswers:[String],explanation:String,solutionSteps:[String],imageIds:[mongoose.Schema.Types.Mixed],imageDescription:String,needsImageReview:Boolean,questionLevel:Number,sourceType:String,sourceReference:String,sourcePage:Number,sourcePageImageUrl:String,sourceQuestionNumber:Number,sourceSet:String,sourceAnswerKey:String,answerKeyStatus:String,answerKeyMapped:Boolean,reviewStatus:String,isActive:Boolean,examEligible:Boolean,sourceAnswerAvailable:Boolean,reviewNote:String,sourcePayload:mongoose.Schema.Types.Mixed},{versionKey:false});
 const progressSchema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,index:true},questionId:{type:String,index:true},firstAttemptAt:Date,lastAttemptAt:Date,attemptCount:{type:Number,default:0},firstResult:Boolean,latestResult:Boolean,isPracticed:{type:Boolean,default:false},isBookmarked:{type:Boolean,default:false},wrongCount:{type:Number,default:0},latestAnswer:mongoose.Schema.Types.Mixed,isGraded:{type:Boolean,default:false},gradingStatus:{type:String,default:'ungraded'}},{versionKey:false});
