@@ -989,4 +989,25 @@ async function restoreQuestionSourceImageMapV2(){
  await SystemConfig.create({_id:migrationId,value:new Date().toISOString()});
  console.log('Question source image map V2 applied:',ops.length);
 }
-async function start(){if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:10000,maxPoolSize:10,minPoolSize:0});await ensureJwtSecret();await seedBank();await migrateQuestionBankNormalization();await migrateQuestionBankAutoReviewV3();await deduplicateSessionAttempts();await importQuestionBankV7();ensureQuestionImageAssets();await importAIQuestionBankV1();await restoreQuestionSourceFidelityV1();await restoreQuestionSourceImageMapV2();await autoReviewQuestionBankV5();await ensureAdmin();app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));}start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
+async function start(){
+ if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required.');
+ await mongoose.connect(process.env.MONGODB_URI,{serverSelectionTimeoutMS:15000,maxPoolSize:10,minPoolSize:0});
+ // Reuse the existing MongoDB session secret and data on Vercel. Never rerun
+ // seed/import/normalization migrations during a serverless container cold start.
+ await ensureJwtSecret();
+ if(process.env.SKIP_STARTUP_MIGRATIONS!=='true'){
+  await seedBank();
+  await migrateQuestionBankNormalization();
+  await migrateQuestionBankAutoReviewV3();
+  await deduplicateSessionAttempts();
+  await importQuestionBankV7();
+  await importAIQuestionBankV1();
+  await restoreQuestionSourceFidelityV1();
+  await restoreQuestionSourceImageMapV2();
+  await autoReviewQuestionBankV5();
+ }
+ ensureQuestionImageAssets();
+ await ensureAdmin();
+ app.listen(PORT,'0.0.0.0',()=>console.log('NETLAB listening on',PORT));
+}
+start().catch(e=>{console.error('Startup failed:',e.message);process.exit(1);});
