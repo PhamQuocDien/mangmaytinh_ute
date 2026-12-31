@@ -89,3 +89,30 @@
 .ai-image-card span{display:block;padding:8px 2px 2px;font-size:12px;font-weight:650;color:var(--ink,#19304b)}
 @media(max-width:900px){.ai-image-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.ai-bank-columns{grid-template-columns:1fr}.ai-image-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-filter-panel .form-grid{grid-template-columns:1fr}}
+
+/* LearnHub 2.5D Modern Hacker — network course theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--lh-bg:#080b14;--lh-surface:#101827;--lh-panel:#162238;--lh-cyan:#00f0ff;--lh-blue:#387bff;--lh-purple:#9b5cff;--lh-green:#00ff9c;--lh-text:#eaf4ff;--lh-muted:#8b9bb4;--lh-line:rgba(128,163,204,.18);color-scheme:dark}
+body{background:radial-gradient(900px 540px at 88% -8%,rgba(56,123,255,.19),transparent 68%),radial-gradient(680px 420px at 0% 35%,rgba(0,240,255,.07),transparent 70%),linear-gradient(145deg,#080b14,#0c1524)!important;color:var(--lh-text)!important;font-family:Inter,system-ui,sans-serif!important}
+h1,h2,h3,h4,.brand b{font-family:'Space Grotesk',Inter,sans-serif;color:var(--lh-text)}
+.sidebar{background:linear-gradient(180deg,#0d1524,#0b1220)!important;border-right:1px solid var(--lh-line)!important;box-shadow:16px 0 44px rgba(0,0,0,.22)}
+.topbar{background:rgba(10,17,30,.9)!important;border-color:var(--lh-line)!important;color:var(--lh-text)!important;backdrop-filter:blur(18px)}
+.page{color:var(--lh-text)}
+.metric-card,.chapter-card,.mode-card,.panel,.practice-config,.exam-hero,.exam-main,.exam-side,.review-card,.result-card,.stat-card,.auth-card{background:linear-gradient(150deg,rgba(22,34,56,.96),rgba(12,21,36,.98))!important;color:var(--lh-text)!important;border-color:var(--lh-line)!important;box-shadow:0 18px 48px rgba(0,0,0,.23)!important;border-radius:17px!important}
+.nav-item{color:#9eb0ca!important}
+.nav-item:hover,.nav-item.active{background:linear-gradient(100deg,rgba(0,240,255,.14),rgba(56,123,255,.12))!important;color:#effaff!important;border:1px solid rgba(0,240,255,.23)!important;box-shadow:inset 3px 0 0 var(--lh-cyan),0 0 24px rgba(0,240,255,.045)}
+.primary,.btn.primary{background:linear-gradient(110deg,#146f80,#2157b5)!important;border:1px solid rgba(0,240,255,.32)!important;color:white!important;box-shadow:0 9px 26px rgba(0,150,220,.15)!important}
+.secondary,.btn,.text-action,.link-button{border-color:var(--lh-line)!important;color:#c7d8eb!important}
+input,select,textarea,.field,.form-grid select,.auth-card input,.answer-field textarea{background:#0b1524!important;color:var(--lh-text)!important;border-color:var(--lh-line)!important}
+input::placeholder,textarea::placeholder{color:#637995!important}
+.progress-track,.progress{background:#293b56!important}.progress-track i,.progress i{background:linear-gradient(90deg,var(--lh-cyan),var(--lh-blue))!important}
+.eyebrow,.nav-label{color:#6eeaf4!important}.muted,.metric-title,.metric-card small,.chapter-card p,.mode-card span:last-child{color:var(--lh-muted)!important}
+.overview-grid .highlight{background:linear-gradient(145deg,#112c45,#111a30)!important;border-color:rgba(0,240,255,.18)!important}
+.alert.info{background:#142a43!important;color:#d7eaff!important;border-color:rgba(56,123,255,.3)!important}
+.alert.error{background:#321d2c!important;color:#ffd5de!important;border-color:rgba(255,94,129,.3)!important}
+.alert.success{background:#10372d!important;color:#c9ffe8!important;border-color:rgba(0,255,156,.25)!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lh-cyan)!important;outline-offset:3px}
+.chapter-card:hover,.mode-card:hover,.metric-card:hover{transform:translateY(-3px);border-color:rgba(0,240,255,.34)!important;box-shadow:0 22px 55px rgba(0,0,0,.32),0 0 26px rgba(0,240,255,.04)!important}
+@media(max-width:780px){.sidebar{z-index:50}.main-area{margin-left:0}.page{padding:24px 16px 40px}.topbar{padding:0 15px}.chapter-grid,.mode-grid,.overview-grid,.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.chapter-grid,.mode-grid,.overview-grid,.form-grid{grid-template-columns:1fr}.welcome-row{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
