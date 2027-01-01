@@ -855,8 +855,12 @@ app.get('/api/topics',auth,async(req,res)=>{const rows=await Question.aggregate(
 app.get('/api/questions',auth,async(req,res)=>{const f=eligibleQuestionFilter();if(req.query.chapterId)f.chapterId=String(req.query.chapterId);if(req.query.topicId)f.topicIds=String(req.query.topicId);if(req.query.type)f.questionType=String(req.query.type);if(req.query.level)f.questionLevel=Number(req.query.level);const qs=await Question.find(f).sort({chapterId:1,questionId:1}).limit(Math.min(500,Number(req.query.limit)||200));res.json({questions:qs.map(q=>safe(q))});});
 app.post('/api/sessions',auth,async(req,res)=>{
  const mode=str(req.body.mode||'random'),f=eligibleQuestionFilter();
- if(req.body.chapterId)f.chapterId=str(req.body.chapterId);
- if(req.body.topicId)f.topicIds=str(req.body.topicId);
+ // Keep query filters separate from scalar values persisted in the Session schema.
+ // With whole-course modes, f.chapterId is an {$in:[...]} Mongo filter, not a chapter ID.
+ const selectedChapterId=typeof req.body.chapterId==='string'&&CHAPTERS.some(c=>c.id===req.body.chapterId.trim())?req.body.chapterId.trim():undefined;
+ const selectedTopicId=typeof req.body.topicId==='string'&&req.body.topicId.trim()?req.body.topicId.trim():undefined;
+ if(selectedChapterId)f.chapterId=selectedChapterId;
+ if(selectedTopicId)f.topicIds=selectedTopicId;
  if(req.body.type)f.questionType=str(req.body.type);
  const requestedLevel=req.body.level;if(requestedLevel!==undefined&&requestedLevel!==null&&requestedLevel!==''&&requestedLevel!=='all'&&Number.isInteger(Number(requestedLevel))&&Number(requestedLevel)>=1)f.questionLevel=Number(requestedLevel);
  if(mode==='exam'){f.reviewStatus='approved';f.examEligible=true;f.answerKeyMapped=true;}
@@ -869,7 +873,7 @@ app.post('/api/sessions',auth,async(req,res)=>{
  if(!n)return res.status(404).json({error:'Không có câu hỏi phù hợp với bộ lọc đã chọn.'});
  const ids=pool.map(x=>x.questionId);for(let i=ids.length-1;i>0;i--){const j=crypto.randomInt(i+1);[ids[i],ids[j]]=[ids[j],ids[i]];}
  const selected=ids.slice(0,n),now=new Date(),expiresAt=mode==='exam'?new Date(now.getTime()+50*60000):null;
- const s=await Session.create({sessionId:crypto.randomUUID(),userId:req.user.id,mode,title:mode==='exam'?'Mô phỏng thi 40 câu':mode==='ai'?'Luyện tập '+n+' câu AI bổ sung':'Luyện tập '+n+' câu',questionIds:selected,answers:{},marked:[],startedAt:now,expiresAt,status:'in_progress',level:Number(req.body.level)||null,chapterId:f.chapterId,topicId:f.topicId});
+ const s=await Session.create({sessionId:crypto.randomUUID(),userId:req.user.id,mode,title:mode==='exam'?'Mô phỏng thi 40 câu':mode==='ai'?'Luyện tập '+n+' câu AI bổ sung':'Luyện tập '+n+' câu',questionIds:selected,answers:{},marked:[],startedAt:now,expiresAt,status:'in_progress',level:Number(req.body.level)||null,chapterId:selectedChapterId,topicId:selectedTopicId});
  const qs=await Question.find({questionId:{$in:selected}}),order=new Map(selected.map((id,i)=>[id,i]));qs.sort((a,b)=>order.get(a.questionId)-order.get(b.questionId));
  const shuffle=a=>{const x=[...(a||[])];for(let i=x.length-1;i>0;i--){const j=crypto.randomInt(i+1);[x[i],x[j]]=[x[j],x[i]];}return x;};
  const questions=qs.map(q=>{const v=safe(q);if(v.options?.length)v.options=shuffle(v.options);if(v.matchingChoices?.length)v.matchingChoices=shuffle(v.matchingChoices);return v;});
