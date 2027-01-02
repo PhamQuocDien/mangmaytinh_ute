@@ -29,33 +29,50 @@ const attemptSchema=new mongoose.Schema({userId:mongoose.Schema.Types.ObjectId,q
 const sessionSchema=new mongoose.Schema({sessionId:{type:String,unique:true},userId:mongoose.Schema.Types.ObjectId,mode:String,title:String,questionIds:[String],answers:mongoose.Schema.Types.Mixed,marked:[String],startedAt:Date,expiresAt:Date,completedAt:Date,status:String,score:Number,correctCount:Number,wrongCount:Number,unansweredCount:Number,ungradedCount:Number,level:Number,chapterId:String,topicId:String},{versionKey:false});
 const User=mongoose.model('User',userSchema),Question=mongoose.model('Question',questionSchema),Progress=mongoose.model('Progress',progressSchema),Attempt=mongoose.model('Attempt',attemptSchema),Session=mongoose.model('Session',sessionSchema),SystemConfig=mongoose.model('SystemConfig',new mongoose.Schema({_id:String,value:String},{versionKey:false}));
 const CHAPTERS=[['ch1','Tổng quan về mạng máy tính'],['ch2','Mạng LAN và Wireless LAN'],['ch3','Địa chỉ IP'],['ch4','Các kỹ thuật phổ biến trên hạ tầng mạng'],['ch5','Dịch vụ mạng'],['ch6','Các mô hình quản trị hệ thống mạng'],['ch7','An ninh mạng']].map(([id,title],i)=>({id,title,number:i+1}));
-const eligibleQuestionFilter=()=>({isActive:true,reviewStatus:'approved',examEligible:true,answerKeyMapped:true,needsImageReview:{$ne:true},chapterId:{$in:CHAPTERS.map(c=>c.id)}});
+const eligibleQuestionFilter=()=>({isActive:true,reviewStatus:'approved',examEligible:true,answerKeyMapped:true,needsImageReview:{$ne:true},answerKeyStatus:{$ne:'red_marking_or_solution_in_scanned_page_requires_manual_validation'},chapterId:{$in:CHAPTERS.map(c=>c.id)}});
 function questionApprovalIssue(q){
  if(!/^ch[1-7]$/.test(q.chapterId||''))return 'Cần phân chương chính xác từ Chương 1 đến Chương 7.';
  if(!str(q.questionText).trim())return 'Nội dung câu hỏi đang trống.';
  if(q.needsImageReview)return 'Câu hỏi còn thiếu hình/sơ đồ hoặc dữ kiện nguồn.';
+ if(q.answerKeyStatus==='red_marking_or_solution_in_scanned_page_requires_manual_validation')return 'Đáp án trên bản scan chưa được xác minh thủ công.';
  if(q.answerKeyMapped!==true||q.correctAnswer===null||q.correctAnswer===undefined)return 'Đáp án chưa được chuẩn hóa hoặc xác minh.';
+ if(!Number.isInteger(Number(q.questionLevel))||Number(q.questionLevel)<1||Number(q.questionLevel)>20)return 'Question Level phải là số nguyên từ 1 đến 20.';
+ const stem=str(q.questionText);
+ const needsFigure=/(?:xem mô hình mạng|xem sơ đồ mạng|theo sơ đồ mạng|như hình (?:bên|dưới)|trong hình (?:bên|dưới)|hình sau|sơ đồ sau|as shown in (?:the )?(?:figure|diagram)|refer to (?:the )?(?:figure|diagram)|see (?:the )?(?:figure|diagram)|shown below)/i.test(stem);
+ const hasFigure=Boolean(q.questionImageUrl||q.sourcePageImageUrl||(Array.isArray(q.imageIds)&&q.imageIds.length));
+ if(needsFigure&&!hasFigure)return 'Câu hỏi phụ thuộc hình/sơ đồ nguồn nhưng ngân hàng chưa gắn ảnh; không được đưa vào đề.';
  const options=Array.isArray(q.options)?q.options:[],ids=options.map(o=>String(o?.id??''));
- if(q.questionType==='single_choice'){
-  if(options.length<2||options.length>12)return 'Câu single_choice cần từ 2 đến 12 phương án gốc.';
+ const optionTexts=options.map(o=>str(o?.text??o?.label??o?.value??'').trim().replace(/\s+/g,' '));
+ const selectionMatch=stem.match(/(?:chọn|select|choose)\s+(?:đúng\s+)?(một|hai|ba|bốn|năm|sáu|bảy|tám|1|2|3|4|5|6|7|8|one|two|three|four|five|six|seven|eight)\s*(?:đáp án|phương án|answers?|options?)?/i);
+ const selectionWords={một:1,hai:2,ba:3,bốn:4,năm:5,sáu:6,bảy:7,tám:8,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8};
+ const requestedCount=selectionMatch?(Number(selectionMatch[1])||selectionWords[selectionMatch[1].toLowerCase()]||null):null;
+ if(['single_choice','multiple_select'].includes(q.questionType)){
+  if(options.length<2||options.length>12)return 'Câu trắc nghiệm cần từ 2 đến 12 phương án.';
   if(ids.some(x=>!x)||new Set(ids).size!==ids.length)return 'Mã phương án phải đầy đủ và không trùng.';
-  if(options.some(o=>!str(o?.text).trim()))return 'Có phương án đang thiếu nội dung.';
-  if(!ids.includes(String(q.correctAnswer)))return 'Đáp án đúng không khớp một trong các phương án.';
-  return '';
- }
- if(q.questionType==='multiple_select'){
-  if(options.length<2||options.length>12||ids.some(x=>!x)||new Set(ids).size!==ids.length||options.some(o=>!str(o?.text).trim()))return 'Câu multiple_select cần 2–12 phương án đầy đủ, mã phương án duy nhất.';
+  if(options.some(o=>!str(o?.text??o?.label??o?.value??'').trim()))return 'Có phương án đang thiếu nội dung.';
+  // Compare exact text after whitespace cleanup only. Do not lowercase or strip symbols: Kb/KB and protocol/config strings are case-sensitive.
+  if(new Set(optionTexts).size!==optionTexts.length)return 'Có phương án trùng nội dung; cần biên tập lại để chỉ có một lựa chọn đúng duy nhất.';
+  if(requestedCount&&requestedCount>1&&q.questionType!=='multiple_select')return 'Câu yêu cầu chọn nhiều đáp án nhưng đang khai báo single_choice.';
+  if(requestedCount===1&&q.questionType==='multiple_select')return 'Câu yêu cầu chọn một đáp án nhưng đang khai báo multiple_select.';
+  if(q.questionType==='single_choice'){
+   if(typeof q.correctAnswer!=='string'||!ids.includes(String(q.correctAnswer)))return 'Câu single_choice phải có đúng một khóa đáp án trùng mã phương án.';
+   return '';
+  }
   if(!Array.isArray(q.correctAnswer)||q.correctAnswer.length<2||new Set(q.correctAnswer.map(String)).size!==q.correctAnswer.length||q.correctAnswer.some(x=>!ids.includes(String(x))))return 'Danh sách đáp án đúng của câu multiple_select không hợp lệ.';
+  if(requestedCount&&requestedCount!==q.correctAnswer.length)return 'Số đáp án đúng không khớp chỉ dẫn chọn '+requestedCount+' đáp án trong câu hỏi.';
   return '';
  }
  if(q.questionType==='drag_drop'||q.questionType==='matching'){
   const items=q.matchingItems||[],choices=q.matchingChoices||[],key=q.correctAnswer;
   if(!items.length||!choices.length||!key||typeof key!=='object'||Array.isArray(key))return 'Câu ghép cần có danh sách mục, danh sách lựa chọn và khóa ghép dạng object.';
-  if(items.some(item=>!Object.prototype.hasOwnProperty.call(key,item)||!choices.includes(key[item])))return 'Có mục ghép chưa có đáp án hợp lệ.';
+  if(new Set(items).size!==items.length||items.some(item=>!str(item).trim()))return 'Danh sách mục ghép bị trống hoặc trùng.';
+  if(new Set(choices).size!==choices.length||choices.some(choice=>!str(choice).trim()))return 'Danh sách lựa chọn ghép bị trống hoặc trùng.';
+  if(items.length!==Object.keys(key).length||items.some(item=>!Object.prototype.hasOwnProperty.call(key,item)||!choices.includes(key[item])))return 'Mỗi mục ghép phải có đúng một đáp án hợp lệ trong danh sách lựa chọn.';
   return '';
  }
  if(q.questionType==='short_answer'||q.questionType==='fill_blank'){
   if(typeof q.correctAnswer!=='string'||!q.correctAnswer.trim())return 'Câu trả lời ngắn cần có đáp án văn bản chuẩn.';
+  if(requestedCount)return 'Câu có chỉ dẫn chọn phương án nhưng loại câu hỏi lại là câu trả lời văn bản.';
   return '';
  }
  return 'Loại câu hỏi chưa được hỗ trợ kiểm duyệt tự động; cần chuẩn hóa loại câu hỏi trước.';
@@ -787,7 +804,7 @@ function requireLearnHubInternal(req,res,next){
  next();
 }
 
-function safe(q,answers=false,admin=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:x.options,matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourcePageImageUrl:x.sourcePageImageUrl||'',sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus,examEligible:!!x.examEligible,isActive:!!x.isActive,reviewNote:x.reviewNote||''};if(answers){const verified=x.reviewStatus==='approved'&&x.isActive===true&&x.examEligible===true&&!!x.answerKeyMapped&&!x.needsImageReview&&x.correctAnswer!==null&&x.correctAnswer!==undefined;out.answerVerified=verified;out.correctAnswer=admin?x.correctAnswer:(verified?x.correctAnswer:null);out.acceptedAnswers=admin?(x.acceptedAnswers||[]):(verified?(x.acceptedAnswers||[]):[]);out.sourceAnswerKey=admin?(x.sourceAnswerKey||''):(verified?(x.sourceAnswerKey||''):'');}return out;}
+function safe(q,answers=false,admin=false){const x=q.toObject?q.toObject():q;const out={questionId:x.questionId,chapterId:x.chapterId,chapterCandidates:x.chapterCandidates||[],topicId:x.topicId,topicIds:x.topicIds||[],subTopicId:x.subTopicId,questionType:x.questionType,questionText:x.questionText,options:(x.options||[]).map((o,i)=>o&&typeof o==='object'?{...o,displayId:String.fromCharCode(65+i)}:{id:String.fromCharCode(65+i),displayId:String.fromCharCode(65+i),text:str(o)}),matchingItems:x.matchingItems||[],matchingChoices:x.matchingChoices||[],questionImageUrl:x.questionImageUrl||'',questionLevel:x.questionLevel,sourceType:x.sourceType,sourceReference:x.sourceReference,sourcePage:x.sourcePage,sourcePageImageUrl:x.sourcePageImageUrl||'',sourceQuestionNumber:x.sourceQuestionNumber,sourceSet:x.sourceSet,reviewStatus:x.reviewStatus,explanation:x.explanation,solutionSteps:x.solutionSteps,imageIds:x.imageIds,imageDescription:x.imageDescription,needsImageReview:!!x.needsImageReview,sourceAnswerAvailable:x.sourceAnswerAvailable,answerKeyMapped:!!x.answerKeyMapped,answerKeyStatus:x.answerKeyStatus,examEligible:!!x.examEligible,isActive:!!x.isActive,reviewNote:x.reviewNote||''};if(answers){const verified=x.reviewStatus==='approved'&&x.isActive===true&&x.examEligible===true&&!!x.answerKeyMapped&&!x.needsImageReview&&x.correctAnswer!==null&&x.correctAnswer!==undefined;out.answerVerified=verified;out.correctAnswer=admin?x.correctAnswer:(verified?x.correctAnswer:null);out.acceptedAnswers=admin?(x.acceptedAnswers||[]):(verified?(x.acceptedAnswers||[]):[]);out.sourceAnswerKey=admin?(x.sourceAnswerKey||''):(verified?(x.sourceAnswerKey||''):'');}return out;}
 function canon(v){
  if(Array.isArray(v))return v.map(canon).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
  if(v&&typeof v==='object')return Object.keys(v).sort().reduce((o,k)=>(o[k]=canon(v[k]),o),{});
@@ -817,7 +834,7 @@ function quickFeedback(q,userAnswer){
   const custom=str(o?.explanation||o?.rationale||q.optionExplanations?.[id]||sourceOptionExplanations?.[id]||'').trim();
   const reason=custom||(belongs?'Phương án này nằm trong khóa đáp án đã duyệt.'+(explanation?' '+explanation:''):'Phương án này không nằm trong khóa đáp án đã duyệt. Đáp án đúng đã lưu: '+keyLabel+'. '+(explanation?'Giải thích chung đã lưu: '+explanation:'Ngân hàng chưa lưu lời giải riêng cho phương án nhiễu này.'));
   const selectionStatus=multiple?(belongs?(chosen?'Bạn đã chọn đúng phương án cần có.':'Bạn còn bỏ sót phương án đúng.'):(chosen?'Bạn đã chọn thừa phương án này.':'Bạn đã loại đúng phương án nhiễu.')):(belongs?'Đáp án đúng theo khóa đã duyệt.':'Không phải đáp án được duyệt.');
-  return {id,text:String(o?.text??o?.label??o?.value??''),selected:chosen,isCorrectOption:belongs,selectionStatus,reason};
+  return {id,displayId:String.fromCharCode(65+i),text:String(o?.text??o?.label??o?.value??''),selected:chosen,isCorrectOption:belongs,selectionStatus,reason};
  });
  const sourcePairExplanations=sourcePayload.matchingExplanations||sourcePayload.pairExplanations||{};
  const pairs=['matching','drag_drop'].includes(q.questionType)?(q.matchingItems||[]).map(item=>{
