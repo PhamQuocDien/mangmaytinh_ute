@@ -15,7 +15,7 @@ function getGuestId(){
  return id.toLowerCase();
 }
 const GUEST_ID=getGuestId();
-const IS_ADMIN_SESSION=EMBEDDED&&localStorage.getItem('learnhub-admin-token');
+const IS_ADMIN_SESSION=EMBEDDED&&(localStorage.getItem('learnhub-admin-token')||localStorage.getItem('learnhub-mmt-token'));
 function questionAsset(url){if(!url)return url;if(EMBEDDED&&typeof url==='string'&&url.startsWith('/sources/'))return '/learnhub/mangmaytinh'+url;return url;}
 async function api(path,opts={}){const token=localStorage.getItem('learnhub-admin-token')||localStorage.getItem('learnhub-mmt-token')||'';const upstreamPath=path.startsWith('/api/')?path:'/api'+(path.startsWith('/')?path:'/'+path);const url=EMBEDDED?API+encodeURIComponent(upstreamPath):API+path;const headers={'Content-Type':'application/json','x-guest-id':GUEST_ID,...(opts.headers||{}),...(token?{Authorization:'Bearer '+token}:{})};const r=await fetch(url,{credentials:'include',headers,...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Không thể xử lý yêu cầu.');return d;}
 const chapters=[['ch1','Tổng quan về mạng máy tính'],['ch2','Mạng LAN và Wireless LAN'],['ch3','Địa chỉ IP'],['ch4','Các kỹ thuật phổ biến trên hạ tầng mạng'],['ch5','Dịch vụ mạng'],['ch6','Các mô hình quản trị hệ thống mạng'],['ch7','An ninh mạng']];
