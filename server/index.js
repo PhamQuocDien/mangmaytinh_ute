@@ -816,7 +816,13 @@ function quickFeedback(q,userAnswer){
   const selectionStatus=multiple?(belongs?(chosen?'Bạn đã chọn đúng phương án cần có.':'Bạn còn bỏ sót phương án đúng.'):(chosen?'Bạn đã chọn thừa phương án này.':'Bạn đã loại đúng phương án nhiễu.')):(belongs?'Đáp án đúng theo khóa đã duyệt.':'Không phải đáp án được duyệt.');
   return {id,text:String(o?.text??o?.label??o?.value??''),selected:chosen,isCorrectOption:belongs,selectionStatus,reason};
  });
- return {graded:isCorrect!==null,isCorrect,correctAnswer:q.correctAnswer,summary:isCorrect===null?'Chưa đủ dữ liệu đã xác minh để chấm tự động.':(isCorrect?'Chính xác!':'Chưa chính xác.'),explanation:explanation||'Ngân hàng chưa có lời giải tổng quát.',studyRule:'Đối chiếu từng phương án với nguyên tắc mạng máy tính và khóa đáp án đã duyệt. Không suy đoán khi thiếu dữ kiện.',options,aiGenerated:false,explanationSource:explanation?'Lời giải trong ngân hàng':'Khóa đáp án đã duyệt; chưa có lời giải nguồn riêng'};
+ const pairs=['matching','drag_drop'].includes(q.questionType)?(q.matchingItems||[]).map(item=>{
+  const selectedValue=userAnswer&&typeof userAnswer==='object'?userAnswer[item]:undefined;
+  const correctValue=q.correctAnswer&&typeof q.correctAnswer==='object'?q.correctAnswer[item]:undefined;
+  const pairCorrect=normalizeText(selectedValue)===normalizeText(correctValue);
+  return {item,selected:String(selectedValue??''),correct:String(correctValue??''),isCorrect:pairCorrect,reason:pairCorrect?'Cặp ghép này đúng với khóa đáp án đã duyệt. '+(explanation||''):('Cặp ghép hiện tại chưa đúng. Đáp án chuẩn của mục này là '+String(correctValue??'chưa được cung cấp')+'. '+(explanation||'Nguồn chưa lưu lời giải riêng cho cặp ghép này.'))};
+ }):[];
+ return {graded:isCorrect!==null,isCorrect,correctAnswer:q.correctAnswer,pairs,summary:isCorrect===null?'Chưa đủ dữ liệu đã xác minh để chấm tự động.':(isCorrect?'Chính xác!':'Chưa chính xác.'),explanation:explanation||'Ngân hàng chưa có lời giải tổng quát.',studyRule:'Đối chiếu từng phương án với nguyên tắc mạng máy tính và khóa đáp án đã duyệt. Không suy đoán khi thiếu dữ kiện.',options,aiGenerated:false,explanationSource:explanation?'Lời giải trong ngân hàng':'Khóa đáp án đã duyệt; chưa có lời giải nguồn riêng'};
 }
 const quickAiBuckets=new Map();
 function allowQuickAi(userId){
@@ -829,7 +835,7 @@ async function generateQuickFeedback(req,q,userAnswer){
  const fallback=quickFeedback(q,userAnswer);
  const token=str(req.headers['x-vercel-oidc-token']||process.env.AI_GATEWAY_API_KEY||process.env.VERCEL_OIDC_TOKEN||'').trim();
  if(!token||!allowQuickAi(req.user.id))return fallback;
- const promptData={questionType:q.questionType,questionText:q.questionText,options:(q.options||[]).map((o,i)=>({id:String(o?.id??o?.key??String.fromCharCode(65+i)),text:String(o?.text??o?.label??o?.value??'')})),matchingItems:q.matchingItems||[],matchingChoices:q.matchingChoices||[],userAnswer,officialCorrectAnswer:q.correctAnswer,officialExplanation:q.explanation||'',solutionSteps:q.solutionSteps||[],correctness:fallback.isCorrect};
+ const promptData={questionType:q.questionType,questionText:q.questionText,options:(q.options||[]).map((o,i)=>({id:String(o?.id??o?.key??String.fromCharCode(65+i)),text:String(o?.text??o?.label??o?.value??'')})),matchingItems:q.matchingItems||[],matchingChoices:q.matchingChoices||[],matchingPairs:fallback.pairs||[],userAnswer,officialCorrectAnswer:q.correctAnswer,officialExplanation:q.explanation||'',solutionSteps:q.solutionSteps||[],correctness:fallback.isCorrect};
  try{
   const response=await fetch('https://ai-gateway.vercel.sh/v1/chat/completions',{
    method:'POST',
@@ -848,8 +854,10 @@ async function generateQuickFeedback(req,q,userAnswer){
   const generated=JSON.parse(str(payload?.choices?.[0]?.message?.content||'').trim());
   const reasons=new Map((Array.isArray(generated.options)?generated.options:[]).map(x=>[String(x.id),str(x.reason).trim().slice(0,900)]));
   const options=fallback.options.map(o=>({...o,reason:reasons.get(o.id)||o.reason}));
-  if(fallback.options.length&&options.every(o=>!reasons.has(o.id)))return fallback;
-  return {...fallback,summary:str(generated.summary).trim().slice(0,700)||fallback.summary,studyRule:str(generated.studyRule).trim().slice(0,700)||fallback.studyRule,options,aiGenerated:true,explanationSource:'AI Gateway · khóa đáp án chuẩn được cố định'};
+  const pairReasons=new Map((Array.isArray(generated.pairs)?generated.pairs:[]).map(x=>[String(x.item),str(x.reason).trim().slice(0,900)]));
+  const pairs=(fallback.pairs||[]).map(p=>({...p,reason:pairReasons.get(String(p.item))||p.reason}));
+  if(fallback.options.length&&options.every(o=>!reasons.has(o.id))&&pairs.every(p=>!pairReasons.has(String(p.item))))return fallback;
+  return {...fallback,summary:str(generated.summary).trim().slice(0,700)||fallback.summary,studyRule:str(generated.studyRule).trim().slice(0,700)||fallback.studyRule,options,pairs,aiGenerated:true,explanationSource:'AI Gateway · khóa đáp án chuẩn được cố định'};
  }catch{return fallback;}
 }
 
