@@ -768,7 +768,7 @@ async function ensureJwtSecret(){if(SECRET)return;const id='jwt-session-secret';
 function auth(req,res,next){try{const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)throw new Error('missing');req.user=jwt.verify(token,SECRET);next();}catch{return res.status(401).json({error:'Vui lòng đăng nhập để tiếp tục.'});}}
 function guestAuth(req,res,next){
  try{
-  const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\\s+/i,'');
+  const token=req.cookies[COOKIE]||String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');
   if(token){req.user=jwt.verify(token,SECRET);return next();}
  }catch{}
  const guestId=String(req.headers['x-guest-id']||'').trim().toLowerCase();
