@@ -799,6 +799,25 @@ function grade(q,a){
  if(q.questionType==='multiple_select')return JSON.stringify(canon(a||[]))===JSON.stringify(canon(q.correctAnswer));
  return [q.correctAnswer,...(q.acceptedAnswers||[])].map(normalizeText).includes(normalizeText(a));
 }
+function quickFeedback(q,userAnswer){
+ const isCorrect=grade(q,userAnswer);
+ const multiple=q.questionType==='multiple_select';
+ const selected=new Set((Array.isArray(userAnswer)?userAnswer:[userAnswer]).filter(v=>v!==null&&v!==undefined).map(String));
+ const rightValues=multiple?(Array.isArray(q.correctAnswer)?q.correctAnswer:[String(q.correctAnswer)]):[String(q.correctAnswer)];
+ const right=new Set(rightValues.map(String));
+ const explanation=str(q.explanation||'').trim();
+ const rightLabels=(q.options||[]).filter((o,i)=>right.has(String(o?.id??o?.key??String.fromCharCode(65+i)))).map(o=>String(o?.id??o?.key??'')+'. '+String(o?.text??o?.label??o?.value??''));
+ const keyLabel=rightLabels.join(' | ')||String(q.correctAnswer??'');
+ const options=(q.options||[]).map((o,i)=>{
+  const id=String(o?.id??o?.key??String.fromCharCode(65+i));
+  const belongs=right.has(id),chosen=selected.has(id);
+  const custom=str(o?.explanation||o?.rationale||q.optionExplanations?.[id]||'').trim();
+  const reason=custom||(belongs?'Phương án này thuộc đáp án chuẩn. '+(explanation||'Đáp án đã được xác minh trong ngân hàng câu hỏi.'):'Phương án này không thuộc đáp án chuẩn. Đáp án được duyệt: '+keyLabel+'. '+(explanation||'Nguồn chưa có lời giải riêng cho phương án nhiễu này; không nên suy diễn thêm.'));
+  const selectionStatus=multiple?(belongs?(chosen?'Bạn đã chọn đúng phương án cần có.':'Bạn còn bỏ sót phương án đúng.'):(chosen?'Bạn đã chọn thừa phương án này.':'Bạn đã loại đúng phương án nhiễu.')):(belongs?'Đáp án đúng theo khóa đã duyệt.':'Không phải đáp án được duyệt.');
+  return {id,text:String(o?.text??o?.label??o?.value??''),selected:chosen,isCorrectOption:belongs,selectionStatus,reason};
+ });
+ return {graded:isCorrect!==null,isCorrect,correctAnswer:q.correctAnswer,summary:isCorrect===null?'Chưa đủ dữ liệu đã xác minh để chấm tự động.':(isCorrect?'Chính xác!':'Chưa chính xác.'),explanation:explanation||'Ngân hàng chưa có lời giải tổng quát.',studyRule:'Đối chiếu từng phương án với nguyên tắc mạng máy tính và khóa đáp án đã duyệt. Không suy đoán khi thiếu dữ kiện.',options,aiGenerated:false,explanationSource:explanation?'Lời giải trong ngân hàng':'Khóa đáp án đã duyệt; chưa có lời giải nguồn riêng'};
+}
 app.get('/api/health',(req,res)=>res.json({ok:true,service:'mangmaytinh-ute-lms',time:new Date().toISOString()}));
 app.post('/api/internal/learnhub/account',requireLearnHubInternal,async(req,res)=>{
  try{
@@ -902,7 +921,7 @@ app.post('/api/sessions/:id/answer',guestAuth,async(req,res)=>{
  if(!s.questionIds.includes(qid))return res.status(400).json({error:'Câu hỏi không thuộc lượt này.'});
  if(!hasResponse(req.body.answer))return res.status(400).json({error:'Bạn cần chọn hoặc nhập câu trả lời trước khi xác nhận.'});
  if(Object.prototype.hasOwnProperty.call(s.answers||{},qid))return res.status(409).json({error:'Câu này đã được khóa sau lần xác nhận đầu tiên; không thể thay đổi đáp án.'});
- const q=await Question.findOne({questionId:qid}).select('questionType options matchingItems matchingChoices');
+ const q=await Question.findOne({questionId:qid});
  if(!q)return res.status(404).json({error:'Không tìm thấy dữ liệu câu hỏi.'});
  const optionIds=(q.options||[]).map((o,i)=>String(o?.id??o?.key??String.fromCharCode(65+i)));
  const answer=req.body.answer;
@@ -929,7 +948,8 @@ app.post('/api/sessions/:id/answer',guestAuth,async(req,res)=>{
   {$set:{isPracticed:true},$setOnInsert:{firstAttemptAt:now,attemptCount:0,wrongCount:0,isGraded:false,gradingStatus:'in_progress',latestResult:null,latestAnswer:req.body.answer}},
   {upsert:true,new:true}
  );
- return res.json({saved:true,locked:true,graded:false,notice:'Câu trả lời đã được khóa. Kết quả chỉ hiển thị sau khi nộp bài.'});
+ if(s.mode==='quick'){const feedback=quickFeedback(q,req.body.answer);return res.json({saved:true,locked:true,graded:feedback.graded,isCorrect:feedback.isCorrect,feedback});}
+  return res.json({saved:true,locked:true,graded:false,notice:'Câu trả lời đã được khóa. Kết quả chỉ hiển thị sau khi nộp bài.'});
 });
 async function scoreSession(s){
  const qs=await Question.find({questionId:{$in:s.questionIds}}),by=new Map(qs.map(q=>[q.questionId,q]));
