@@ -43,7 +43,7 @@ function questionApprovalIssue(q){
  if(needsFigure&&!hasFigure)return 'Câu hỏi phụ thuộc hình/sơ đồ nguồn nhưng ngân hàng chưa gắn ảnh; không được đưa vào đề.';
  const options=Array.isArray(q.options)?q.options:[],ids=options.map(o=>String(o?.id??''));
  const optionTexts=options.map(o=>str(o?.text??o?.label??o?.value??'').trim().replace(/\s+/g,' '));
- const selectionMatch=stem.match(/(?:chọn|select|choose)\s+(?:đúng\s+)?(một|hai|ba|bốn|năm|sáu|bảy|tám|1|2|3|4|5|6|7|8|one|two|three|four|five|six|seven|eight)\s*(?:đáp án|phương án|answers?|options?)?/i);
+ const selectionMatch=stem.match(/(?:chọn|select|choose)\s+(?:đúng\s+)?(một|hai|ba|bốn|năm|sáu|bảy|tám|1|2|3|4|5|6|7|8|one|two|three|four|five|six|seven|eight)(?!\s*(?:hoặc\s+nhiều|or\s+more|or\s+all))(?:\s*(?:đáp án|phương án|answers?|options?))?/i);
  const selectionWords={một:1,hai:2,ba:3,bốn:4,năm:5,sáu:6,bảy:7,tám:8,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8};
  const requestedCount=selectionMatch?(Number(selectionMatch[1])||selectionWords[selectionMatch[1].toLowerCase()]||null):null;
  if(['single_choice','multiple_select'].includes(q.questionType)){
