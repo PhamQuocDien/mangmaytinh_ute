@@ -15,8 +15,9 @@ function getGuestId(){
  return id.toLowerCase();
 }
 const GUEST_ID=getGuestId();
+const IS_ADMIN_SESSION=EMBEDDED&&localStorage.getItem('learnhub-admin-token');
 function questionAsset(url){if(!url)return url;if(EMBEDDED&&typeof url==='string'&&url.startsWith('/sources/'))return '/learnhub/mangmaytinh'+url;return url;}
-async function api(path,opts={}){const token=EMBEDDED?localStorage.getItem('learnhub-mmt-token'):'';const upstreamPath=path.startsWith('/api/')?path:'/api'+(path.startsWith('/')?path:'/'+path);const url=EMBEDDED?API+encodeURIComponent(upstreamPath):API+path;const headers={'Content-Type':'application/json','x-guest-id':GUEST_ID,...(opts.headers||{}),...(token?{Authorization:'Bearer '+token}:{})};const r=await fetch(url,{credentials:'include',headers,...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Không thể xử lý yêu cầu.');return d;}
+async function api(path,opts={}){const token=EMBEDDED?(localStorage.getItem('learnhub-admin-token')||localStorage.getItem('learnhub-mmt-token')):'';const upstreamPath=path.startsWith('/api/')?path:'/api'+(path.startsWith('/')?path:'/'+path);const url=EMBEDDED?API+encodeURIComponent(upstreamPath):API+path;const headers={'Content-Type':'application/json','x-guest-id':GUEST_ID,...(opts.headers||{}),...(token?{Authorization:'Bearer '+token}:{})};const r=await fetch(url,{credentials:'include',headers,...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Không thể xử lý yêu cầu.');return d;}
 const chapters=[['ch1','Tổng quan về mạng máy tính'],['ch2','Mạng LAN và Wireless LAN'],['ch3','Địa chỉ IP'],['ch4','Các kỹ thuật phổ biến trên hạ tầng mạng'],['ch5','Dịch vụ mạng'],['ch6','Các mô hình quản trị hệ thống mạng'],['ch7','An ninh mạng']];
 const modes=[['chapter','Theo chương','Luyện lần lượt câu hỏi trong một chương.','layers'],['topic','Theo nội dung','Tập trung chính xác một mục kiến thức.','list-check'],['random','Ngẫu nhiên','Tự chọn số câu và phạm vi luyện.','shuffle'],['wrong','Câu cần ôn','Làm lại câu đã trả lời sai.','rotate-ccw'],['unpracticed','Chưa luyện','Lấy các câu bạn chưa làm.','list-check']];
 function hasResponse(value){
@@ -39,7 +40,7 @@ function includesChoice(value,id){
 }
 
 function App(){
- const[user,setUser]=useState(()=>({id:GUEST_ID,name:'Người học',role:'guest'})),[tab,setTab]=useState('home'),[dash,setDash]=useState(null),[login,setLogin]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState('');
+ const[user,setUser]=useState(()=>IS_ADMIN_SESSION?null:({id:GUEST_ID,name:'Người học',role:'guest'})),[tab,setTab]=useState('home'),[dash,setDash]=useState(null),[login,setLogin]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState('');
  const[authForm,setAuthForm]=useState({name:'',email:'',password:''});
  const[mode,setMode]=useState('chapter'),[chapter,setChapter]=useState('ch1'),[topic,setTopic]=useState(''),[topics,setTopics]=useState([]),[count,setCount]=useState(20),[level,setLevel]=useState('all');
  const[session,setSession]=useState(null),[questions,setQuestions]=useState([]),[answers,setAnswers]=useState({}),[draftAnswers,setDraftAnswers]=useState({}),[current,setCurrent]=useState(0),[marked,setMarked]=useState([]),[feedback,setFeedback]=useState({}),[seconds,setSeconds]=useState(3000),[result,setResult]=useState(null);
@@ -52,7 +53,7 @@ function App(){
  const [answerBusy,setAnswerBusy]=useState(false);
  const progressLabel=dash?dash.progress.toFixed(1)+'%':'—';
  async function refresh(){const d=await api('/dashboard');setDash(d);}
- useEffect(()=>{refresh().catch(e=>setError(e.message));},[]);
+ useEffect(()=>{if(IS_ADMIN_SESSION){api('/auth/me').then(async r=>{setUser(r.user);await refresh();}).catch(()=>{localStorage.removeItem('learnhub-admin-token');setUser({id:GUEST_ID,name:'Người học',role:'guest'});refresh().catch(e=>setError(e.message));});}else{refresh().catch(e=>setError(e.message));}},[]);
  useEffect(()=>{if(tab==='wrong')api('/wrong').then(d=>setWrong(d.questions||[])).catch(e=>setError(e.message));},[user,tab]);
  useEffect(()=>{if(tab==='ai')api('/ai-bank/stats').then(setAiStats).catch(e=>setError(e.message));},[user,tab]);
  useEffect(()=>{if(user&&tab==='admin'&&user.role==='admin'){api('/admin/questions?status='+bankFilter).then(d=>setAdminRows(d.questions||[])).catch(e=>setError(e.message));api('/admin/stats').then(setAdminStats).catch(()=>{});api('/admin/auto-review').then(d=>setAutoReviewReport(d.report||null)).catch(()=>{});}},[user,tab,bankFilter]);
