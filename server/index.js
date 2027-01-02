@@ -937,7 +937,7 @@ app.post('/api/sessions',guestAuth,async(req,res)=>{
  if(!n)return res.status(404).json({error:'Không có câu hỏi phù hợp với bộ lọc đã chọn.'});
  const ids=pool.map(x=>x.questionId);for(let i=ids.length-1;i>0;i--){const j=crypto.randomInt(i+1);[ids[i],ids[j]]=[ids[j],ids[i]];}
  const selected=ids.slice(0,n),now=new Date(),expiresAt=mode==='exam'?new Date(now.getTime()+50*60000):null;
- const s=await Session.create({sessionId:crypto.randomUUID(),userId:req.user.id,mode,title:mode==='exam'?'Mô phỏng thi 40 câu':mode==='ai'?'Luyện tập '+n+' câu AI bổ sung':'Luyện tập '+n+' câu',questionIds:selected,answers:{},marked:[],startedAt:now,expiresAt,status:'in_progress',level:Number(req.body.level)||null,chapterId:selectedChapterId,topicId:selectedTopicId});
+ const s=await Session.create({sessionId:crypto.randomUUID(),userId:req.user.id,mode,title:mode==='exam'?'Mô phỏng thi 40 câu':mode==='ai'?'Luyện tập '+n+' câu AI bổ sung':mode==='quick'?'Học nhanh '+n+' câu · chấm ngay':'Luyện tập '+n+' câu',questionIds:selected,answers:{},marked:[],startedAt:now,expiresAt,status:'in_progress',level:Number(req.body.level)||null,chapterId:selectedChapterId,topicId:selectedTopicId});
  const qs=await Question.find({questionId:{$in:selected}}),order=new Map(selected.map((id,i)=>[id,i]));qs.sort((a,b)=>order.get(a.questionId)-order.get(b.questionId));
  const shuffle=a=>{const x=[...(a||[])];for(let i=x.length-1;i>0;i--){const j=crypto.randomInt(i+1);[x[i],x[j]]=[x[j],x[i]];}return x;};
  const questions=qs.map(q=>{const v=safe(q);if(v.options?.length)v.options=shuffle(v.options);if(v.matchingChoices?.length)v.matchingChoices=shuffle(v.matchingChoices);return v;});
